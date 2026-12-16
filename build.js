@@ -132,7 +132,7 @@ async function build(lists) {
 
   const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
   return {
-    remarks: "BerkVPN🦅 Легенды" + proxies.length,
+    remarks: "Покакали?! 🦅 Легенды " + proxies.length,
     log: { loglevel: "warning" },
     inbounds: [{ listen: "127.0.0.1", port: 10808, protocol: "socks", tag: "socks",
       settings: { udp: true }, sniffing: { enabled: true, destOverride: ["http", "tls"] } }],

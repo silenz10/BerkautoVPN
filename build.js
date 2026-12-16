@@ -1,17 +1,22 @@
 // build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
-// Порт скрипта Scriptable на Node.js для GitHub Actions.
-// Результат пишется в auto.json — постоянная ссылка на него добавляется в INCY.
+// Фильтрует серверы по TCP-задержке 0–500 мс.
 
 const fs = require('fs');
 const https = require('https');
 const http = require('http');
+const net = require('net');
 
 const SUBS = [
   "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://raw.githubusercontent.com/luxxuria/harvester/main/ping_tested.txt",
+  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
+  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
+  "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
-const PER_SUB = 5; // сколько серверов брать из каждой подписки
+const PER_SUB = 5;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
+const MAX_PING = 500;     // мс, порог TCP-пинга (0–500)
+const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -22,20 +27,20 @@ function fromLink(link) {
     const [k, ...v] = pair.split("=");
     q[k] = safe(v.join("="));
   }
-  const net = q.type || "tcp", sec = q.security || "none";
+  const netw = q.type || "tcp", sec = q.security || "none";
   const user = { id, encryption: q.encryption || "none" };
   if (q.flow) user.flow = q.flow;
-  const ss = { network: net, security: sec };
+  const ss = { network: netw, security: sec };
   if (sec === "tls" || sec === "reality") {
     const t = { serverName: q.sni || host, fingerprint: q.fp || "chrome" };
     if (sec === "reality") Object.assign(t, { publicKey: q.pbk || "", shortId: q.sid || "" });
     else if (q.alpn) t.alpn = q.alpn.split(",");
     ss[sec + "Settings"] = t;
   }
-  if (net === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
-  if (net === "ws" || net === "xhttp") {
-    ss[net + "Settings"] = { path: q.path || "/", host: q.host || "" };
-    if (net === "xhttp" && q.mode) ss.xhttpSettings.mode = q.mode;
+  if (netw === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
+  if (netw === "ws" || netw === "xhttp") {
+    ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
+    if (netw === "xhttp" && q.mode) ss.xhttpSettings.mode = q.mode;
   }
   return { protocol: "vless", tag: safe(name), streamSettings: ss,
     settings: { vnext: [{ address: host.replace(/[\[\]]/g, ""), port: Number(port), users: [user] }] } };
@@ -56,19 +61,75 @@ function parse(text, decode) {
   return text.split(/\r?\n/).map(fromLink).filter(Boolean);
 }
 
-function build(lists) {
-  const seen = new Set(), picked = [];
-  for (const list of lists) {
-    let n = 0;
-    for (const o of list) {
-      const key = JSON.stringify({ ...o, tag: undefined });
-      if (n >= PER_SUB || seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
-      seen.add(key);
-      picked.push(o);
-      n++;
+function getHostPort(o) {
+  const s = o.settings || {};
+  const v = s.vnext?.[0];
+  const sv = s.servers?.[0];
+  if (v) return { host: v.address, port: v.port };
+  if (sv) return { host: sv.address, port: sv.port };
+  return null;
+}
+
+function tcpPing(host, port, timeout) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const sock = net.connect({ host, port });
+    let done = false;
+    const finish = (ms) => { if (!done) { done = true; try { sock.destroy(); } catch {} resolve(ms); } };
+    sock.setTimeout(timeout);
+    sock.on("connect", () => finish(Date.now() - start));
+    sock.on("timeout", () => finish(Infinity));
+    sock.on("error", () => finish(Infinity));
+  });
+}
+
+async function pingInBatches(items, limit) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      const hp = getHostPort(items[i]);
+      if (!hp) { results[i] = Infinity; continue; }
+      results[i] = await tcpPing(hp.host, hp.port, limit);
     }
   }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
+  return results;
+}
+
+async function build(lists) {
+  const seen = new Set(), candidates = [];
+  for (const list of lists) {
+    for (const o of list) {
+      const key = JSON.stringify({ ...o, tag: undefined });
+      if (seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
+      seen.add(key);
+      candidates.push(o);
+    }
+  }
+  if (!candidates.length) return null;
+
+  const pings = await pingInBatches(candidates, MAX_PING + 50);
+
+  const perSubCount = new Array(lists.length).fill(0);
+  const picked = [];
+  for (let li = 0; li < lists.length; li++) {
+    for (const o of lists[li]) {
+      const key = JSON.stringify({ ...o, tag: undefined });
+      const idx = candidates.findIndex(c => JSON.stringify({ ...c, tag: undefined }) === key);
+      if (idx < 0) continue;
+      if (perSubCount[li] >= PER_SUB) break;
+      const ms = pings[idx];
+      if (ms > MAX_PING) continue;
+      if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
+      picked.push(o);
+      perSubCount[li]++;
+    }
+  }
+
   if (!picked.length) return null;
+
   const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
   return {
     remarks: "BerkVPN🦅 Легенды" + proxies.length,
@@ -85,7 +146,7 @@ function build(lists) {
         { type: "field", balancerTag: "pool", network: "tcp,udp" }] } };
 }
 
-// ==== Node.js-обвязка вместо Scriptable ====
+// ==== Node.js-обвязка ====
 
 function getUrl(url, redirectsLeft) {
   if (redirectsLeft === undefined) redirectsLeft = 5;
@@ -120,13 +181,14 @@ async function main() {
       lists.push(list);
       report.push("Подписка " + (i + 1) + ": " + list.length);
     } catch (e) {
+      lists.push([]);
       report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
-  const config = build(lists);
+  const config = await build(lists);
   if (config) {
     fs.writeFileSync("auto.json", JSON.stringify(config));
-    report.push("Записано серверов: " + (config.outbounds.length - 1));
+    report.push("Записано серверов: " + (config.outbounds.length - 2));
   } else {
     report.push("Серверы не найдены");
   }
@@ -136,6 +198,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build };
+  module.exports = { parse, build, tcpPing };
 }
-// trigger

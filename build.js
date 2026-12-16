@@ -1,24 +1,19 @@
-// build.js — собирает "Авто"-конфиг (Xray JSON) только из VLESS-серверов.
-// Фильтр: TCP ≤300 мс → проверка через локальный Xray ≤800 мс.
+// build.js — оптимальная сборка "Авто"-конфига (Xray JSON) из 3 подписок.
+// Только VLESS, TCP-фильтр ≤400 мс, сортировка по задержке, без Xray-проверки.
 
 const fs = require('fs');
 const https = require('https');
 const http = require('http');
 const net = require('net');
-const { spawn, execFileSync } = require('child_process');
-const os = require('os');
-const path = require('path');
 
 const SUBS = [
-  "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
+  "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
 ];
-const PER_SUB = 5;
-const TCP_MAX = 300;
-const XRAY_MAX = 800;
-const MAX_XRAY_TESTS = 40;
-const TEST_URL = "https://www.gstatic.com/generate_204";
+const PER_SUB = 5;      // сколько серверов брать из каждой подписки
+const MAX_PING = 400;   // мс, TCP-порог
+const CONCURRENCY = 30; // параллельных TCP-проверок
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -98,7 +93,7 @@ function tcpPing(host, port, timeout) {
   });
 }
 
-async function pingInBatches(items, limit, concurrency) {
+async function pingInBatches(items, limit) {
   const results = new Array(items.length);
   let idx = 0;
   async function worker() {
@@ -113,84 +108,9 @@ async function pingInBatches(items, limit, concurrency) {
     }
   }
   await Promise.all(
-    Array.from({ length: Math.min(concurrency, items.length) }, worker)
+    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
   );
   return results;
-}
-
-function runXrayTest(outbound, port, timeoutMs) {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "xray-"));
-  const cfgPath = path.join(tmpDir, "config.json");
-  const cfg = {
-    log: { loglevel: "error" },
-    inbounds: [{
-      listen: "127.0.0.1",
-      port,
-      protocol: "socks",
-      tag: "socks",
-      settings: { udp: false }
-    }],
-    outbounds: [outbound]
-  };
-  fs.writeFileSync(cfgPath, JSON.stringify(cfg));
-
-  return new Promise((resolve) => {
-    const child = spawn("xray", ["run", "-c", cfgPath], { stdio: "ignore" });
-    const start = Date.now();
-    let finished = false;
-
-    const cleanup = (ms) => {
-      if (finished) return;
-      finished = true;
-      try { child.kill("SIGKILL"); } catch {}
-      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
-      resolve(ms);
-    };
-
-    const killer = setTimeout(() => cleanup(Infinity), timeoutMs + 1500);
-
-    const waitPort = setInterval(async () => {
-      if (finished) return clearInterval(waitPort);
-      try {
-        const ms = await new Promise((res) => {
-          const s = net.connect({ host: "127.0.0.1", port }, () => {
-            try { s.destroy(); } catch {}
-            res(Date.now() - start);
-          });
-          s.setTimeout(200);
-          s.on("timeout", () => { try { s.destroy(); } catch {} res(Infinity); });
-          s.on("error", () => { try { s.destroy(); } catch {} res(Infinity); });
-        });
-        if (ms === Infinity) return;
-        clearInterval(waitPort);
-        try {
-          execFileSync("curl", [
-            "-s", "-o", "/dev/null",
-            "-w", "%{time_total}",
-            "--socks5-hostname", `127.0.0.1:${port}`,
-            "--max-time", String(Math.ceil(timeoutMs / 1000)),
-            TEST_URL
-          ], { encoding: "utf8", timeout: timeoutMs + 1000 }).trim();
-          const total = Date.now() - start;
-          clearTimeout(killer);
-          cleanup(total);
-        } catch {
-          clearTimeout(killer);
-          cleanup(Infinity);
-        }
-      } catch {}
-    }, 150);
-  });
-}
-
-async function xrayCheck(items, maxTests) {
-  const out = new Array(items.length).fill(Infinity);
-  const limit = Math.min(items.length, maxTests);
-  let basePort = 20000;
-  for (let i = 0; i < limit; i++) {
-    out[i] = await runXrayTest(items[i], basePort++, XRAY_MAX + 700);
-  }
-  return out;
 }
 
 async function build(lists) {
@@ -205,27 +125,25 @@ async function build(lists) {
   }
   if (!candidates.length) return null;
 
-  const tcp = await pingInBatches(candidates, TCP_MAX + 50, 30);
-  const tcpPass = [];
-  for (let i = 0; i < candidates.length; i++) {
-    if (tcp[i] <= TCP_MAX) tcpPass.push(candidates[i]);
-  }
-  if (!tcpPass.length) return null;
-
-  const xrayMs = await xrayCheck(tcpPass, MAX_XRAY_TESTS);
+  const pings = await pingInBatches(candidates, MAX_PING + 100);
 
   const perSubCount = new Array(lists.length).fill(0);
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
+    const local = [];
     for (const o of lists[li]) {
       const key = JSON.stringify({ ...o, tag: undefined });
-      const idx = tcpPass.findIndex(
+      const idx = candidates.findIndex(
         c => JSON.stringify({ ...c, tag: undefined }) === key
       );
       if (idx < 0) continue;
-      if (perSubCount[li] >= PER_SUB) break;
-      if (xrayMs[idx] > XRAY_MAX) continue;
+      const ms = pings[idx];
+      if (ms > MAX_PING) continue;
       if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
+      local.push({ o, ms });
+    }
+    local.sort((a, b) => a.ms - b.ms);
+    for (const { o } of local.slice(0, PER_SUB)) {
       picked.push(o);
       perSubCount[li]++;
     }
@@ -253,7 +171,7 @@ async function build(lists) {
     burstObservatory: {
       subjectSelector: ["Авто-"],
       pingConfig: {
-        destination: TEST_URL,
+        destination: "https://www.gstatic.com/generate_204",
         interval: "2m",
         sampling: 2,
         timeout: "5s"

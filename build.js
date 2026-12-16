@@ -1,19 +1,24 @@
 // build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
-// Фильтрует серверы по TCP-задержке 0–300 мс.
+// Двухступенчатый фильтр: TCP ≤300 мс → проверка через локальный Xray ≤800 мс.
 
 const fs = require('fs');
 const https = require('https');
 const http = require('http');
 const net = require('net');
+const { spawn, execFileSync } = require('child_process');
+const os = require('os');
+const path = require('path');
 
 const SUBS = [
   "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
-const PER_SUB = 6;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
-const MAX_PING = 300;     // мс, порог TCP-пинга (0–300)
-const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
+const PER_SUB = 5;         // серверов из каждой подписки после всех проверок
+const TCP_MAX = 300;       // мс, грубый TCP-фильтр
+const XRAY_MAX = 800;      // мс, реальный пинг через прокси
+const MAX_XRAY_TESTS = 40; // максимум кандидатов на Xray-проверку
+const TEST_URL = "https://www.gstatic.com/generate_204";
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -96,7 +101,7 @@ function tcpPing(host, port, timeout) {
   });
 }
 
-async function pingInBatches(items, limit) {
+async function pingInBatches(items, limit, concurrency) {
   const results = new Array(items.length);
   let idx = 0;
   async function worker() {
@@ -111,9 +116,89 @@ async function pingInBatches(items, limit) {
     }
   }
   await Promise.all(
-    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
+    Array.from({ length: Math.min(concurrency, items.length) }, worker)
   );
   return results;
+}
+
+// --- Xray-проверка одного outbound ---
+
+function runXrayTest(outbound, port, timeoutMs) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "xray-"));
+  const cfgPath = path.join(tmpDir, "config.json");
+  const cfg = {
+    log: { loglevel: "error" },
+    inbounds: [{
+      listen: "127.0.0.1",
+      port,
+      protocol: "socks",
+      tag: "socks",
+      settings: { udp: false }
+    }],
+    outbounds: [outbound]
+  };
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg));
+
+  return new Promise((resolve) => {
+    const child = spawn("xray", ["run", "-c", cfgPath], { stdio: "ignore" });
+    const start = Date.now();
+    let finished = false;
+
+    const cleanup = (ms) => {
+      if (finished) return;
+      finished = true;
+      try { child.kill("SIGKILL"); } catch {}
+      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+      resolve(ms);
+    };
+
+    const killer = setTimeout(() => cleanup(Infinity), timeoutMs + 1500);
+
+    // ждём, пока socks-порт начнёт принимать соединения
+    const waitPort = setInterval(async () => {
+      if (finished) return clearInterval(waitPort);
+      try {
+        const ms = await new Promise((res) => {
+          const s = net.connect({ host: "127.0.0.1", port }, () => {
+            try { s.destroy(); } catch {}
+            res(Date.now() - start);
+          });
+          s.setTimeout(200);
+          s.on("timeout", () => { try { s.destroy(); } catch {} res(Infinity); });
+          s.on("error", () => { try { s.destroy(); } catch {} res(Infinity); });
+        });
+        if (ms === Infinity) return;
+        clearInterval(waitPort);
+        try {
+          const t = execFileSync("curl", [
+            "-s", "-o", "/dev/null",
+            "-w", "%{time_total}",
+            "--socks5-hostname", `127.0.0.1:${port}`,
+            "--max-time", String(Math.ceil(timeoutMs / 1000)),
+            TEST_URL
+          ], { encoding: "utf8", timeout: timeoutMs + 1000 }).trim();
+          const sec = parseFloat(t);
+          const total = isNaN(sec) ? Infinity : Date.now() - start;
+          clearTimeout(killer);
+          cleanup(total);
+        } catch {
+          clearTimeout(killer);
+          cleanup(Infinity);
+        }
+      } catch {}
+    }, 150);
+  });
+}
+
+async function xrayCheck(items, maxTests) {
+  const out = new Array(items.length).fill(Infinity);
+  const limit = Math.min(items.length, maxTests);
+  let basePort = 20000;
+  for (let i = 0; i < limit; i++) {
+    const ms = await runXrayTest(items[i], basePort++, XRAY_MAX + 700);
+    out[i] = ms;
+  }
+  return out;
 }
 
 async function build(lists) {
@@ -128,20 +213,29 @@ async function build(lists) {
   }
   if (!candidates.length) return null;
 
-  const pings = await pingInBatches(candidates, MAX_PING + 50);
+  // 1) грубый TCP-фильтр
+  const tcp = await pingInBatches(candidates, TCP_MAX + 50, 30);
+  const tcpPass = [];
+  for (let i = 0; i < candidates.length; i++) {
+    if (tcp[i] <= TCP_MAX) tcpPass.push(candidates[i]);
+  }
+  if (!tcpPass.length) return null;
 
+  // 2) реальная проверка через Xray (первые MAX_XRAY_TESTS)
+  const xrayMs = await xrayCheck(tcpPass, MAX_XRAY_TESTS);
+
+  // 3) отбираем ≤ XRAY_MAX, по PER_SUB на подписку
   const perSubCount = new Array(lists.length).fill(0);
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
     for (const o of lists[li]) {
       const key = JSON.stringify({ ...o, tag: undefined });
-      const idx = candidates.findIndex(
+      const idx = tcpPass.findIndex(
         c => JSON.stringify({ ...c, tag: undefined }) === key
       );
       if (idx < 0) continue;
       if (perSubCount[li] >= PER_SUB) break;
-      const ms = pings[idx];
-      if (ms > MAX_PING) continue;
+      if (xrayMs[idx] > XRAY_MAX) continue;
       if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
       picked.push(o);
       perSubCount[li]++;
@@ -170,7 +264,7 @@ async function build(lists) {
     burstObservatory: {
       subjectSelector: ["Авто-"],
       pingConfig: {
-        destination: "https://www.gstatic.com/generate_204",
+        destination: TEST_URL,
         interval: "2m",
         sampling: 2,
         timeout: "5s"

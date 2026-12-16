@@ -1,25 +1,100 @@
-name: build
+// Собирает auto.json из подписок (GitHub Actions, Node 20).
+const SUBS = [
+  "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
+  "https://pozor.bond/sub/unlisted-vpn-free",
+  "https://raw.githubusercontent.com/luxxuria/harvester/main/ping_tested.txt",
+];
+const PER_SUB = 10; // сколько серверов брать из каждой подписки
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "17 */2 * * *"
+function fromLink(link) {
+  const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
+  if (!m) return null;
+  const [, id, host, port, query = "", name = ""] = m;
+  const q = {};
+  for (const pair of query.split("&")) {
+    const [k, ...v] = pair.split("=");
+    q[k] = safe(v.join("="));
+  }
+  const net = q.type || "tcp", sec = q.security || "none";
+  const user = { id, encryption: q.encryption || "none" };
+  if (q.flow) user.flow = q.flow;
+  const ss = { network: net, security: sec };
+  if (sec === "tls" || sec === "reality") {
+    const t = { serverName: q.sni || host, fingerprint: q.fp || "chrome" };
+    if (sec === "reality") Object.assign(t, { publicKey: q.pbk || "", shortId: q.sid || "" });
+    else if (q.alpn) t.alpn = q.alpn.split(",");
+    ss[sec + "Settings"] = t;
+  }
+  if (net === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
+  if (net === "ws" || net === "xhttp") {
+    ss[net + "Settings"] = { path: q.path || "/", host: q.host || "" };
+    if (net === "xhttp" && q.mode) ss.xhttpSettings.mode = q.mode;
+  }
+  return { protocol: "vless", tag: safe(name), streamSettings: ss,
+    settings: { vnext: [{ address: host.replace(/[\[\]]/g, ""), port: Number(port), users: [user] }] } };
+}
 
-permissions:
-  contents: write
+function safe(s) {
+  try { return decodeURIComponent(s); } catch (e) { return s; }
+}
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: node build.js
-      - run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add auto.json
-          git diff --cached --quiet || git commit -m "update auto.json"
-          git push
+function parse(text, decode) {
+  text = text.trim();
+  if (text[0] === "[" || text[0] === "{") {
+    const data = JSON.parse(text);
+    return [].concat(data).flatMap(c => c.outbounds || [])
+      .filter(o => ["vless", "vmess", "trojan", "shadowsocks"].includes(o.protocol));
+  }
+  if (!text.includes("://")) text = decode(text);
+  return text.split(/\r?\n/).map(fromLink).filter(Boolean);
+}
+
+function build(lists) {
+  const seen = new Set(), picked = [];
+  for (const list of lists) {
+    let n = 0;
+    for (const o of list) {
+      const key = JSON.stringify({ ...o, tag: undefined });
+      if (n >= PER_SUB || seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
+      seen.add(key);
+      picked.push(o);
+      n++;
+    }
+  }
+  if (!picked.length) return null;
+  const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
+  return {
+    remarks: "Мой Авто из " + proxies.length,
+    log: { loglevel: "warning" },
+    inbounds: [{ listen: "127.0.0.1", port: 10808, protocol: "socks", tag: "socks",
+      settings: { udp: true }, sniffing: { enabled: true, destOverride: ["http", "tls"] } }],
+    outbounds: proxies.concat({ protocol: "freedom", tag: "direct" }),
+    burstObservatory: { subjectSelector: ["Авто-"], pingConfig: {
+      destination: "https://www.gstatic.com/generate_204", interval: "2m", sampling: 2, timeout: "5s" } },
+    routing: {
+      balancers: [{ tag: "pool", selector: ["Авто-"], strategy: { type: "leastPing" } }],
+      rules: [
+        { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
+        { type: "field", balancerTag: "pool", network: "tcp,udp" }] } };
+}
+
+async function main() {
+  const lists = [];
+  for (const url of SUBS) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "v2rayNG" }, signal: AbortSignal.timeout(30000) });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const list = parse(await res.text(), t => Buffer.from(t, "base64").toString("utf8"));
+      console.log(url, list.length);
+      lists.push(list);
+    } catch (e) {
+      console.log(url, "не загрузилась:", e.message);
+    }
+  }
+  const config = build(lists);
+  if (!config) throw new Error("Серверы не найдены, старый auto.json сохранён");
+  require("fs").writeFileSync("auto.json", JSON.stringify([config], null, 1));
+  console.log("Серверов:", config.outbounds.length - 1);
+}
+
+main().catch(e => { console.error(e.message); process.exit(1); });

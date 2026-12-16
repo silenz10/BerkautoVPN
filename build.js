@@ -1,5 +1,5 @@
-// build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
-// Двухступенчатый фильтр: TCP ≤300 мс → проверка через локальный Xray ≤800 мс.
+// build.js — собирает "Авто"-конфиг (Xray JSON) только из VLESS-серверов.
+// Фильтр: TCP ≤300 мс → проверка через локальный Xray ≤800 мс.
 
 const fs = require('fs');
 const https = require('https');
@@ -14,10 +14,10 @@ const SUBS = [
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
-const PER_SUB = 5;         // серверов из каждой подписки после всех проверок
-const TCP_MAX = 300;       // мс, грубый TCP-фильтр
-const XRAY_MAX = 800;      // мс, реальный пинг через прокси
-const MAX_XRAY_TESTS = 40; // максимум кандидатов на Xray-проверку
+const PER_SUB = 5;
+const TCP_MAX = 300;
+const XRAY_MAX = 800;
+const MAX_XRAY_TESTS = 40;
 const TEST_URL = "https://www.gstatic.com/generate_204";
 
 function fromLink(link) {
@@ -67,18 +67,15 @@ function parse(text, decode) {
   if (text[0] === "[" || text[0] === "{") {
     const data = JSON.parse(text);
     return [].concat(data).flatMap(c => c.outbounds || [])
-      .filter(o => ["vless", "vmess", "trojan", "shadowsocks"].includes(o.protocol));
+      .filter(o => o.protocol === "vless");
   }
   if (!text.includes("://")) text = decode(text);
   return text.split(/\r?\n/).map(fromLink).filter(Boolean);
 }
 
 function getHostPort(o) {
-  const s = o.settings || {};
-  const v = s.vnext?.[0];
-  const sv = s.servers?.[0];
+  const v = o.settings?.vnext?.[0];
   if (v) return { host: v.address, port: v.port };
-  if (sv) return { host: sv.address, port: sv.port };
   return null;
 }
 
@@ -121,8 +118,6 @@ async function pingInBatches(items, limit, concurrency) {
   return results;
 }
 
-// --- Xray-проверка одного outbound ---
-
 function runXrayTest(outbound, port, timeoutMs) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "xray-"));
   const cfgPath = path.join(tmpDir, "config.json");
@@ -154,7 +149,6 @@ function runXrayTest(outbound, port, timeoutMs) {
 
     const killer = setTimeout(() => cleanup(Infinity), timeoutMs + 1500);
 
-    // ждём, пока socks-порт начнёт принимать соединения
     const waitPort = setInterval(async () => {
       if (finished) return clearInterval(waitPort);
       try {
@@ -170,15 +164,14 @@ function runXrayTest(outbound, port, timeoutMs) {
         if (ms === Infinity) return;
         clearInterval(waitPort);
         try {
-          const t = execFileSync("curl", [
+          execFileSync("curl", [
             "-s", "-o", "/dev/null",
             "-w", "%{time_total}",
             "--socks5-hostname", `127.0.0.1:${port}`,
             "--max-time", String(Math.ceil(timeoutMs / 1000)),
             TEST_URL
           ], { encoding: "utf8", timeout: timeoutMs + 1000 }).trim();
-          const sec = parseFloat(t);
-          const total = isNaN(sec) ? Infinity : Date.now() - start;
+          const total = Date.now() - start;
           clearTimeout(killer);
           cleanup(total);
         } catch {
@@ -195,8 +188,7 @@ async function xrayCheck(items, maxTests) {
   const limit = Math.min(items.length, maxTests);
   let basePort = 20000;
   for (let i = 0; i < limit; i++) {
-    const ms = await runXrayTest(items[i], basePort++, XRAY_MAX + 700);
-    out[i] = ms;
+    out[i] = await runXrayTest(items[i], basePort++, XRAY_MAX + 700);
   }
   return out;
 }
@@ -213,7 +205,6 @@ async function build(lists) {
   }
   if (!candidates.length) return null;
 
-  // 1) грубый TCP-фильтр
   const tcp = await pingInBatches(candidates, TCP_MAX + 50, 30);
   const tcpPass = [];
   for (let i = 0; i < candidates.length; i++) {
@@ -221,10 +212,8 @@ async function build(lists) {
   }
   if (!tcpPass.length) return null;
 
-  // 2) реальная проверка через Xray (первые MAX_XRAY_TESTS)
   const xrayMs = await xrayCheck(tcpPass, MAX_XRAY_TESTS);
 
-  // 3) отбираем ≤ XRAY_MAX, по PER_SUB на подписку
   const perSubCount = new Array(lists.length).fill(0);
   const picked = [];
   for (let li = 0; li < lists.length; li++) {

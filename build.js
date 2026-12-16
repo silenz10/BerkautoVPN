@@ -1,5 +1,5 @@
-// build.js — собирает список vless:// ссылок из бесплатных подписок.
-// Фильтрует по TCP-пингу 0–500 мс. Вывод: auto.txt (по ссылке на строку).
+// build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
+// Фильтрует серверы по TCP-задержке 0–500 мс.
 
 const fs = require('fs');
 const https = require('https');
@@ -14,9 +14,9 @@ const SUBS = [
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
-const PER_SUB = 5;
-const MAX_PING = 500;
-const CONCURRENCY = 30;
+const PER_SUB = 5;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
+const MAX_PING = 500;     // мс, порог TCP-пинга (0–500)
+const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -48,44 +48,6 @@ function fromLink(link) {
 
 function safe(s) {
   try { return decodeURIComponent(s); } catch (e) { return s; }
-}
-
-function toLink(o) {
-  const v = o.settings?.vnext?.[0];
-  if (!v) return null;
-  const u = v.users?.[0];
-  if (!u) return null;
-  const ss = o.streamSettings || {};
-  const netw = ss.network || "tcp";
-  const sec = ss.security || "none";
-  const params = new URLSearchParams();
-  params.set("type", netw);
-  params.set("security", sec);
-  if (u.flow) params.set("flow", u.flow);
-  if (u.encryption && u.encryption !== "none") params.set("encryption", u.encryption);
-  if (sec === "tls" || sec === "reality") {
-    const t = ss[sec + "Settings"] || {};
-    if (t.serverName) params.set("sni", t.serverName);
-    if (t.fingerprint) params.set("fp", t.fingerprint);
-    if (t.alpn) params.set("alpn", Array.isArray(t.alpn) ? t.alpn.join(",") : t.alpn);
-    if (sec === "reality") {
-      if (t.publicKey) params.set("pbk", t.publicKey);
-      if (t.shortId) params.set("sid", t.shortId);
-    }
-  }
-  if (netw === "grpc") {
-    const g = ss.grpcSettings || {};
-    if (g.serviceName) params.set("serviceName", g.serviceName);
-  }
-  if (netw === "ws" || netw === "xhttp") {
-    const w = ss[netw + "Settings"] || {};
-    if (w.path) params.set("path", w.path);
-    if (w.host) params.set("host", w.host);
-    if (netw === "xhttp" && w.mode) params.set("mode", w.mode);
-  }
-  const host = v.address.includes(":") ? `[${v.address}]` : v.address;
-  const name = encodeURIComponent(o.tag || "");
-  return `vless://${u.id}@${host}:${v.port}?${params.toString()}#${name}`;
 }
 
 function parse(text, decode) {
@@ -168,10 +130,20 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  const links = picked.map(toLink).filter(Boolean);
-  if (!links.length) return null;
-
-  return links.join("\n") + "\n";
+  const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
+  return {
+    remarks: "ZZZZZZALUPA 🦅 сосал раз " + proxies.length,
+    log: { loglevel: "warning" },
+    inbounds: [{ listen: "127.0.0.1", port: 10808, protocol: "socks", tag: "socks",
+      settings: { udp: true }, sniffing: { enabled: true, destOverride: ["http", "tls"] } }],
+    outbounds: proxies.concat({ protocol: "freedom", tag: "direct" }),
+    burstObservatory: { subjectSelector: ["Авто-"], pingConfig: {
+      destination: "https://www.gstatic.com/generate_204", interval: "2m", sampling: 2, timeout: "5s" } },
+    routing: {
+      balancers: [{ tag: "pool", selector: ["Авто-"], strategy: { type: "leastPing" } }],
+      rules: [
+        { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
+        { type: "field", balancerTag: "pool", network: "tcp,udp" }] } };
 }
 
 // ==== Node.js-обвязка ====
@@ -215,8 +187,8 @@ async function main() {
   }
   const config = await build(lists);
   if (config) {
-    fs.writeFileSync("auto.txt", config);
-    report.push("Записано ссылок: " + config.trim().split("\n").length);
+    fs.writeFileSync("auto.json", JSON.stringify(config));
+    report.push("Записано серверов: " + (config.outbounds.length - 2));
   } else {
     report.push("Серверы не найдены");
   }
@@ -226,5 +198,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing, toLink };
+  module.exports = { parse, build, tcpPing };
 }

@@ -1,10 +1,17 @@
-// Собирает auto.json из подписок (GitHub Actions, Node 20).
+// build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
+// Порт скрипта Scriptable на Node.js для GitHub Actions.
+// Результат пишется в auto.json — постоянная ссылка на него добавляется в INCY.
+
+const fs = require('fs');
+const https = require('https');
+const http = require('http');
+
 const SUBS = [
   "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://raw.githubusercontent.com/luxxuria/harvester/main/ping_tested.txt",
 ];
-const PER_SUB = 10; // сколько серверов брать из каждой подписки
+const PER_SUB = 5; // сколько серверов брать из каждой подписки
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -78,23 +85,56 @@ function build(lists) {
         { type: "field", balancerTag: "pool", network: "tcp,udp" }] } };
 }
 
+// ==== Node.js-обвязка вместо Scriptable ====
+
+function getUrl(url, redirectsLeft) {
+  if (redirectsLeft === undefined) redirectsLeft = 5;
+  return new Promise(function (resolve, reject) {
+    const mod = url.indexOf("https:") === 0 ? https : http;
+    const req = mod.get(url, { headers: { "User-Agent": "v2rayNG" } }, function (res) {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
+        return resolve(getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1));
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error("HTTP " + res.statusCode));
+      }
+      const chunks = [];
+      res.on("data", function (c) { chunks.push(c); });
+      res.on("end", function () { resolve(Buffer.concat(chunks).toString("utf8")); });
+    });
+    req.setTimeout(30000, function () { req.destroy(new Error("timeout")); });
+    req.on("error", reject);
+  });
+}
+
+const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
+
 async function main() {
-  const lists = [];
-  for (const url of SUBS) {
+  const lists = [], report = [];
+  for (const [i, url] of SUBS.entries()) {
     try {
-      const res = await fetch(url, { headers: { "User-Agent": "v2rayNG" }, signal: AbortSignal.timeout(30000) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const list = parse(await res.text(), t => Buffer.from(t, "base64").toString("utf8"));
-      console.log(url, list.length);
+      const list = parse(await getUrl(url), decodeBase64);
       lists.push(list);
+      report.push("Подписка " + (i + 1) + ": " + list.length);
     } catch (e) {
-      console.log(url, "не загрузилась:", e.message);
+      report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
   const config = build(lists);
-  if (!config) throw new Error("Серверы не найдены, старый auto.json сохранён");
-  require("fs").writeFileSync("auto.json", JSON.stringify([config], null, 1));
-  console.log("Серверов:", config.outbounds.length - 1);
+  if (config) {
+    fs.writeFileSync("auto.json", JSON.stringify(config));
+    report.push("Записано серверов: " + (config.outbounds.length - 1));
+  } else {
+    report.push("Серверы не найдены");
+  }
+  console.log(report.join("\n"));
 }
 
-main().catch(e => { console.error(e.message); process.exit(1); });
+if (require.main === module) {
+  main().catch(function (e) { console.error(e); process.exit(1); });
+} else {
+  module.exports = { parse, build };
+}

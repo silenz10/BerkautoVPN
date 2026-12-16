@@ -14,8 +14,8 @@ const SUBS = [
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
-const PER_SUB = 5;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
-const MAX_PING = 500;     // мс, порог TCP-пинга (0–500)
+const PER_SUB = 2;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
+const MAX_PING = 300;     // мс, порог TCP-пинга (0–500)
 const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
 
 function fromLink(link) {

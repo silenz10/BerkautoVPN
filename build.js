@@ -9,9 +9,7 @@ const net = require('net');
 const SUBS = [
   "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
   "https://pozor.bond/sub/unlisted-vpn-free",
-  "https://raw.githubusercontent.com/luxxuria/harvester/main/ping_tested.txt",
-  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
-  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
+json",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
 const PER_SUB = 2;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра

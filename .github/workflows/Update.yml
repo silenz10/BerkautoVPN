@@ -16,13 +16,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Xray
-        run: |
-          curl -L -o xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
-          unzip -q xray.zip xray
-          chmod +x xray
-          sudo mv xray /usr/local/bin/xray
-          xray version
       - run: node build.js
       - run: |
           git config user.name "github-actions"

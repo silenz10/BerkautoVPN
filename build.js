@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 
 const SUBS = [
-  "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
+  "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];

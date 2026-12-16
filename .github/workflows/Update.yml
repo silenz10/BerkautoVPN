@@ -1,4 +1,4 @@
-name: Update
+name: AutoBerkVPN
 
 on:
   workflow_dispatch:

@@ -1,10 +1,10 @@
 name: AutoBerkVPN
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "17 */2 * * *"
-
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    
 permissions:
   contents: write
 

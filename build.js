@@ -71,7 +71,7 @@ function build(lists) {
   if (!picked.length) return null;
   const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
   return {
-    remarks: "Мой Авто из " + proxies.length,
+    remarks: "BerkVPN🦅 Легенды" + proxies.length,
     log: { loglevel: "warning" },
     inbounds: [{ listen: "127.0.0.1", port: 10808, protocol: "socks", tag: "socks",
       settings: { udp: true }, sniffing: { enabled: true, destOverride: ["http", "tls"] } }],

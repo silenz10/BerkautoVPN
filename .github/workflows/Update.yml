@@ -1,4 +1,4 @@
-name: build
+name: Update
 
 on:
   workflow_dispatch:

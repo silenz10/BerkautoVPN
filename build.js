@@ -1,5 +1,5 @@
 // build.js — собирает "Авто"-конфиг (Xray JSON) из бесплатных подписок.
-// Фильтрует серверы по TCP-задержке 0–500 мс.
+// Фильтрует серверы по TCP-задержке 0–300 мс.
 
 const fs = require('fs');
 const https = require('https');
@@ -9,11 +9,10 @@ const net = require('net');
 const SUBS = [
   "https://raw.githubusercontent.com/rvvg/proxy-subs/main/subs/top100.json",
   "https://pozor.bond/sub/unlisted-vpn-free",
-json",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
 const PER_SUB = 2;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
-const MAX_PING = 300;     // мс, порог TCP-пинга (0–500)
+const MAX_PING = 300;     // мс, порог TCP-пинга (0–300)
 const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
 
 function fromLink(link) {
@@ -40,8 +39,18 @@ function fromLink(link) {
     ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
     if (netw === "xhttp" && q.mode) ss.xhttpSettings.mode = q.mode;
   }
-  return { protocol: "vless", tag: safe(name), streamSettings: ss,
-    settings: { vnext: [{ address: host.replace(/[\[\]]/g, ""), port: Number(port), users: [user] }] } };
+  return {
+    protocol: "vless",
+    tag: safe(name),
+    streamSettings: ss,
+    settings: {
+      vnext: [{
+        address: host.replace(/[\[\]]/g, ""),
+        port: Number(port),
+        users: [user]
+      }]
+    }
+  };
 }
 
 function safe(s) {
@@ -73,7 +82,13 @@ function tcpPing(host, port, timeout) {
     const start = Date.now();
     const sock = net.connect({ host, port });
     let done = false;
-    const finish = (ms) => { if (!done) { done = true; try { sock.destroy(); } catch {} resolve(ms); } };
+    const finish = (ms) => {
+      if (!done) {
+        done = true;
+        try { sock.destroy(); } catch {}
+        resolve(ms);
+      }
+    };
     sock.setTimeout(timeout);
     sock.on("connect", () => finish(Date.now() - start));
     sock.on("timeout", () => finish(Infinity));
@@ -88,11 +103,16 @@ async function pingInBatches(items, limit) {
     while (idx < items.length) {
       const i = idx++;
       const hp = getHostPort(items[i]);
-      if (!hp) { results[i] = Infinity; continue; }
+      if (!hp) {
+        results[i] = Infinity;
+        continue;
+      }
       results[i] = await tcpPing(hp.host, hp.port, limit);
     }
   }
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
+  );
   return results;
 }
 
@@ -115,7 +135,9 @@ async function build(lists) {
   for (let li = 0; li < lists.length; li++) {
     for (const o of lists[li]) {
       const key = JSON.stringify({ ...o, tag: undefined });
-      const idx = candidates.findIndex(c => JSON.stringify({ ...c, tag: undefined }) === key);
+      const idx = candidates.findIndex(
+        c => JSON.stringify({ ...c, tag: undefined }) === key
+      );
       if (idx < 0) continue;
       if (perSubCount[li] >= PER_SUB) break;
       const ms = pings[idx];
@@ -128,20 +150,44 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  const proxies = picked.map((o, i) => ({ ...o, tag: "Авто-" + String(i + 1).padStart(2, "0") }));
+  const proxies = picked.map((o, i) => ({
+    ...o,
+    tag: "Авто-" + String(i + 1).padStart(2, "0")
+  }));
+
   return {
     remarks: "ZZZZZZALUPA 🦅 сосал раз " + proxies.length,
     log: { loglevel: "warning" },
-    inbounds: [{ listen: "127.0.0.1", port: 10808, protocol: "socks", tag: "socks",
-      settings: { udp: true }, sniffing: { enabled: true, destOverride: ["http", "tls"] } }],
+    inbounds: [{
+      listen: "127.0.0.1",
+      port: 10808,
+      protocol: "socks",
+      tag: "socks",
+      settings: { udp: true },
+      sniffing: { enabled: true, destOverride: ["http", "tls"] }
+    }],
     outbounds: proxies.concat({ protocol: "freedom", tag: "direct" }),
-    burstObservatory: { subjectSelector: ["Авто-"], pingConfig: {
-      destination: "https://www.gstatic.com/generate_204", interval: "2m", sampling: 2, timeout: "5s" } },
+    burstObservatory: {
+      subjectSelector: ["Авто-"],
+      pingConfig: {
+        destination: "https://www.gstatic.com/generate_204",
+        interval: "2m",
+        sampling: 2,
+        timeout: "5s"
+      }
+    },
     routing: {
-      balancers: [{ tag: "pool", selector: ["Авто-"], strategy: { type: "leastPing" } }],
+      balancers: [{
+        tag: "pool",
+        selector: ["Авто-"],
+        strategy: { type: "leastPing" }
+      }],
       rules: [
         { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
-        { type: "field", balancerTag: "pool", network: "tcp,udp" }] } };
+        { type: "field", balancerTag: "pool", network: "tcp,udp" }
+      ]
+    }
+  };
 }
 
 // ==== Node.js-обвязка ====
@@ -150,26 +196,35 @@ function getUrl(url, redirectsLeft) {
   if (redirectsLeft === undefined) redirectsLeft = 5;
   return new Promise(function (resolve, reject) {
     const mod = url.indexOf("https:") === 0 ? https : http;
-    const req = mod.get(url, { headers: { "User-Agent": "v2rayNG" } }, function (res) {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        res.resume();
-        if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
-        return resolve(getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1));
+    const req = mod.get(
+      url,
+      { headers: { "User-Agent": "v2rayNG" } },
+      function (res) {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
+          return resolve(
+            getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1)
+          );
+        }
+        if (res.statusCode !== 200) {
+          res.resume();
+          return reject(new Error("HTTP " + res.statusCode));
+        }
+        const chunks = [];
+        res.on("data", function (c) { chunks.push(c); });
+        res.on("end", function () {
+          resolve(Buffer.concat(chunks).toString("utf8"));
+        });
       }
-      if (res.statusCode !== 200) {
-        res.resume();
-        return reject(new Error("HTTP " + res.statusCode));
-      }
-      const chunks = [];
-      res.on("data", function (c) { chunks.push(c); });
-      res.on("end", function () { resolve(Buffer.concat(chunks).toString("utf8")); });
-    });
+    );
     req.setTimeout(30000, function () { req.destroy(new Error("timeout")); });
     req.on("error", reject);
   });
 }
 
-const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
+const decodeBase64 = (t) =>
+  Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
 
 async function main() {
   const lists = [], report = [];

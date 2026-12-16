@@ -12,7 +12,7 @@ const SUBS = [
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
 ];
 const PER_SUB = 2;        // сколько серверов брать из каждой подписки ПОСЛЕ фильтра
-const MAX_PING = 300;     // мс, порог TCP-пинга (0–300)
+const MAX_PING = 100;     // мс, порог TCP-пинга (0–300)
 const CONCURRENCY = 30;   // сколько серверов пингуем одновременно
 
 function fromLink(link) {

@@ -1,5 +1,6 @@
-// build.js — оптимальная сборка "Авто"-конфига (Xray JSON) из 3 подписок.
-// Только VLESS, TCP-фильтр ≤400 мс, сортировка по задержке, без Xray-проверки.
+// build.js — динамический список VLESS-серверов + AUTO|Быстрый.
+// Берёт все серверы, прошедшие TCP ≤400 мс, без жёсткого лимита на подписку.
+// Серверы, которые не пингуются или медленнее 400 мс, автоматически исчезают.
 
 const fs = require('fs');
 const https = require('https');
@@ -10,10 +11,11 @@ const SUBS = [
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
+  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
 ];
-const PER_SUB = 5;      // сколько серверов брать из каждой подписки
-const MAX_PING = 400;   // мс, TCP-порог
-const CONCURRENCY = 30; // параллельных TCP-проверок
+const PER_SUB = 20;     // мягкий предел на подписку (чтобы не раздувать конфиг)
+const MAX_PING = 400;   // мс, порог TCP
+const CONCURRENCY = 30;
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -100,10 +102,7 @@ async function pingInBatches(items, limit) {
     while (idx < items.length) {
       const i = idx++;
       const hp = getHostPort(items[i]);
-      if (!hp) {
-        results[i] = Infinity;
-        continue;
-      }
+      if (!hp) { results[i] = Infinity; continue; }
       results[i] = await tcpPing(hp.host, hp.port, limit);
     }
   }
@@ -127,7 +126,6 @@ async function build(lists) {
 
   const pings = await pingInBatches(candidates, MAX_PING + 100);
 
-  const perSubCount = new Array(lists.length).fill(0);
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
     const local = [];
@@ -145,7 +143,6 @@ async function build(lists) {
     local.sort((a, b) => a.ms - b.ms);
     for (const { o } of local.slice(0, PER_SUB)) {
       picked.push(o);
-      perSubCount[li]++;
     }
   }
 
@@ -155,6 +152,11 @@ async function build(lists) {
     ...o,
     tag: "Авто-" + String(i + 1).padStart(2, "0")
   }));
+
+  const autoNode = {
+    ...JSON.parse(JSON.stringify(proxies[0])),
+    tag: "AUTO|Быстрый"
+  };
 
   return {
     remarks: "ZZZZZZALUPA 🦅 сосал раз " + proxies.length,
@@ -167,27 +169,7 @@ async function build(lists) {
       settings: { udp: true },
       sniffing: { enabled: true, destOverride: ["http", "tls"] }
     }],
-    outbounds: proxies.concat({ protocol: "freedom", tag: "direct" }),
-    burstObservatory: {
-      subjectSelector: ["Авто-"],
-      pingConfig: {
-        destination: "https://www.gstatic.com/generate_204",
-        interval: "2m",
-        sampling: 2,
-        timeout: "5s"
-      }
-    },
-    routing: {
-      balancers: [{
-        tag: "pool",
-        selector: ["Авто-"],
-        strategy: { type: "leastPing" }
-      }],
-      rules: [
-        { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
-        { type: "field", balancerTag: "pool", network: "tcp,udp" }
-      ]
-    }
+    outbounds: [autoNode].concat(proxies).concat({ protocol: "freedom", tag: "direct" })
   };
 }
 
@@ -242,7 +224,7 @@ async function main() {
   const config = await build(lists);
   if (config) {
     fs.writeFileSync("auto.json", JSON.stringify(config));
-    report.push("Записано серверов: " + (config.outbounds.length - 2));
+    report.push("Записано серверов: " + (config.outbounds.length - 1));
   } else {
     report.push("Серверы не найдены");
   }

@@ -1,6 +1,5 @@
-// build.js — динамический список VLESS-серверов + AUTO|Быстрый.
-// Берёт все серверы, прошедшие TCP ≤400 мс, без жёсткого лимита на подписку.
-// Серверы, которые не пингуются или медленнее 400 мс, автоматически исчезают.
+// build.js — VLESS-серверы с именем BerkVPN + отдельный AUTO-узел.
+// Провайдер (remarks) остаётся ZZZZZZALUPA 🦅 сосал раз N.
 
 const fs = require('fs');
 const https = require('https');
@@ -13,8 +12,12 @@ const SUBS = [
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
 ];
-const PER_SUB = 20;     // мягкий предел на подписку (чтобы не раздувать конфиг)
-const MAX_PING = 400;   // мс, порог TCP
+
+const PROVIDER_PREFIX = "🦅Какал стоя раз";
+const SERVER_NAME = "BerkVPN";
+const AUTO_TAG = "AUTO";
+const PER_SUB = 20;
+const MAX_PING = 400;
 const CONCURRENCY = 30;
 
 function fromLink(link) {
@@ -148,18 +151,20 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  const proxies = picked.map((o, i) => ({
+  // все обычные серверы — с именем BerkVPN
+  const proxies = picked.map((o) => ({
     ...o,
-    tag: "Авто-" + String(i + 1).padStart(2, "0")
+    tag: SERVER_NAME
   }));
 
+  // уникальный AUTO-узел (копия первого сервера, но с отдельным тегом)
   const autoNode = {
     ...JSON.parse(JSON.stringify(proxies[0])),
-    tag: "AUTO|Быстрый"
+    tag: AUTO_TAG
   };
 
   return {
-    remarks: "ZZZZZZALUPA 🦅 сосал раз " + proxies.length,
+    remarks: `${PROVIDER_PREFIX} ${proxies.length}`,
     log: { loglevel: "warning" },
     inbounds: [{
       listen: "127.0.0.1",
@@ -224,7 +229,7 @@ async function main() {
   const config = await build(lists);
   if (config) {
     fs.writeFileSync("auto.json", JSON.stringify(config));
-    report.push("Записано серверов: " + (config.outbounds.length - 1));
+    report.push("Записано серверов: " + (config.outbounds.length - 2));
   } else {
     report.push("Серверы не найдены");
   }

@@ -11,11 +11,13 @@ const SUBS = [
 ];
 
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
-const SERVER_NAME = "BerkVPN🦅";
-const AUTO_PREFIX = "АВТО";
+const SERVER_NAME = "BerkVPN";
+const AUTO_PREFIX = "Для Бездарей";
 const PER_SUB = 5;
 const MAX_PING = 400;
 const CONCURRENCY = 30;
+
+const ROUTING_URL = "https://raw.githubusercontent.com/silenz10/BerkautoVPN/main/routing.json";
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -166,8 +168,8 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `АВТО: Кончил раз ${proxies.length} какашками`,
-    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
+    remarks: `Для Бездарей: Самый секс из ${proxies.length} какашек`,
+    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} серверов` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(
@@ -256,7 +258,9 @@ async function main() {
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
+    fs.writeFileSync("routing.txt", `incy://routing/onadd/${ROUTING_URL}\n`);
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push("Файлы: auto.json, routing.txt");
   } else {
     report.push("Серверы не найдены");
   }

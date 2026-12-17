@@ -13,11 +13,11 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "BerkVPN";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = 4;
+const PER_SUB = 5;
 const MAX_PING = 400;
 const CONCURRENCY = 30;
 
-const ROUTING_URL = "https://raw.githubusercontent.com/silenz10/BerkautoVPN/main/routing.json";
+const ROUTING_FILE = "routing.json";
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -168,7 +168,7 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `Кончил ${proxies.length} какашек`,
+    remarks: `🤖АВТОКончил ${proxies.length} какашек`,
     meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
@@ -258,12 +258,20 @@ async function main() {
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
-    fs.writeFileSync("routing.txt", `incy://routing/onadd/${ROUTING_URL}\n`);
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
-    report.push("Файлы: auto.json, routing.txt");
   } else {
     report.push("Серверы не найдены");
   }
+
+  if (fs.existsSync(ROUTING_FILE)) {
+    const json = fs.readFileSync(ROUTING_FILE, "utf8");
+    const b64 = Buffer.from(json, "utf8").toString("base64");
+    fs.writeFileSync("routing.txt", `incy://routing/onadd/${b64}\n`);
+    report.push("routing.txt: base64-ссылка из routing.json");
+  } else {
+    report.push("routing.json не найден — routing.txt не обновлён");
+  }
+
   console.log(report.join("\n"));
 }
 

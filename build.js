@@ -4,15 +4,21 @@ const http = require('http');
 const net = require('net');
 
 const SUBS = [
+  "https://pozor.bond/sub/unlisted-vpn-free",
+  "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
+  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
 ];
 
-const PROVIDER_PREFIX = "🦅Какал стоя раз";
-const SERVER_NAME = "🏴‍☠️BerkVPN🦅";
+const SERVER_NAME = "BerkVPN";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [7, 8]; // 7 из «Белых списков», 8 самых быстрых из остальных
-const MAX_PING = 800;
+const PER_SUB = [10, 10, 10, 30]; // лимит на каждую подписку
+const MAX_PING = 1500;           // смягчённый порог
 const CONCURRENCY = 30;
+
+function safe(s) {
+  try { return decodeURIComponent(s); } catch (e) { return s; }
+}
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -29,8 +35,13 @@ function fromLink(link) {
   const ss = { network: netw, security: sec };
   if (sec === "tls" || sec === "reality") {
     const t = { serverName: q.sni || host, fingerprint: q.fp || "chrome" };
-    if (sec === "reality") Object.assign(t, { publicKey: q.pbk || "", shortId: q.sid || "" });
-    else if (q.alpn) t.alpn = q.alpn.split(",");
+    if (sec === "reality") {
+      // фильтр битого REALITY
+      if (!q.pbk || !q.sid || q.sid.length % 2 !== 0) return null;
+      Object.assign(t, { publicKey: q.pbk, shortId: q.sid });
+    } else if (q.alpn) {
+      t.alpn = q.alpn.split(",");
+    }
     ss[sec + "Settings"] = t;
   }
   if (netw === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
@@ -52,12 +63,9 @@ function fromLink(link) {
   };
 }
 
-function safe(s) {
-  try { return decodeURIComponent(s); } catch (e) { return s; }
-}
-
 function parse(text, decode) {
   text = text.trim();
+  if (!text) return [];
   if (text[0] === "[" || text[0] === "{") {
     const data = JSON.parse(text);
     return [].concat(data).flatMap(c => c.outbounds || [])
@@ -71,6 +79,13 @@ function getHostPort(o) {
   const v = o.settings?.vnext?.[0];
   if (v) return { host: v.address, port: v.port };
   return null;
+}
+
+function dedupKey(o) {
+  const v = o.settings?.vnext?.[0];
+  const u = v?.users?.[0];
+  if (!v || !u) return null;
+  return `${v.address}:${v.port}:${u.id}`;
 }
 
 function tcpPing(host, port, timeout) {
@@ -120,8 +135,8 @@ async function build(lists) {
   const seen = new Set(), candidates = [];
   for (const list of lists) {
     for (const o of list) {
-      const key = JSON.stringify({ ...o, tag: undefined });
-      if (seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
+      const key = dedupKey(o);
+      if (!key || seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
       seen.add(key);
       candidates.push(o);
     }
@@ -132,22 +147,22 @@ async function build(lists) {
 
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
+    const limit = PER_SUB[li] ?? 0;
+    if (!limit) continue;
     const local = [];
     for (const o of lists[li]) {
-      const key = JSON.stringify({ ...o, tag: undefined });
-      const idx = candidates.findIndex(
-        c => JSON.stringify({ ...c, tag: undefined }) === key
-      );
+      const key = dedupKey(o);
+      if (!key) continue;
+      const idx = candidates.findIndex(c => dedupKey(c) === key);
       if (idx < 0) continue;
       const ms = pings[idx];
-      if (li > 0 && ms > MAX_PING) continue; // белые списки берём все: пинг с GitHub для них не показатель
-      if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
+      // первые три подписки берём без жёсткого пинга, whitelist — только <= MAX_PING
+      if (li === 3 && ms > MAX_PING) continue;
+      if (picked.some(p => dedupKey(p) === key)) continue;
       local.push({ o, ms });
     }
     local.sort((a, b) => a.ms - b.ms);
-    for (const { o } of local.slice(0, PER_SUB[li])) {
-      picked.push(o);
-    }
+    for (const { o } of local.slice(0, limit)) picked.push(o);
   }
 
   if (!picked.length) return null;
@@ -163,31 +178,17 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `🤖АВТОКончил ${proxies.length} какашек`,
-    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
+    remarks: `АВТО (${proxies.length})`,
+    meta: { serverDescription: `Автовыбор из ${proxies.length} серверов` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(
       { tag: "direct", protocol: "freedom" },
       { tag: "block", protocol: "blackhole" }
     ),
-    burstObservatory: {
-      subjectSelector: [AUTO_PREFIX],
-      pingConfig: {
-        destination: "https://www.gstatic.com/generate_204",
-        connectivity: "https://www.gstatic.com/generate_204",
-        interval: "2m",
-        sampling: 2,
-        timeout: "5s"
-      }
-    },
+    // без burstObservatory/balancerTag — INCY их не переваривает
     routing: {
-      balancers: [{
-        tag: "pool",
-        selector: [AUTO_PREFIX],
-        strategy: { type: "leastPing" }
-      }],
-      rules: [{ type: "field", network: "tcp,udp", balancerTag: "pool" }]
+      rules: [{ type: "field", network: "tcp,udp", outboundTag: autoOutbounds[0].tag }]
     }
   };
 
@@ -240,21 +241,22 @@ const decodeBase64 = (t) =>
 
 async function main() {
   const lists = [], report = [];
-  try {
-    const data = JSON.parse(await getUrl(SUBS[0]));
-    const isWhite = (c) => /Белые списки/.test(c.remarks || "");
-    for (const part of [data.filter(isWhite), data.filter((c) => !isWhite(c))]) {
-      lists.push(parse(JSON.stringify(part), decodeBase64));
+  for (const [i, url] of SUBS.entries()) {
+    try {
+      const text = await getUrl(url);
+      const list = parse(text, decodeBase64);
+      lists.push(list);
+      report.push(`Подписка ${i + 1}: ${list.length}`);
+    } catch (e) {
+      lists.push([]);
+      report.push(`Подписка ${i + 1}: не загрузилась (${e.message})`);
     }
-    report.push("Белые списки: " + lists[0].length + ", остальные: " + lists[1].length);
-  } catch (e) {
-    report.push("Haven не загрузился (" + e.message + ")");
   }
 
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
-    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push(`Профилей: ${profiles.length} (1 АВТО + ${profiles.length - 1} серверов)`);
   } else {
     report.push("Серверы не найдены");
   }

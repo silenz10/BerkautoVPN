@@ -1,5 +1,5 @@
-// build.js — пишет auto.json (Xray-конфиг) + sub.txt (список vless:// для INCY).
-// Только VLESS, TCP-фильтр ≤400 мс, серверы с именами BerkVPN | 01..NN.
+// build.js — пишет auto.json (Xray + AUTO-балансировщик) и sub.txt (список vless:// для INCY).
+// Только VLESS, TCP ≤400 мс, серверы BerkVPN | 01..NN.
 
 const fs = require('fs');
 const https = require('https');
@@ -58,7 +58,6 @@ function fromLink(link) {
   };
 }
 
-// обратное преобразование outbound -> vless:// ссылка
 function toVlessLink(o, name) {
   const v = o.settings?.vnext?.[0];
   if (!v) return null;
@@ -213,7 +212,27 @@ async function build(lists) {
       settings: { udp: true },
       sniffing: { enabled: true, destOverride: ["http", "tls"] }
     }],
-    outbounds: [autoNode].concat(proxies).concat({ protocol: "freedom", tag: "direct" })
+    outbounds: [autoNode].concat(proxies).concat({ protocol: "freedom", tag: "direct" }),
+    burstObservatory: {
+      subjectSelector: [SERVER_NAME],
+      pingConfig: {
+        destination: "https://www.gstatic.com/generate_204",
+        interval: "2m",
+        sampling: 2,
+        timeout: "5s"
+      }
+    },
+    routing: {
+      balancers: [{
+        tag: "pool",
+        selector: [SERVER_NAME],
+        strategy: { type: "leastPing" }
+      }],
+      rules: [
+        { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
+        { type: "field", balancerTag: "pool", network: "tcp,udp" }
+      ]
+    }
   };
 
   const links = proxies

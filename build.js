@@ -18,6 +18,7 @@ const MAX_PING = 400;
 const CONCURRENCY = 30;
 
 const ROUTING_FILE = "routing.json";
+const ROUTING_URL = "https://raw.githubusercontent.com/silenz10/BerkautoVPN/main/routing.json";
 
 function fromLink(link) {
   const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
@@ -119,6 +120,46 @@ function inbounds() {
     { tag: "socks", listen: "127.0.0.1", port: 10808, protocol: "socks", settings: { udp: true } },
     { tag: "http", listen: "127.0.0.1", port: 10809, protocol: "http", settings: {} }
   ];
+}
+
+function toVlessLink(o, name) {
+  const v = o.settings?.vnext?.[0];
+  if (!v) return null;
+  const u = v.users?.[0];
+  if (!u) return null;
+  const ss = o.streamSettings || {};
+  const netw = ss.network || "tcp";
+  const sec = ss.security || "none";
+  const q = [];
+  q.push("type=" + netw);
+  q.push("security=" + sec);
+  if (u.encryption && u.encryption !== "none") q.push("encryption=" + u.encryption);
+  if (u.flow) q.push("flow=" + u.flow);
+
+  if (sec === "tls" || sec === "reality") {
+    const t = ss[sec + "Settings"] || {};
+    if (t.serverName) q.push("sni=" + t.serverName);
+    if (t.fingerprint) q.push("fp=" + t.fingerprint);
+    if (t.alpn) q.push("alpn=" + t.alpn.join(","));
+    if (sec === "reality") {
+      if (t.publicKey) q.push("pbk=" + t.publicKey);
+      if (t.shortId) q.push("sid=" + t.shortId);
+    }
+  }
+  if (netw === "grpc") {
+    const g = ss.grpcSettings || {};
+    if (g.serviceName) q.push("serviceName=" + g.serviceName);
+  }
+  if (netw === "ws" || netw === "xhttp") {
+    const w = ss[netw + "Settings"] || {};
+    if (w.path) q.push("path=" + w.path);
+    if (w.host) q.push("host=" + w.host);
+    if (netw === "xhttp" && w.mode) q.push("mode=" + w.mode);
+  }
+
+  const host = v.address.includes(":") ? `[${v.address}]` : v.address;
+  const base = `vless://${u.id}@${host}:${v.port}?${q.join("&")}`;
+  return name ? `${base}#${encodeURIComponent(name)}` : base;
 }
 
 async function build(lists) {
@@ -255,6 +296,7 @@ async function main() {
       report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
+
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
@@ -262,6 +304,11 @@ async function main() {
   } else {
     report.push("Серверы не найдены");
   }
+
+  const proxies = (profiles || []).slice(1).map((p) => p.outbounds[0]).filter(Boolean);
+  const links = proxies
+    .map((o) => toVlessLink(o, o.tag))
+    .filter(Boolean);
 
   if (fs.existsSync(ROUTING_FILE)) {
     const json = fs.readFileSync(ROUTING_FILE, "utf8");
@@ -272,11 +319,15 @@ async function main() {
     report.push("routing.json не найден — routing.txt не обновлён");
   }
 
+  const mixed = links.concat(`://autorouting/onadd/${ROUTING_URL}`).join("\n") + "\n";
+  fs.writeFileSync("mixed.txt", mixed);
+  report.push("mixed.txt: серверы + autorouting-строка");
+
   console.log(report.join("\n"));
 }
 
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing };
+  module.exports = { parse, build, tcpPing, toVlessLink };
 }

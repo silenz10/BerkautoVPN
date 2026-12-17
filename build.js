@@ -13,7 +13,7 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "BerkVPN";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = 5;
+const PER_SUB = 4;
 const MAX_PING = 400;
 const CONCURRENCY = 30;
 

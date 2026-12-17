@@ -1,5 +1,5 @@
-// build.js — VLESS-серверы с именем BerkVPN + отдельный AUTO-узел.
-// Провайдер (remarks) остаётся ZZZZZZALUPA 🦅 сосал раз N.
+// build.js — VLESS-серверы BerkVPN | 01..NN + отдельный AUTO-узел.
+// Провайдер (remarks) остаётся 🦅Какал стоя раз N.
 
 const fs = require('fs');
 const https = require('https');
@@ -151,13 +151,13 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  // все обычные серверы — с именем BerkVPN
-  const proxies = picked.map((o) => ({
+  // все обычные серверы — BerkVPN | 01, 02...
+  const proxies = picked.map((o, i) => ({
     ...o,
-    tag: SERVER_NAME
+    tag: `${SERVER_NAME} | ${String(i + 1).padStart(2, "0")}`
   }));
 
-  // уникальный AUTO-узел (копия первого сервера, но с отдельным тегом)
+  // уникальный AUTO-узел
   const autoNode = {
     ...JSON.parse(JSON.stringify(proxies[0])),
     tag: AUTO_TAG

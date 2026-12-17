@@ -166,11 +166,14 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `Авто: быстрейший из ${proxies.length}`,
-    meta: { serverDescription: `Автопереключение на самый быстрый из ${proxies.length} серверов` },
+    remarks: `Для Бездарей: Самый секс из ${proxies.length} какашек`,
+    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
-    outbounds: autoOutbounds.concat({ tag: "direct", protocol: "freedom" }, { tag: "block", protocol: "blackhole" }),
+    outbounds: autoOutbounds.concat(
+      { tag: "direct", protocol: "freedom" },
+      { tag: "block", protocol: "blackhole" }
+    ),
     burstObservatory: {
       subjectSelector: [AUTO_PREFIX],
       pingConfig: {

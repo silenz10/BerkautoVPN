@@ -4,17 +4,14 @@ const http = require('http');
 const net = require('net');
 
 const SUBS = [
-  "https://pozor.bond/sub/unlisted-vpn-free",
-  "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
-  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
 ];
 
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "🏴‍☠️BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = 5;
-const MAX_PING = 400;
+const PER_SUB = [7, 8]; // 7 из «Белых списков», 8 самых быстрых из остальных
+const MAX_PING = 800;
 const CONCURRENCY = 30;
 
 function fromLink(link) {
@@ -143,12 +140,12 @@ async function build(lists) {
       );
       if (idx < 0) continue;
       const ms = pings[idx];
-      if (ms > MAX_PING) continue;
+      if (li > 0 && ms > MAX_PING) continue; // белые списки берём все: пинг с GitHub для них не показатель
       if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
       local.push({ o, ms });
     }
     local.sort((a, b) => a.ms - b.ms);
-    for (const { o } of local.slice(0, PER_SUB)) {
+    for (const { o } of local.slice(0, PER_SUB[li])) {
       picked.push(o);
     }
   }
@@ -243,15 +240,15 @@ const decodeBase64 = (t) =>
 
 async function main() {
   const lists = [], report = [];
-  for (const [i, url] of SUBS.entries()) {
-    try {
-      const list = parse(await getUrl(url), decodeBase64);
-      lists.push(list);
-      report.push("Подписка " + (i + 1) + ": " + list.length);
-    } catch (e) {
-      lists.push([]);
-      report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
+  try {
+    const data = JSON.parse(await getUrl(SUBS[0]));
+    const isWhite = (c) => /Белые списки/.test(c.remarks || "");
+    for (const part of [data.filter(isWhite), data.filter((c) => !isWhite(c))]) {
+      lists.push(parse(JSON.stringify(part), decodeBase64));
     }
+    report.push("Белые списки: " + lists[0].length + ", остальные: " + lists[1].length);
+  } catch (e) {
+    report.push("Haven не загрузился (" + e.message + ")");
   }
 
   const profiles = await build(lists);

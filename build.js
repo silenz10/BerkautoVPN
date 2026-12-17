@@ -1,5 +1,5 @@
-// build.js — VLESS-серверы BerkVPN | 01..NN + отдельный AUTO-узел.
-// Провайдер (remarks) остаётся 🦅Какал стоя раз N.
+// build.js — пишет auto.json (Xray-конфиг) + sub.txt (список vless:// для INCY).
+// Только VLESS, TCP-фильтр ≤400 мс, серверы с именами BerkVPN | 01..NN.
 
 const fs = require('fs');
 const https = require('https');
@@ -56,6 +56,47 @@ function fromLink(link) {
       }]
     }
   };
+}
+
+// обратное преобразование outbound -> vless:// ссылка
+function toVlessLink(o, name) {
+  const v = o.settings?.vnext?.[0];
+  if (!v) return null;
+  const u = v.users?.[0];
+  if (!u) return null;
+  const ss = o.streamSettings || {};
+  const netw = ss.network || "tcp";
+  const sec = ss.security || "none";
+  const q = [];
+  q.push("type=" + netw);
+  q.push("security=" + sec);
+  if (u.encryption && u.encryption !== "none") q.push("encryption=" + u.encryption);
+  if (u.flow) q.push("flow=" + u.flow);
+
+  if (sec === "tls" || sec === "reality") {
+    const t = ss[sec + "Settings"] || {};
+    if (t.serverName) q.push("sni=" + t.serverName);
+    if (t.fingerprint) q.push("fp=" + t.fingerprint);
+    if (t.alpn) q.push("alpn=" + t.alpn.join(","));
+    if (sec === "reality") {
+      if (t.publicKey) q.push("pbk=" + t.publicKey);
+      if (t.shortId) q.push("sid=" + t.shortId);
+    }
+  }
+  if (netw === "grpc") {
+    const g = ss.grpcSettings || {};
+    if (g.serviceName) q.push("serviceName=" + g.serviceName);
+  }
+  if (netw === "ws" || netw === "xhttp") {
+    const w = ss[netw + "Settings"] || {};
+    if (w.path) q.push("path=" + w.path);
+    if (w.host) q.push("host=" + w.host);
+    if (netw === "xhttp" && w.mode) q.push("mode=" + w.mode);
+  }
+
+  const host = v.address.includes(":") ? `[${v.address}]` : v.address;
+  const base = `vless://${u.id}@${host}:${v.port}?${q.join("&")}`;
+  return name ? `${base}#${encodeURIComponent(name)}` : base;
 }
 
 function safe(s) {
@@ -151,19 +192,17 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  // все обычные серверы — BerkVPN | 01, 02...
   const proxies = picked.map((o, i) => ({
     ...o,
     tag: `${SERVER_NAME} | ${String(i + 1).padStart(2, "0")}`
   }));
 
-  // уникальный AUTO-узел
   const autoNode = {
     ...JSON.parse(JSON.stringify(proxies[0])),
     tag: AUTO_TAG
   };
 
-  return {
+  const config = {
     remarks: `${PROVIDER_PREFIX} ${proxies.length}`,
     log: { loglevel: "warning" },
     inbounds: [{
@@ -176,6 +215,12 @@ async function build(lists) {
     }],
     outbounds: [autoNode].concat(proxies).concat({ protocol: "freedom", tag: "direct" })
   };
+
+  const links = proxies
+    .map((o) => toVlessLink(o, o.tag))
+    .filter(Boolean);
+
+  return { config, links };
 }
 
 // ==== Node.js-обвязка ====
@@ -226,10 +271,12 @@ async function main() {
       report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
-  const config = await build(lists);
-  if (config) {
-    fs.writeFileSync("auto.json", JSON.stringify(config));
-    report.push("Записано серверов: " + (config.outbounds.length - 2));
+  const result = await build(lists);
+  if (result) {
+    fs.writeFileSync("auto.json", JSON.stringify(result.config));
+    fs.writeFileSync("sub.txt", result.links.join("\n") + "\n");
+    report.push("Записано серверов: " + result.links.length);
+    report.push("Файлы: auto.json, sub.txt");
   } else {
     report.push("Серверы не найдены");
   }
@@ -239,5 +286,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing };
+  module.exports = { parse, build, tcpPing, toVlessLink };
 }

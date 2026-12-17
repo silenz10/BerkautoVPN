@@ -12,7 +12,7 @@ const SUBS = [
 
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "BerkVPN";
-const AUTO_PREFIX = "Для Бездарей";
+const AUTO_PREFIX = "АВТО";
 const PER_SUB = 5;
 const MAX_PING = 400;
 const CONCURRENCY = 30;
@@ -168,8 +168,8 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `Для Бездарей: Самый секс из ${proxies.length} какашек`,
-    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} серверов` },
+    remarks: `Кончил ${proxies.length} какашек`,
+    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(

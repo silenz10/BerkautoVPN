@@ -1,6 +1,3 @@
-// build.js — пишет auto.json (Xray + AUTO-балансировщик) и sub.txt (список vless:// для INCY).
-// Только VLESS, TCP ≤400 мс, серверы BerkVPN | 01..NN.
-
 const fs = require('fs');
 const https = require('https');
 const http = require('http');
@@ -15,8 +12,8 @@ const SUBS = [
 
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "BerkVPN";
-const AUTO_TAG = "AUTO";
-const PER_SUB = 20;
+const AUTO_PREFIX = "Для Бездарей";
+const PER_SUB = 5;
 const MAX_PING = 400;
 const CONCURRENCY = 30;
 
@@ -56,46 +53,6 @@ function fromLink(link) {
       }]
     }
   };
-}
-
-function toVlessLink(o, name) {
-  const v = o.settings?.vnext?.[0];
-  if (!v) return null;
-  const u = v.users?.[0];
-  if (!u) return null;
-  const ss = o.streamSettings || {};
-  const netw = ss.network || "tcp";
-  const sec = ss.security || "none";
-  const q = [];
-  q.push("type=" + netw);
-  q.push("security=" + sec);
-  if (u.encryption && u.encryption !== "none") q.push("encryption=" + u.encryption);
-  if (u.flow) q.push("flow=" + u.flow);
-
-  if (sec === "tls" || sec === "reality") {
-    const t = ss[sec + "Settings"] || {};
-    if (t.serverName) q.push("sni=" + t.serverName);
-    if (t.fingerprint) q.push("fp=" + t.fingerprint);
-    if (t.alpn) q.push("alpn=" + t.alpn.join(","));
-    if (sec === "reality") {
-      if (t.publicKey) q.push("pbk=" + t.publicKey);
-      if (t.shortId) q.push("sid=" + t.shortId);
-    }
-  }
-  if (netw === "grpc") {
-    const g = ss.grpcSettings || {};
-    if (g.serviceName) q.push("serviceName=" + g.serviceName);
-  }
-  if (netw === "ws" || netw === "xhttp") {
-    const w = ss[netw + "Settings"] || {};
-    if (w.path) q.push("path=" + w.path);
-    if (w.host) q.push("host=" + w.host);
-    if (netw === "xhttp" && w.mode) q.push("mode=" + w.mode);
-  }
-
-  const host = v.address.includes(":") ? `[${v.address}]` : v.address;
-  const base = `vless://${u.id}@${host}:${v.port}?${q.join("&")}`;
-  return name ? `${base}#${encodeURIComponent(name)}` : base;
 }
 
 function safe(s) {
@@ -155,6 +112,13 @@ async function pingInBatches(items, limit) {
   return results;
 }
 
+function inbounds() {
+  return [
+    { tag: "socks", listen: "127.0.0.1", port: 10808, protocol: "socks", settings: { udp: true } },
+    { tag: "http", listen: "127.0.0.1", port: 10809, protocol: "http", settings: {} }
+  ];
+}
+
 async function build(lists) {
   const seen = new Set(), candidates = [];
   for (const list of lists) {
@@ -196,27 +160,22 @@ async function build(lists) {
     tag: `${SERVER_NAME} | ${String(i + 1).padStart(2, "0")}`
   }));
 
-  const autoNode = {
-    ...JSON.parse(JSON.stringify(proxies[0])),
-    tag: AUTO_TAG
-  };
+  const autoOutbounds = proxies.map((o, i) => ({
+    ...JSON.parse(JSON.stringify(o)),
+    tag: `${AUTO_PREFIX}${String(i + 1).padStart(2, "0")}`
+  }));
 
-  const config = {
-    remarks: `${PROVIDER_PREFIX} ${proxies.length}`,
+  const autoProfile = {
+    remarks: `Авто: быстрейший из ${proxies.length}`,
+    meta: { serverDescription: `Автопереключение на самый быстрый из ${proxies.length} серверов` },
     log: { loglevel: "warning" },
-    inbounds: [{
-      listen: "127.0.0.1",
-      port: 10808,
-      protocol: "socks",
-      tag: "socks",
-      settings: { udp: true },
-      sniffing: { enabled: true, destOverride: ["http", "tls"] }
-    }],
-    outbounds: [autoNode].concat(proxies).concat({ protocol: "freedom", tag: "direct" }),
+    inbounds: inbounds(),
+    outbounds: autoOutbounds.concat({ tag: "direct", protocol: "freedom" }, { tag: "block", protocol: "blackhole" }),
     burstObservatory: {
-      subjectSelector: [SERVER_NAME],
+      subjectSelector: [AUTO_PREFIX],
       pingConfig: {
         destination: "https://www.gstatic.com/generate_204",
+        connectivity: "https://www.gstatic.com/generate_204",
         interval: "2m",
         sampling: 2,
         timeout: "5s"
@@ -225,24 +184,25 @@ async function build(lists) {
     routing: {
       balancers: [{
         tag: "pool",
-        selector: [SERVER_NAME],
+        selector: [AUTO_PREFIX],
         strategy: { type: "leastPing" }
       }],
-      rules: [
-        { type: "field", outboundTag: "direct", domain: ["regexp:\\.(ru|su|xn--p1ai)$"] },
-        { type: "field", balancerTag: "pool", network: "tcp,udp" }
-      ]
+      rules: [{ type: "field", network: "tcp,udp", balancerTag: "pool" }]
     }
   };
 
-  const links = proxies
-    .map((o) => toVlessLink(o, o.tag))
-    .filter(Boolean);
+  const singleProfiles = proxies.map((o) => ({
+    remarks: o.tag,
+    log: { loglevel: "warning" },
+    inbounds: inbounds(),
+    outbounds: [o],
+    routing: {
+      rules: [{ type: "field", network: "tcp,udp", outboundTag: o.tag }]
+    }
+  }));
 
-  return { config, links };
+  return [autoProfile].concat(singleProfiles);
 }
-
-// ==== Node.js-обвязка ====
 
 function getUrl(url, redirectsLeft) {
   if (redirectsLeft === undefined) redirectsLeft = 5;
@@ -290,12 +250,10 @@ async function main() {
       report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
-  const result = await build(lists);
-  if (result) {
-    fs.writeFileSync("auto.json", JSON.stringify(result.config));
-    fs.writeFileSync("sub.txt", result.links.join("\n") + "\n");
-    report.push("Записано серверов: " + result.links.length);
-    report.push("Файлы: auto.json, sub.txt");
+  const profiles = await build(lists);
+  if (profiles) {
+    fs.writeFileSync("auto.json", JSON.stringify(profiles));
+    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
   } else {
     report.push("Серверы не найдены");
   }
@@ -305,5 +263,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing, toVlessLink };
+  module.exports = { parse, build, tcpPing };
 }

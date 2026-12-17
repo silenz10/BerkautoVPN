@@ -1,0 +1,1 @@
+incy://routing/onadd/https://raw.githubusercontent.com/silenz10/BerkautoVPN/main/routing.json

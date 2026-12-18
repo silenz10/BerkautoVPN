@@ -16,7 +16,7 @@ const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 const PER_SUB = [6, 6, 8, 15, 5]; // 6 + 6 + 8 + 15 + 5 = до 40 серверов
 const MAX_PING = 1500;
-const CONCURRENCY = 50;
+const CONCURRENCY = 80;
 
 // Вытаскиваем первый флаг-эмодзи (пару региональных индикаторов) из имени
 function extractFlag(name) {
@@ -169,8 +169,8 @@ async function build(lists) {
       const idx = candidates.findIndex(c => dedupKey(c) === key);
       if (idx < 0) continue;
       const ms = pings[idx];
-      // первые три подписки — без жёсткого отсева; whitelist и Bounty — <= MAX_PING
-      if (li >= 3 && ms > MAX_PING) continue;
+      // Жёсткий отсев для ВСЕХ подписок: только живые и в пределах MAX_PING
+      if (!Number.isFinite(ms) || ms > MAX_PING) continue;
       if (picked.some(p => dedupKey(p) === key)) continue;
       local.push({ o, ms });
     }

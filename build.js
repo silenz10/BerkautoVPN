@@ -12,7 +12,7 @@ const SUBS = [
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
 ];
 
-const PROVIDER_PREFIX = "🦅Какал стоя раз";
+const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 const PER_SUB = [6, 6, 8, 15, 5]; // до 40 серверов
@@ -242,8 +242,8 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: "🦅BerkVPN🦅",
-    meta: { serverDescription: `АВТОКончил ${proxies.length} какашек — самый секс для бездарного` },
+    remarks: "💻BerkVPN - АВТО💻",
+    meta: { serverDescription: `Поцелуй в щёчку ${proxies.length} раз💕` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(

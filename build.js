@@ -8,25 +8,38 @@ const SUBS = [
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
+  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
 ];
 
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
-const SERVER_NAME = "🏴‍☠️BerkVPN🦅";
+const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [10, 10, 10, 30]; // до 60 серверов: 10 + 10 + 10 + 30
+const PER_SUB = [6, 6, 8, 15, 5]; // 6 + 6 + 8 + 15 + 5 = до 40 серверов
 const MAX_PING = 1500;
-const CONCURRENCY = 30;
+const CONCURRENCY = 50;
+
+// Вытаскиваем первый флаг-эмодзи (пару региональных индикаторов) из имени
+function extractFlag(name) {
+  if (!name) return "";
+  const m = name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);
+  return m ? m[0] : "";
+}
 
 function fromLink(link) {
-  const m = link.trim().match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
+  const raw = link.trim();
+  if (!raw || raw.startsWith("#")) return null;
+  const m = raw.match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
   if (!m) return null;
   const [, id, host, port, query = "", name = ""] = m;
   const q = {};
   for (const pair of query.split("&")) {
+    if (!pair) continue;
     const [k, ...v] = pair.split("=");
     q[k] = safe(v.join("="));
   }
-  const netw = q.type || "tcp", sec = q.security || "none";
+  let netw = q.type || "tcp";
+  if (netw === "raw") netw = "tcp";
+  const sec = q.security || "none";
   const user = { id, encryption: q.encryption || "none" };
   if (q.flow) user.flow = q.flow;
   const ss = { network: netw, security: sec };
@@ -43,7 +56,7 @@ function fromLink(link) {
   if (netw === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
   if (netw === "ws" || netw === "xhttp") {
     ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
-    if (netw === "xhttp" && q.mode) ss.xhttpSettings.mode = q.mode;
+    if (netw === "xhttp") ss.xhttpSettings.mode = q.mode || "auto";
   }
   return {
     protocol: "vless",
@@ -79,6 +92,13 @@ function getHostPort(o) {
   const v = o.settings?.vnext?.[0];
   if (v) return { host: v.address, port: v.port };
   return null;
+}
+
+function dedupKey(o) {
+  const v = o.settings?.vnext?.[0];
+  const u = v?.users?.[0];
+  if (!v || !u) return null;
+  return `${v.address}:${v.port}:${u.id}`;
 }
 
 function tcpPing(host, port, timeout) {
@@ -128,8 +148,8 @@ async function build(lists) {
   const seen = new Set(), candidates = [];
   for (const list of lists) {
     for (const o of list) {
-      const key = JSON.stringify({ ...o, tag: undefined });
-      if (seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
+      const key = dedupKey(o);
+      if (!key || seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
       seen.add(key);
       candidates.push(o);
     }
@@ -144,15 +164,14 @@ async function build(lists) {
     if (!limit) continue;
     const local = [];
     for (const o of lists[li]) {
-      const key = JSON.stringify({ ...o, tag: undefined });
-      const idx = candidates.findIndex(
-        c => JSON.stringify({ ...c, tag: undefined }) === key
-      );
+      const key = dedupKey(o);
+      if (!key) continue;
+      const idx = candidates.findIndex(c => dedupKey(c) === key);
       if (idx < 0) continue;
       const ms = pings[idx];
-      // первые три подписки — без жёсткого отсева, whitelist — только <= MAX_PING
-      if (li === 3 && ms > MAX_PING) continue;
-      if (picked.some(p => JSON.stringify({ ...p, tag: undefined }) === key)) continue;
+      // первые три подписки — без жёсткого отсева; whitelist и Bounty — <= MAX_PING
+      if (li >= 3 && ms > MAX_PING) continue;
+      if (picked.some(p => dedupKey(p) === key)) continue;
       local.push({ o, ms });
     }
     local.sort((a, b) => a.ms - b.ms);
@@ -163,10 +182,14 @@ async function build(lists) {
 
   if (!picked.length) return null;
 
-  const proxies = picked.map((o, i) => ({
-    ...o,
-    tag: `${SERVER_NAME} | ${String(i + 1).padStart(2, "0")}`
-  }));
+  const proxies = picked.map((o, i) => {
+    const flag = extractFlag(o.tag || "");
+    const num = String(i + 1).padStart(2, "0");
+    return {
+      ...o,
+      tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}`
+    };
+  });
 
   const autoOutbounds = proxies.map((o, i) => ({
     ...JSON.parse(JSON.stringify(o)),

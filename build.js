@@ -2,6 +2,7 @@ const fs = require('fs');
 const https = require('https');
 const http = require('http');
 const net = require('net');
+const tls = require('tls');
 
 const SUBS = [
   "https://pozor.bond/sub/unlisted-vpn-free",
@@ -14,15 +15,19 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅Какал стоя раз";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [6, 6, 8, 15, 5]; // 6 + 6 + 8 + 15 + 5 = до 40 серверов
+const PER_SUB = [6, 6, 8, 15, 5]; // до 40 серверов
 const MAX_PING = 1500;
-const CONCURRENCY = 80;
+const CONCURRENCY = 60;
+const TLS_TIMEOUT = 4000;
 
-// Вытаскиваем первый флаг-эмодзи (пару региональных индикаторов) из имени
 function extractFlag(name) {
   if (!name) return "";
   const m = name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);
   return m ? m[0] : "";
+}
+
+function safe(s) {
+  try { return decodeURIComponent(s); } catch (e) { return s; }
 }
 
 function fromLink(link) {
@@ -72,10 +77,6 @@ function fromLink(link) {
   };
 }
 
-function safe(s) {
-  try { return decodeURIComponent(s); } catch (e) { return s; }
-}
-
 function parse(text, decode) {
   text = text.trim();
   if (!text) return [];
@@ -120,6 +121,32 @@ function tcpPing(host, port, timeout) {
   });
 }
 
+// Проверка TLS/REALITY-рукопожатия (без валидации сертификата)
+function tlsPing(host, port, sni, timeout) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const sock = tls.connect({
+      host,
+      port,
+      servername: sni || undefined,
+      rejectUnauthorized: false,
+      timeout
+    }, () => {
+      const ms = Date.now() - start;
+      try { sock.destroy(); } catch {}
+      resolve(ms);
+    });
+    sock.setTimeout(timeout, () => {
+      try { sock.destroy(); } catch {}
+      resolve(Infinity);
+    });
+    sock.on("error", () => {
+      try { sock.destroy(); } catch {}
+      resolve(Infinity);
+    });
+  });
+}
+
 async function pingInBatches(items, limit) {
   const results = new Array(items.length);
   let idx = 0;
@@ -129,6 +156,28 @@ async function pingInBatches(items, limit) {
       const hp = getHostPort(items[i]);
       if (!hp) { results[i] = Infinity; continue; }
       results[i] = await tcpPing(hp.host, hp.port, limit);
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
+  );
+  return results;
+}
+
+async function tlsCheckInBatches(items, candidates) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      const o = items[i];
+      const ss = o.streamSettings || {};
+      const sec = ss.security;
+      if (sec !== "tls" && sec !== "reality") { results[i] = 0; continue; }
+      const hp = getHostPort(o);
+      if (!hp) { results[i] = Infinity; continue; }
+      const sni = (ss[sec + "Settings"] || {}).serverName || hp.host;
+      results[i] = await tlsPing(hp.host, hp.port, sni, TLS_TIMEOUT);
     }
   }
   await Promise.all(
@@ -157,6 +206,7 @@ async function build(lists) {
   if (!candidates.length) return null;
 
   const pings = await pingInBatches(candidates, MAX_PING + 100);
+  const tlsOk = await tlsCheckInBatches(candidates, candidates);
 
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
@@ -169,15 +219,14 @@ async function build(lists) {
       const idx = candidates.findIndex(c => dedupKey(c) === key);
       if (idx < 0) continue;
       const ms = pings[idx];
-      // Жёсткий отсев для ВСЕХ подписок: только живые и в пределах MAX_PING
+      const tms = tlsOk[idx];
       if (!Number.isFinite(ms) || ms > MAX_PING) continue;
+      if (!Number.isFinite(tms) || tms > TLS_TIMEOUT) continue;
       if (picked.some(p => dedupKey(p) === key)) continue;
       local.push({ o, ms });
     }
     local.sort((a, b) => a.ms - b.ms);
-    for (const { o } of local.slice(0, limit)) {
-      picked.push(o);
-    }
+    for (const { o } of local.slice(0, limit)) picked.push(o);
   }
 
   if (!picked.length) return null;
@@ -185,10 +234,7 @@ async function build(lists) {
   const proxies = picked.map((o, i) => {
     const flag = extractFlag(o.tag || "");
     const num = String(i + 1).padStart(2, "0");
-    return {
-      ...o,
-      tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}`
-    };
+    return { ...o, tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}` };
   });
 
   const autoOutbounds = proxies.map((o, i) => ({
@@ -236,6 +282,41 @@ async function build(lists) {
   }));
 
   return [autoProfile].concat(singleProfiles);
+}
+
+function toVlessLink(o) {
+  const v = o.settings?.vnext?.[0];
+  const u = v?.users?.[0];
+  if (!v || !u) return null;
+  const ss = o.streamSettings || {};
+  const q = [];
+  q.push(`encryption=${encodeURIComponent(u.encryption || "none")}`);
+  if (u.flow) q.push(`flow=${encodeURIComponent(u.flow)}`);
+  q.push(`security=${encodeURIComponent(ss.security || "none")}`);
+  q.push(`type=${encodeURIComponent(ss.network || "tcp")}`);
+  if (ss.tlsSettings) {
+    if (ss.tlsSettings.serverName) q.push(`sni=${encodeURIComponent(ss.tlsSettings.serverName)}`);
+    if (ss.tlsSettings.fingerprint) q.push(`fp=${encodeURIComponent(ss.tlsSettings.fingerprint)}`);
+    if (ss.tlsSettings.alpn) q.push(`alpn=${encodeURIComponent(ss.tlsSettings.alpn.join(","))}`);
+  }
+  if (ss.realitySettings) {
+    if (ss.realitySettings.serverName) q.push(`sni=${encodeURIComponent(ss.realitySettings.serverName)}`);
+    if (ss.realitySettings.fingerprint) q.push(`fp=${encodeURIComponent(ss.realitySettings.fingerprint)}`);
+    if (ss.realitySettings.publicKey) q.push(`pbk=${encodeURIComponent(ss.realitySettings.publicKey)}`);
+    if (ss.realitySettings.shortId) q.push(`sid=${encodeURIComponent(ss.realitySettings.shortId)}`);
+  }
+  if (ss.grpcSettings) q.push(`serviceName=${encodeURIComponent(ss.grpcSettings.serviceName || "")}`);
+  if (ss.wsSettings) {
+    q.push(`path=${encodeURIComponent(ss.wsSettings.path || "/")}`);
+    q.push(`host=${encodeURIComponent(ss.wsSettings.host || "")}`);
+  }
+  if (ss.xhttpSettings) {
+    q.push(`path=${encodeURIComponent(ss.xhttpSettings.path || "/")}`);
+    q.push(`host=${encodeURIComponent(ss.xhttpSettings.host || "")}`);
+    if (ss.xhttpSettings.mode) q.push(`mode=${encodeURIComponent(ss.xhttpSettings.mode)}`);
+  }
+  const name = encodeURIComponent(o.tag || "");
+  return `vless://${u.id}@${v.address}:${v.port}?${q.join("&")}#${name}`;
 }
 
 function getUrl(url, redirectsLeft) {
@@ -288,6 +369,15 @@ async function main() {
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
+    const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
+    const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
+    const txt = [
+      `#profile-title: base64:${title}`,
+      `#profile-update-interval: 1`,
+      `#support-url: https://t.me/`,
+      ...links
+    ].join("\n");
+    fs.writeFileSync("auto.txt", txt);
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
   } else {
     report.push("Серверы не найдены");
@@ -299,5 +389,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing };
+  module.exports = { parse, build, tcpPing, tlsPing };
 }

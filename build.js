@@ -10,12 +10,14 @@ const SUBS = [
   "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
+  "https://havenvpn.vercel.app/api/sub?type=auto",
+  "https://havenvpn.vercel.app/api/sub?type=manual",
 ];
 
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [6, 6, 8, 15, 5]; // до 40 серверов
+const PER_SUB = [6, 6, 8, 15, 5, 6, 6];
 const MAX_PING = 1500;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 4000;

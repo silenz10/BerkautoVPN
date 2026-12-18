@@ -11,12 +11,13 @@ const SUBS = [
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
   "https://havenvpn.vercel.app/api/sub?type=auto",
   "https://havenvpn.vercel.app/api/sub?type=manual",
+  "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [6, 6, 6, 10, 3, 10];
+const PER_SUB = [8, 8, 8, 12, 6, 8, 6];
 const MAX_PING = 1500;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 4000;

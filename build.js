@@ -121,7 +121,6 @@ function tcpPing(host, port, timeout) {
   });
 }
 
-// Проверка TLS/REALITY-рукопожатия (без валидации сертификата)
 function tlsPing(host, port, sni, timeout) {
   return new Promise((resolve) => {
     const start = Date.now();
@@ -164,7 +163,7 @@ async function pingInBatches(items, limit) {
   return results;
 }
 
-async function tlsCheckInBatches(items, candidates) {
+async function tlsCheckInBatches(items) {
   const results = new Array(items.length);
   let idx = 0;
   async function worker() {
@@ -206,7 +205,7 @@ async function build(lists) {
   if (!candidates.length) return null;
 
   const pings = await pingInBatches(candidates, MAX_PING + 100);
-  const tlsOk = await tlsCheckInBatches(candidates, candidates);
+  const tlsOk = await tlsCheckInBatches(candidates);
 
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
@@ -243,8 +242,8 @@ async function build(lists) {
   }));
 
   const autoProfile = {
-    remarks: `🤖АВТОКончил ${proxies.length} какашек`,
-    meta: { serverDescription: `Самый секс для бездарного из ${proxies.length} какашек` },
+    remarks: "🦅BerkVPN🦅",
+    meta: { serverDescription: `АВТОКончил ${proxies.length} какашек — самый секс для бездарного` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(
@@ -369,6 +368,7 @@ async function main() {
   const profiles = await build(lists);
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
+
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
     const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
     const txt = [
@@ -378,6 +378,7 @@ async function main() {
       ...links
     ].join("\n");
     fs.writeFileSync("auto.txt", txt);
+
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
   } else {
     report.push("Серверы не найдены");

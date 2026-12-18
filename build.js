@@ -7,7 +7,6 @@ const tls = require('tls');
 const SUBS = [
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
-  "https://raw.githubusercontent.com/s0ulcoil/HavenVPN/refs/heads/main/Haven",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
   "https://havenvpn.vercel.app/api/sub?type=auto",
@@ -17,7 +16,7 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [6, 6, 8, 15, 5, 6, 6];
+const PER_SUB = [6, 6, 6, 10, 3, 10];
 const MAX_PING = 1500;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 4000;

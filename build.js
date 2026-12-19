@@ -7,8 +7,8 @@ const tls = require('tls');
 const SUBS = [
   "https://pozor.bond/sub/9jbdqalc2ut9",
   "https://pozor.bond/sub/unlisted-vpn-free",
-  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
+  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
   "https://havenvpn.vercel.app/api/sub?type=auto",
@@ -19,10 +19,10 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [12, 12, 12, 6, 6, 8, 4, 6, 4];
+const PER_SUB = [12, 12, 12, 12, 6, 8, 4, 6, 4];
 const MAX_PING = 1500;
 const CONCURRENCY = 60;
-const TLS_TIMEOUT = 4000;
+const TLS_TIMEOUT = 7000;
 
 function extractFlag(name) {
   if (!name) return "";

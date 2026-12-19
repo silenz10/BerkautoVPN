@@ -30,6 +30,13 @@ function extractFlag(name) {
   return m ? m[0] : "";
 }
 
+function isRussianServer(o) {
+  const tag = (o.tag || "").toLowerCase();
+  if (/🇷🇺/.test(tag)) return true;
+  if (/(^|[^a-z])(ru|rus|russia|russian|рф|россия)([^a-z]|$)/i.test(tag)) return true;
+  return false;
+}
+
 function safe(s) {
   try { return decodeURIComponent(s); } catch (e) { return s; }
 }
@@ -201,7 +208,7 @@ async function build(lists) {
   for (const list of lists) {
     for (const o of list) {
       const key = dedupKey(o);
-      if (!key || seen.has(key) || /🇷🇺/.test(o.tag || "")) continue;
+      if (!key || seen.has(key) || isRussianServer(o)) continue;
       seen.add(key);
       candidates.push(o);
     }

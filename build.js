@@ -26,10 +26,10 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [12, 12, 12, 12, 12, 12, 10, 8, 6, 4, 4, 4, 4];
-const MAX_PING = 1500;
+const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4, 4, 4];
+const MAX_PING = 700;
 const CONCURRENCY = 60;
-const TLS_TIMEOUT = 7000;
+const TLS_TIMEOUT = 5000;
 
 function extractFlag(name) {
   if (!name) return "";

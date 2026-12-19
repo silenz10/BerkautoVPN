@@ -5,12 +5,19 @@ const net = require('net');
 const tls = require('tls');
 
 const SUBS = [
+  // приоритетные (РФ / проверенные)
   "https://pozor.bond/sub/9jbdqalc2ut9",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
-  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
-  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
+  "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt",
+  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
+  // проверенные новые
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
+  "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt",
+  "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/Protocols/vless.txt",
+  // старые (малый лимит)
+  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://havenvpn.vercel.app/api/sub?type=auto",
   "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
@@ -19,7 +26,7 @@ const SUBS = [
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [12, 12, 12, 12, 6, 8, 4, 6, 4];
+const PER_SUB = [12, 12, 12, 12, 12, 12, 10, 8, 6, 4, 4, 4, 4];
 const MAX_PING = 1500;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 7000;

@@ -31,8 +31,8 @@ function extractFlag(name) {
 }
 
 function isRussianServer(o) {
-  const tag = (o.tag || "").toLowerCase();
-  if (/🇷🇺/.test(tag)) return true;
+  const tag = o.tag || "";
+  if (tag.includes("🇷🇺")) return true;
   if (/(^|[^a-z])(ru|rus|russia|russian|рф|россия)([^a-z]|$)/i.test(tag)) return true;
   return false;
 }

@@ -71,7 +71,12 @@ function fromLink(link) {
   let netw = q.type || "tcp";
   if (netw === "raw") netw = "tcp";
   const sec = q.security || "none";
-  const user = { id, encryption: q.encryption || "none" };
+  const enc = q.encryption || "none";
+
+  // Фильтр: без TLS/Reality и без шифрования VLESS — новое ядро INCY не запустит
+  if (sec === "none" && enc === "none") return null;
+
+  const user = { id, encryption: enc };
   if (q.flow) user.flow = q.flow;
   const ss = { network: netw, security: sec };
   if (sec === "tls" || sec === "reality") {

@@ -34,6 +34,14 @@ function isRussianServer(o) {
   const tag = o.tag || "";
   if (tag.includes("🇷🇺")) return true;
   if (/(^|[^a-z])(ru|rus|russia|russian|рф|россия)([^a-z]|$)/i.test(tag)) return true;
+
+  const ss = o.streamSettings || {};
+  const sni = (ss.tlsSettings?.serverName || ss.realitySettings?.serverName || "").toLowerCase();
+  if (sni === ".ru" || sni.endsWith(".ru") || sni.includes(".ru.")) return true;
+
+  const host = (o.settings?.vnext?.[0]?.address || "").toLowerCase();
+  if (host.endsWith(".ru") || host.includes(".ru.")) return true;
+
   return false;
 }
 

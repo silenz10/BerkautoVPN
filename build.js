@@ -22,8 +22,13 @@ function isValidVless(o) {
   if (!v || !u) return false;
   if (!v.address || !v.port) return false;
   if (!u.id) return false;
+  
+  // 🔥 Фильтр мусора №1: id должен быть как UUID (~36 символов)
   if (u.id.length > 40) return false;
+  
+  // 🔥 Фильтр мусора №2: encryption должен быть коротким
   if (u.encryption && u.encryption.length > 20) return false;
+  
   return true;
 }
 

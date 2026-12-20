@@ -2,12 +2,15 @@
 cd ~/BerkautoVPN || exit 1
 
 echo "========================================"
-echo "🦅 BerkVPN - Локальная сборка"
+echo "🦅 BerkVPN - Локальная сборка с пингом"
 echo "========================================"
 echo ""
 
-# 1. Запускаем сборку локально
+# 1. Запускаем сборку локально (с пингом!)
 echo "⏳ Запуск node build.js..."
+echo "   Параллельный пинг: 60 потоков"
+echo "   Максимальный пинг: 700 мс"
+echo ""
 node build.js
 
 if [ $? -ne 0 ]; then
@@ -29,7 +32,7 @@ git add -A
 if git diff --cached --quiet; then
     echo "ℹ️  Изменений нет, пушить нечего."
 else
-    git commit -m "Local update from Mac - $(date '+%Y-%m-%d %H:%M')"
+    git commit -m "Local build with ping - $(date '+%Y-%m-%d %H:%M')"
     echo "✅ Закоммичено"
 fi
 

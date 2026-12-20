@@ -15,8 +15,6 @@ const SUBS = [
   "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt",
   "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/Protocols/vless.txt",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
-  "https://havenvpn.vercel.app/api/sub?type=auto",
-  "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
@@ -37,23 +35,31 @@ function isRussianServer(o) {
   const tag = o.tag || "";
   if (tag.includes("🇷🇺")) return true;
   if (/(^|[^a-z])(ru|rus|russia|russian|рф|россия)([^a-z]|$)/i.test(tag)) return true;
-
   const ss = o.streamSettings || {};
   const sni = (ss.tlsSettings?.serverName || ss.realitySettings?.serverName || "").toLowerCase();
   if (sni === ".ru" || sni.endsWith(".ru") || sni.includes(".ru.")) return true;
-
   const host = (o.settings?.vnext?.[0]?.address || "").toLowerCase();
   if (host.endsWith(".ru") || host.includes(".ru.")) return true;
-
   return false;
 }
 
+// 🔥 ФИЛЬТР МУСОРА — отлавливает оба типа битых серверов
 function isValidVless(o) {
   const v = o?.settings?.vnext?.[0];
   const u = v?.users?.[0];
   if (!v || !u) return false;
   if (!v.address || !v.port) return false;
   if (!u.id) return false;
+
+  // Мусор №1: id должен быть как UUID (~36 символов)
+  // Отсекает "Telegramid:Daredevil_404..." и прочую дичь
+  if (u.id.length > 40) return false;
+
+  // Мусор №2: encryption должен быть коротким
+  // Допустимые значения: "none", "auto", "" — всё это до 20 символов
+  // Отсекает "mlkem768x25519plus.native.0rtt..." (АВТО111, АВТО112)
+  if (u.encryption && u.encryption.length > 20) return false;
+
   return true;
 }
 
@@ -64,7 +70,7 @@ function safe(s) {
 function fromLink(link) {
   const raw = link.trim();
   if (!raw || raw.startsWith("#")) return null;
-  const m = raw.match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
+  const m = raw.match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:/?#]+):(\d+)\/?(?:\?([^#]*))?(?:#(.*))?$/);
   if (!m) return null;
   const [, id, host, port, query = "", name = ""] = m;
   const q = {};
@@ -77,11 +83,11 @@ function fromLink(link) {
   if (netw === "raw") netw = "tcp";
   const sec = q.security || "none";
   const enc = q.encryption || "none";
-
   if (sec === "none" && enc === "none") return null;
 
   const user = { id, encryption: enc };
   if (q.flow) user.flow = q.flow;
+
   const ss = { network: netw, security: sec };
   if (sec === "tls" || sec === "reality") {
     const t = { serverName: q.sni || host, fingerprint: q.fp || "chrome" };
@@ -98,6 +104,7 @@ function fromLink(link) {
     ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
     if (netw === "xhttp") ss.xhttpSettings.mode = q.mode || "auto";
   }
+
   return {
     protocol: "vless",
     tag: safe(name),
@@ -117,8 +124,7 @@ function parse(text, decode) {
   if (!text) return [];
   if (text[0] === "[" || text[0] === "{") {
     const data = JSON.parse(text);
-    return [].concat(data).flatMap(c => c.outbounds || [])
-      .filter(o => o.protocol === "vless");
+    return [].concat(data).flatMap(c => c.outbounds || []).filter(o => o.protocol === "vless");
   }
   if (!text.includes("://")) text = decode(text);
   return text.split(/\r?\n/).map(fromLink).filter(Boolean);
@@ -160,28 +166,16 @@ function tlsPing(host, port, sni, timeout) {
   return new Promise((resolve) => {
     const start = Date.now();
     const isIp = net.isIP(host) !== 0;
-    const opts = {
-      host,
-      port,
-      rejectUnauthorized: false,
-      timeout
-    };
-    if (!isIp && sni) {
-      opts.servername = sni;
-    }
+    const opts = { host, port, rejectUnauthorized: false, timeout };
+    if (!isIp && sni) opts.servername = sni;
+
     const sock = tls.connect(opts, () => {
       const ms = Date.now() - start;
       try { sock.destroy(); } catch {}
       resolve(ms);
     });
-    sock.setTimeout(timeout, () => {
-      try { sock.destroy(); } catch {}
-      resolve(Infinity);
-    });
-    sock.on("error", () => {
-      try { sock.destroy(); } catch {}
-      resolve(Infinity);
-    });
+    sock.setTimeout(timeout, () => { try { sock.destroy(); } catch {} resolve(Infinity); });
+    sock.on("error", () => { try { sock.destroy(); } catch {} resolve(Infinity); });
   });
 }
 
@@ -196,9 +190,7 @@ async function pingInBatches(items, limit) {
       results[i] = await tcpPing(hp.host, hp.port, limit);
     }
   }
-  await Promise.all(
-    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
-  );
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
   return results;
 }
 
@@ -218,9 +210,7 @@ async function tlsCheckInBatches(items) {
       results[i] = await tlsPing(hp.host, hp.port, sni, TLS_TIMEOUT);
     }
   }
-  await Promise.all(
-    Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker)
-  );
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
   return results;
 }
 
@@ -245,8 +235,8 @@ async function build(lists) {
 
   const pings = await pingInBatches(candidates, MAX_PING + 100);
   const tlsOk = await tlsCheckInBatches(candidates);
-
   const picked = [];
+
   for (let li = 0; li < lists.length; li++) {
     const limit = PER_SUB[li] ?? 0;
     if (!limit) continue;
@@ -361,52 +351,50 @@ function getUrl(url, redirectsLeft) {
   if (redirectsLeft === undefined) redirectsLeft = 5;
   return new Promise(function (resolve, reject) {
     const mod = url.indexOf("https:") === 0 ? https : http;
-    const req = mod.get(
-      url,
-      { headers: { "User-Agent": "v2rayNG" } },
-      function (res) {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          res.resume();
-          if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
-          return resolve(
-            getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1)
-          );
-        }
-        if (res.statusCode !== 200) {
-          res.resume();
-          return reject(new Error("HTTP " + res.statusCode));
-        }
-        const chunks = [];
-        res.on("data", function (c) { chunks.push(c); });
-        res.on("end", function () {
-          resolve(Buffer.concat(chunks).toString("utf8"));
-        });
+    const req = mod.get(url, { headers: { "User-Agent": "v2rayNG" } }, function (res) {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
+        return resolve(getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1));
       }
-    );
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error("HTTP " + res.statusCode));
+      }
+      const chunks = [];
+      res.on("data", function (c) { chunks.push(c); });
+      res.on("end", function () { resolve(Buffer.concat(chunks).toString("utf8")); });
+    });
     req.setTimeout(30000, function () { req.destroy(new Error("timeout")); });
     req.on("error", reject);
   });
 }
 
-const decodeBase64 = (t) =>
-  Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
+const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
 
 async function main() {
   const lists = [], report = [];
+  console.log("⏳ Загрузка и парсинг подписок...");
   for (const [i, url] of SUBS.entries()) {
     try {
       const list = parse(await getUrl(url), decodeBase64);
       lists.push(list);
-      report.push("Подписка " + (i + 1) + ": " + list.length);
+      report.push("✅ Подписка " + (i + 1) + ": " + list.length + " шт.");
     } catch (e) {
       lists.push([]);
-      report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
+      report.push("❌ Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
     }
   }
 
+  console.log("⏳ Пингование серверов (параллельно, поток: " + CONCURRENCY + ")...");
   const profiles = await build(lists);
+
   if (profiles) {
-    fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
+    // 1. Для импорта в GUI-клиенты (массив профилей)
+    fs.writeFileSync("auto-local.json", JSON.stringify(profiles, null, 2));
+
+    // 2. 🔥 ДЛЯ ПРЯМОГО ЗАПУСКА ЯДРА XRAY (один объект с балансировщиком)
+    fs.writeFileSync("config.json", JSON.stringify(profiles[0], null, 2));
 
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
     const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
@@ -418,12 +406,11 @@ async function main() {
     ].join("\n");
     fs.writeFileSync("auto-local.txt", txt);
 
-    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
-    report.push("Файлы: auto-local.json, auto-local.txt");
+    report.push("🎉 Успешно! Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push("📁 Созданы файлы: config.json (для ядра), auto-local.json (для импорта), auto-local.txt");
   } else {
-    report.push("Серверы не найдены");
+    report.push("⚠️ Серверы не найдены или не прошли проверку пинга.");
   }
-
   console.log(report.join("\n"));
 }
 

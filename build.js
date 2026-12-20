@@ -73,7 +73,6 @@ function fromLink(link) {
   const sec = q.security || "none";
   const enc = q.encryption || "none";
 
-  // Фильтр: без TLS/Reality и без шифрования VLESS — новое ядро INCY не запустит
   if (sec === "none" && enc === "none") return null;
 
   const user = { id, encryption: enc };
@@ -402,24 +401,54 @@ async function main() {
 
   const profiles = await build(lists);
   if (profiles) {
-    const isLocal = process.argv.includes("--local") || /local/i.test(process.argv[1] || "");
-    const outJson = isLocal ? "auto-local.json" : "auto.json";
-    const outTxt  = isLocal ? "auto-local.txt"  : "auto.txt";
+    const isLocal = process.argv.includes("--local");
 
-    fs.writeFileSync(outJson, JSON.stringify(profiles));
+    // Всегда пишем основной auto.json (для INCY)
+    // Если есть auto-local.json — добавляем его серверы с приоритетом
+    let all = profiles.slice();
+
+    if (fs.existsSync("auto-local.json")) {
+      try {
+        const localArr = JSON.parse(fs.readFileSync("auto-local.json", "utf8"));
+        if (Array.isArray(localArr)) {
+          const seenRemarks = new Set(all.map(p => p.remarks || ""));
+          for (const p of localArr) {
+            const t = p.remarks || "";
+            if (seenRemarks.has(t)) continue;
+            seenRemarks.add(t);
+            all.push(p);
+          }
+        }
+      } catch (e) {}
+    }
+
+    fs.writeFileSync("auto.json", JSON.stringify(all));
 
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
-    const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
+    const links = all.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
     const txt = [
       `#profile-title: base64:${title}`,
       `#profile-update-interval: 1`,
       `#support-url: https://t.me/`,
       ...links
     ].join("\n");
-    fs.writeFileSync(outTxt, txt);
+    fs.writeFileSync("auto.txt", txt);
 
-    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
-    report.push("Файлы: " + outJson + ", " + outTxt + (isLocal ? " (локальный режим)" : " (GitHub Actions)"));
+    // Локальный режим дополнительно пишет auto-local.json (для будущего merge)
+    if (isLocal) {
+      fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
+      const localLinks = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
+      const localTxt = [
+        `#profile-title: base64:${title}`,
+        `#profile-update-interval: 1`,
+        `#support-url: https://t.me/`,
+        ...localLinks
+      ].join("\n");
+      fs.writeFileSync("auto-local.txt", localTxt);
+    }
+
+    report.push("Профилей: " + all.length + " (1 AUTO + " + (all.length - 1) + " серверов)");
+    report.push("Файлы: auto.json, auto.txt" + (isLocal ? ", auto-local.json, auto-local.txt" : ""));
   } else {
     report.push("Серверы не найдены");
   }

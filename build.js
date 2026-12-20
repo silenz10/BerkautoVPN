@@ -21,7 +21,11 @@ const SUBS = [
 
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [15, 15, 15, 15, 15, 15, 10, 8, 8, 8, 6, 6];
+
+// АДАПТИРОВАНО под реальные размеры пулов из вашего лога:
+// [7, 22, 106, 215, 330, 26, 804, 75, 23, 26, 15, 41]
+const PER_SUB = [7, 20, 30, 40, 50, 20, 100, 30, 15, 15, 10, 20];
+
 const MAX_PING = 700;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 5000;

@@ -22,13 +22,8 @@ function isValidVless(o) {
   if (!v || !u) return false;
   if (!v.address || !v.port) return false;
   if (!u.id) return false;
-  
-  // 🔥 Фильтр мусора №1: id должен быть как UUID (~36 символов)
   if (u.id.length > 40) return false;
-  
-  // 🔥 Фильтр мусора №2: encryption должен быть коротким
   if (u.encryption && u.encryption.length > 20) return false;
-  
   return true;
 }
 
@@ -145,7 +140,7 @@ const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toStrin
 
 async function main() {
   const lists = [], report = [];
-  console.log("⏳ Парсинг подписок (GitHub-раннер)...");
+  console.log("⏳ Парсинг подписок...");
   for (const [i, url] of SUBS.entries()) {
     try {
       const list = parse(await getUrl(url), decodeBase64);
@@ -169,12 +164,10 @@ async function main() {
   }
 
   fs.writeFileSync("raw-servers.json", JSON.stringify(raw, null, 2));
-  report.push("📦 Сырых серверов (без мусора и РФ): " + raw.length);
+  report.push("📦 Сырых серверов: " + raw.length);
   console.log(report.join("\n"));
 }
 
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
-} else {
-  module.exports = { parse, fromLink, isValidVless, isRussianServer };
 }

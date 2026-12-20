@@ -43,7 +43,6 @@ function isRussianServer(o) {
   return false;
 }
 
-// 🔥 ФИЛЬТР МУСОРА — отлавливает оба типа битых серверов
 function isValidVless(o) {
   const v = o?.settings?.vnext?.[0];
   const u = v?.users?.[0];
@@ -51,13 +50,13 @@ function isValidVless(o) {
   if (!v.address || !v.port) return false;
   if (!u.id) return false;
 
-  // Мусор №1: id должен быть как UUID (~36 символов)
+  // 🔥 Мусор №1: id должен быть как UUID (~36 символов)
   // Отсекает "Telegramid:Daredevil_404..." и прочую дичь
   if (u.id.length > 40) return false;
 
-  // Мусор №2: encryption должен быть коротким
+  // 🔥 Мусор №2: encryption должен быть коротким
   // Допустимые значения: "none", "auto", "" — всё это до 20 символов
-  // Отсекает "mlkem768x25519plus.native.0rtt..." (АВТО111, АВТО112)
+  // Отсекает "mlkem768x25519plus.native.0rtt..."
   if (u.encryption && u.encryption.length > 20) return false;
 
   return true;

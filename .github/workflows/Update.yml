@@ -1,8 +1,6 @@
 name: 🦅BerkVPN🦅
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,4 +24,3 @@ jobs:
           git add auto.json auto.txt
           git diff --cached --quiet || git commit -m "Update auto.json / auto.txt"
           git push
-          

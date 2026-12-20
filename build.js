@@ -52,6 +52,15 @@ function isRussianServer(o) {
   return false;
 }
 
+function isValidVless(o) {
+  const v = o?.settings?.vnext?.[0];
+  const u = v?.users?.[0];
+  if (!v || !u) return false;
+  if (!v.address || !v.port) return false;
+  if (!u.id) return false;
+  return true;
+}
+
 function safe(s) {
   try { return decodeURIComponent(s); } catch (e) { return s; }
 }
@@ -231,7 +240,7 @@ async function build(lists) {
   for (const list of lists) {
     for (const o of list) {
       const key = dedupKey(o);
-      if (!key || seen.has(key) || isRussianServer(o)) continue;
+      if (!key || seen.has(key) || isRussianServer(o) || !isValidVless(o)) continue;
       seen.add(key);
       candidates.push(o);
     }
@@ -403,8 +412,6 @@ async function main() {
   if (profiles) {
     const isLocal = process.argv.includes("--local");
 
-    // Всегда пишем основной auto.json (для INCY)
-    // Если есть auto-local.json — добавляем его серверы с приоритетом
     let all = profiles.slice();
 
     if (fs.existsSync("auto-local.json")) {
@@ -434,7 +441,6 @@ async function main() {
     ].join("\n");
     fs.writeFileSync("auto.txt", txt);
 
-    // Локальный режим дополнительно пишет auto-local.json (для будущего merge)
     if (isLocal) {
       fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
       const localLinks = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
@@ -459,5 +465,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing, tlsPing };
+  module.exports = { parse, build, tcpPing, tlsPing, isValidVless };
 }

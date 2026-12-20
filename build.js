@@ -18,13 +18,15 @@ const SUBS = [
   "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/Protocols/vless.txt",
   // старые (малый лимит)
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
+  "https://havenvpn.vercel.app/api/sub?type=auto",
+  "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4];
+const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4, 4, 4];
 const MAX_PING = 700;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 5000;
@@ -400,7 +402,11 @@ async function main() {
 
   const profiles = await build(lists);
   if (profiles) {
-    fs.writeFileSync("auto.json", JSON.stringify(profiles));
+    const isLocal = process.argv.includes("--local") || /local/i.test(process.argv[1] || "");
+    const outJson = isLocal ? "auto-local.json" : "auto.json";
+    const outTxt  = isLocal ? "auto-local.txt"  : "auto.txt";
+
+    fs.writeFileSync(outJson, JSON.stringify(profiles));
 
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
     const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
@@ -410,9 +416,10 @@ async function main() {
       `#support-url: https://t.me/`,
       ...links
     ].join("\n");
-    fs.writeFileSync("auto.txt", txt);
+    fs.writeFileSync(outTxt, txt);
 
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push("Файлы: " + outJson + ", " + outTxt + (isLocal ? " (локальный режим)" : " (GitHub Actions)"));
   } else {
     report.push("Серверы не найдены");
   }

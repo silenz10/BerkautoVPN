@@ -155,13 +155,17 @@ function tcpPing(host, port, timeout) {
 function tlsPing(host, port, sni, timeout) {
   return new Promise((resolve) => {
     const start = Date.now();
-    const sock = tls.connect({
+    const isIp = net.isIP(host) !== 0;
+    const opts = {
       host,
       port,
-      servername: sni || undefined,
       rejectUnauthorized: false,
       timeout
-    }, () => {
+    };
+    if (!isIp && sni) {
+      opts.servername = sni;
+    }
+    const sock = tls.connect(opts, () => {
       const ms = Date.now() - start;
       try { sock.destroy(); } catch {}
       resolve(ms);

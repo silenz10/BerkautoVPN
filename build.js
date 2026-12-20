@@ -18,15 +18,13 @@ const SUBS = [
   "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/Protocols/vless.txt",
   // старые (малый лимит)
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
-  "https://havenvpn.vercel.app/api/sub?type=auto",
-  "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
 const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4, 4, 4];
+const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4];
 const MAX_PING = 700;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 5000;

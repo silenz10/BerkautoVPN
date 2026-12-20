@@ -1,25 +1,55 @@
 #!/bin/bash
 cd ~/BerkautoVPN || exit 1
 
-# 1. Коммитим все локальные правки
+echo "========================================"
+echo "🦅 BerkVPN - Локальная сборка"
+echo "========================================"
+echo ""
+
+# 1. Запускаем сборку локально
+echo "⏳ Запуск node build.js..."
+node build.js
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "❌ Ошибка при сборке! Проверь вывод выше."
+    echo "Нажми любую клавишу, чтобы закрыть."
+    read -n 1
+    exit 1
+fi
+
+echo ""
+echo "✅ Сборка завершена. Файлы обновлены:"
+ls -lh auto-local.json auto-local.txt config.json 2>/dev/null
+echo ""
+
+# 2. Коммитим все локальные правки
+echo "📦 Коммитим изменения..."
 git add -A
 if git diff --cached --quiet; then
-  echo "Изменений нет, пушить нечего."
+    echo "ℹ️  Изменений нет, пушить нечего."
 else
-  git commit -m "Local update from Mac"
+    git commit -m "Local update from Mac - $(date '+%Y-%m-%d %H:%M')"
+    echo "✅ Закоммичено"
 fi
 
-# 2. Подтягиваем чужие изменения и пушим
+echo ""
+
+# 3. Подтягиваем чужие изменения и пушим
+echo "🔄 Синхронизация с GitHub..."
 if git pull --rebase origin main; then
-  git push
-  echo
-  echo "Запушено. GitHub сейчас сам всё пересоберёт."
-  open "https://github.com/ТВОЙ_ЛОГИН/BerkautoVPN/actions"
+    git push
+    echo ""
+    echo "✅ Готово! GitHub Actions пересоберёт всё автоматически."
+    open "https://github.com/silenz10/BerkautoVPN/actions"
 else
-  echo
-  echo "Конфликт при rebase. Открой терминал и сделай: git rebase --continue"
+    echo ""
+    echo "⚠️  Конфликт при rebase."
+    echo "Открой Терминал и выполни:"
+    echo "  cd ~/BerkautoVPN"
+    echo "  git rebase --continue"
 fi
 
-echo
+echo ""
 echo "Нажми любую клавишу, чтобы закрыть."
 read -n 1

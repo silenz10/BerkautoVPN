@@ -6648,26 +6648,26 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "f9.w-2.de5.net",
+        "serverName": "h0.y3o.kdns.fr",
         "fingerprint": "chrome",
         "alpn": [
           "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/ugQ94PPLp3BhtUGvTklb1K",
-        "host": "f9.w-2.de5.net",
+        "path": "/XGPPTLPOB596aqYX66up",
+        "host": "h0.y3o.kdns.fr",
         "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "f9.w-2.de5.net",
+          "address": "h0.y3o.kdns.fr",
           "port": 443,
           "users": [
             {
-              "id": "2150219e-b4fa-461e-8d78-ff1db3f05184",
+              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
               "encryption": "none"
             }
           ]
@@ -6678,6 +6678,41 @@
   {
     "protocol": "vless",
     "tag": ".𖥔 ݁ ˖ִ🛸༄˖°. | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "u2.0k0.ccwu.cc",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/kF81GTyEIKl5kCFh9lbczbn",
+        "host": "u2.0k0.ccwu.cc",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "u2.0k0.ccwu.cc",
+          "port": 443,
+          "users": [
+            {
+              "id": "ca1c6afd-ec5c-4784-a1c8-9730b9b8d745",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇪🇪 Estonia, Tallinn | [BL]",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -6696,36 +6731,6 @@
           "users": [
             {
               "id": "63752397-93b6-4508-960e-d02af372e220",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇦🇺 Australia, Sydney | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "d1qgbph83a8fw2.cloudfront.net",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "d1qgbph83a8fw2.cloudfront.net"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "18.66.102.11",
-          "port": 443,
-          "users": [
-            {
-              "id": "33bee56c-5708-417d-8f4a-2c132601a033",
               "encryption": "none"
             }
           ]
@@ -6803,7 +6808,7 @@
       },
       "wsSettings": {
         "path": "/AXiiovrXQp",
-        "host": "lay-prairie-corporation-lines.trycloudflare.com"
+        "host": ""
       }
     },
     "settings": {
@@ -6885,144 +6890,23 @@
     "protocol": "vless",
     "tag": "🇩🇪 Germany, Frankfurt am Main | [BL]",
     "streamSettings": {
-      "network": "grpc",
+      "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "e24a18g.de19.corvelin.icu",
+        "serverName": "21fe89t.de19.corvelin.icu",
         "fingerprint": "firefox",
-        "publicKey": "AYrRP9N6SsUo29D8pB6kaqK7eTvzZX9p3Tp9pR2ROF4",
-        "shortId": "b4d3160d3329ae5f"
-      },
-      "grpcSettings": {
-        "serviceName": "15b333089a87"
+        "publicKey": "h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do",
+        "shortId": "e8ad90b7cad2ed75"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "e24a18g.de19.corvelin.icu",
+          "address": "21fe89t.de19.corvelin.icu",
           "port": 443,
           "users": [
             {
               "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇩🇪 Germany, Frankfurt am Main | 🌐 | [BL]",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "play.google.com",
-        "fingerprint": "chrome",
-        "publicKey": "vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30",
-        "shortId": "3dc509d2bae69071"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "gr2.devmixa.ir",
-          "port": 18139,
-          "users": [
-            {
-              "id": "b9ec45d9-0e0e-41e7-9807-937eebe982fd",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇩🇪 Germany, Frankfurt am Main | 🌐 | [BL]",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "play.google.com",
-        "fingerprint": "chrome",
-        "publicKey": "vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30",
-        "shortId": "3dc509d2bae69071"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "gr3.devmixa.ir",
-          "port": 18139,
-          "users": [
-            {
-              "id": "b9ec45d9-0e0e-41e7-9807-937eebe982fd",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇩🇪 Germany, Nuremberg (West) | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "lay-prairie-corporation-lines.trycloudflare.com",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/AXiiovrXQp",
-        "host": "lay-prairie-corporation-lines.trycloudflare.com"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.16.231.132",
-          "port": 443,
-          "users": [
-            {
-              "id": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇭🇰 Hong Kong, Hong Kong | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "guduz-tmvr.fggf2026.workers.dev",
-        "fingerprint": "ios"
-      },
-      "wsSettings": {
-        "path": "/stream/DEVCOP/b40bde92d08e/loc-0?ed=2048",
-        "host": "guduz-tmvr.fggf2026.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.114.98.198",
-          "port": 443,
-          "users": [
-            {
-              "id": "d394eddd-cbc3-4576-8f75-b40bde92d08e",
               "encryption": "none"
             }
           ]
@@ -7052,68 +6936,6 @@
             {
               "id": "2d6b68d0-8376-4338-8225-db1c8226a6eb",
               "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇮🇱 Israel, Tel Aviv | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cc74a7x.pl14.hopnode.icu",
-        "fingerprint": "firefox",
-        "publicKey": "sLvv7hDWYAukucL0Yi3xfIOxy6soTbHnqN69pXwkNlk",
-        "shortId": "1cd0297ec7670866"
-      },
-      "xhttpSettings": {
-        "path": "/54cfbde32d13",
-        "host": "cc74a7x.pl14.hopnode.icu",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.182.72.75",
-          "port": 443,
-          "users": [
-            {
-              "id": "2fd63417-41cd-49a4-837f-19b897ac218f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇮🇹 Italy, Milan | [BL]",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cloudflare.com",
-        "fingerprint": "chrome",
-        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-        "shortId": "d4b7e8c1a9f2b3e5"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "202.50.253.43",
-          "port": 52014,
-          "users": [
-            {
-              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
             }
           ]
         }
@@ -7157,7 +6979,7 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "jp3.yohototo.top",
-        "fingerprint": "android"
+        "fingerprint": "chrome"
       },
       "wsSettings": {
         "path": "/tyxyws",
@@ -7187,67 +7009,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "jp3.yohototo.top",
-        "fingerprint": "qq"
-      },
-      "wsSettings": {
-        "path": "/tyxyws",
-        "host": "jp3.yohototo.top"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.67.156.147",
-          "port": 443,
-          "users": [
-            {
-              "id": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇯🇵 Japan, Inzai (Otsuka) | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "jp3.yohototo.top",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/tyxyws",
-        "host": "jp3.yohototo.top"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.67.217.240",
-          "port": 443,
-          "users": [
-            {
-              "id": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇯🇵 Japan, Inzai (Otsuka) | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "jp3.yohototo.top",
-        "fingerprint": "edge"
+        "fingerprint": "qq",
+        "alpn": [
+          "http/1.1"
+        ]
       },
       "wsSettings": {
         "path": "/tyxyws",
@@ -7430,10 +7195,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "jp3.yohototo.top",
-        "fingerprint": "edge"
+        "fingerprint": "safari"
       },
       "wsSettings": {
-        "path": "tyxyws",
+        "path": "/tyxyws",
         "host": "jp3.yohototo.top"
       }
     },
@@ -7463,7 +7228,7 @@
         "fingerprint": "chrome"
       },
       "wsSettings": {
-        "path": "/tyxyws",
+        "path": "tyxyws",
         "host": "jp3.yohototo.top"
       }
     },
@@ -7471,6 +7236,66 @@
       "vnext": [
         {
           "address": "104.21.70.228",
+          "port": 443,
+          "users": [
+            {
+              "id": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇯🇵 Japan, Inzai (Otsuka) | 🌐 | [BL]",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "jp3.yohototo.top",
+        "fingerprint": "chrome"
+      },
+      "wsSettings": {
+        "path": "/tyxyws",
+        "host": "jp3.yohototo.top"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "172.67.156.147",
+          "port": 443,
+          "users": [
+            {
+              "id": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇯🇵 Japan, Inzai (Otsuka) | 🌐 | [BL]",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "jp3.yohototo.top",
+        "fingerprint": "chrome"
+      },
+      "wsSettings": {
+        "path": "tyxyws",
+        "host": "jp3.yohototo.top"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "172.67.217.240",
           "port": 443,
           "users": [
             {
@@ -7580,34 +7405,6 @@
   },
   {
     "protocol": "vless",
-    "tag": "🇱🇹 Lithuania, Vilnius | [BL]",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "bdc5a0t.lt4.h1clayd.click",
-        "fingerprint": "chrome",
-        "publicKey": "I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo",
-        "shortId": "0b7a02ad3ef5b4e3"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "bdc5a0t.lt4.h1clayd.click",
-          "port": 443,
-          "users": [
-            {
-              "id": "891f0db1-7a8c-40b5-9c47-39f540e12c64",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
     "tag": "🇱🇺 Luxembourg, Bissen | [BL]",
     "streamSettings": {
       "network": "ws",
@@ -7659,36 +7456,6 @@
           "users": [
             {
               "id": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇲🇾 Malaysia, Ayer Baloi | 🌐 | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "zjmy.zywm.eu.org",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/mmy",
-        "host": "zjmy.zywm.eu.org"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "zjmy.zywm.eu.org",
-          "port": 443,
-          "users": [
-            {
-              "id": "83564060-4069-40b4-e657-adccef9c4b62",
               "encryption": "none"
             }
           ]
@@ -8158,6 +7925,36 @@
   },
   {
     "protocol": "vless",
+    "tag": "🇳🇱 The Netherlands, Amsterdam | [BL]",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "rangers-lawyer-intend-journalist.trycloudflare.com",
+        "fingerprint": "chrome"
+      },
+      "wsSettings": {
+        "path": "/49d3ae2f3ff2755edf3df545",
+        "host": ""
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "rangers-lawyer-intend-journalist.trycloudflare.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "e4e408d6-0040-4a8f-81a7-ac4297c73a78",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
     "tag": "🇺🇸 United States | 🌐 | [BL]",
     "streamSettings": {
       "network": "ws",
@@ -8201,7 +7998,7 @@
       },
       "wsSettings": {
         "path": "/cfws",
-        "host": "cf.meiqiu816.top"
+        "host": ""
       }
     },
     "settings": {
@@ -8289,13 +8086,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "h0.1xu.ccwu.cc",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
-        "path": "/fI7TY8M4lXR0IYNj2zxFS6",
+        "path": "/kF81GTyEIKl5kCFh9lbczbn",
         "host": "h0.1xu.ccwu.cc",
         "mode": "auto"
       }
@@ -8497,41 +8291,6 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "u2.0k0.ccwu.cc",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/kF81GTyEIKl5kCFh9lbczbn",
-        "host": "u2.0k0.ccwu.cc",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "u2.0k0.ccwu.cc",
-          "port": 443,
-          "users": [
-            {
-              "id": "ca1c6afd-ec5c-4784-a1c8-9730b9b8d745",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Buffalo | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "u3.0k0.ccwu.cc",
         "fingerprint": "chrome",
         "alpn": [
@@ -8599,7 +8358,7 @@
     "protocol": "vless",
     "tag": "🇺🇸 United States, Buffalo | [BL]",
     "streamSettings": {
-      "network": "grpc",
+      "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
         "serverName": "u5.0k0.ccwu.cc",
@@ -8609,8 +8368,10 @@
           "http/1.1"
         ]
       },
-      "grpcSettings": {
-        "serviceName": "6ITDJcIE4uVBKjp0J"
+      "xhttpSettings": {
+        "path": "/kF81GTyEIKl5kCFh9lbczbn",
+        "host": "u5.0k0.ccwu.cc",
+        "mode": "auto"
       }
     },
     "settings": {
@@ -8769,50 +8530,19 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "b3.000097x.kdns.fr",
+        "serverName": "b6.w-6.de5.net",
         "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b3.000097x.kdns.fr",
+        "host": "b6.w-6.de5.net",
         "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "b3.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "5f58b3f5-e785-4d4f-8090-69b7780b5464",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b9.000097x.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b9.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b9.000097x.kdns.fr",
+          "address": "b6.w-6.de5.net",
           "port": 443,
           "users": [
             {
@@ -8865,105 +8595,8 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "n0.2034.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "n0.2034.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "n0.2034.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "5f58b3f5-e785-4d4f-8090-69b7780b5464",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "n2.2034.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "n2.2034.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "n2.2034.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "5f58b3f5-e785-4d4f-8090-69b7780b5464",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "n4.2034.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "n4.2034.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "n4.2034.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "5f58b3f5-e785-4d4f-8090-69b7780b5464",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "v8.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
@@ -8993,133 +8626,6 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "x1.000016.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "x1.000016.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "x1.000016.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "5f58b3f5-e785-4d4f-8090-69b7780b5464",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b0.000097x.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b0.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b0.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b2.000097x.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "b2.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b2.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b2.w-6.de5.net",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b2.w-6.de5.net",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b2.w-6.de5.net",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "b3.000097x.kdns.fr",
         "fingerprint": "chrome"
       },
@@ -9133,204 +8639,6 @@
       "vnext": [
         {
           "address": "b3.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b5.000097x.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b5.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b5.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b6.000097x.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "b6.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b6.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b7.000097x.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "b7.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b7.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b8.000097x.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "b8.000097x.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b8.000097x.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "b8.w-6.de5.net",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "b8.w-6.de5.net",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b8.w-6.de5.net",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "h0.y3o.kdns.fr",
-        "fingerprint": "android",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/WDMA3B0FCV2VBmPsG2pT88pEi1",
-        "host": "h0.y3o.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "h0.y3o.kdns.fr",
           "port": 443,
           "users": [
             {
@@ -9417,22 +8725,19 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "h5.y3o.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "serverName": "h3.y3o.kdns.fr",
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/XGPPTLPOB596aqYX66up",
-        "host": "h5.y3o.kdns.fr",
+        "host": "h3.y3o.kdns.fr",
         "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "h5.y3o.kdns.fr",
+          "address": "h3.y3o.kdns.fr",
           "port": 443,
           "users": [
             {
@@ -9464,71 +8769,6 @@
       "vnext": [
         {
           "address": "h8.y3o.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "h9.y3o.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "h9.y3o.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "h9.y3o.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "n2.2034.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "n2.2034.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "n2.2034.kdns.fr",
           "port": 443,
           "users": [
             {
@@ -9579,7 +8819,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "n5.2034.kdns.fr",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
         "path": "/XGPPTLPOB596aqYX66up",
@@ -9675,13 +8918,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "v4.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
+        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
         "host": "v4.x99999999x-i.kdns.fr",
         "mode": "auto"
       }
@@ -9708,104 +8948,8 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "v6.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "v6.x99999999x-i.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "v6.x99999999x-i.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "v7.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "v7.x99999999x-i.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "v7.x99999999x-i.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "v8.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "v8.x99999999x-i.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "v8.x99999999x-i.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "v9.x99999999x-i.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/XGPPTLPOB596aqYX66up",
@@ -9869,40 +9013,6 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "x3.000016.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "x3.000016.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "x3.000016.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "x4.000016.kdns.fr",
         "fingerprint": "chrome",
         "alpn": [
@@ -9919,40 +9029,6 @@
       "vnext": [
         {
           "address": "x4.000016.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "x5.000016.kdns.fr",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/XGPPTLPOB596aqYX66up",
-        "host": "x5.000016.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "x5.000016.kdns.fr",
           "port": 443,
           "users": [
             {
@@ -10040,37 +9116,6 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "x8.000016.kdns.fr",
-        "fingerprint": "chrome"
-      },
-      "xhttpSettings": {
-        "path": "/WIQuoV2iC50vSKIWnCdl4OuN",
-        "host": "x8.000016.kdns.fr",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "x8.000016.kdns.fr",
-          "port": 443,
-          "users": [
-            {
-              "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Elk Grove Village | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "x9.000016.kdns.fr",
         "fingerprint": "chrome",
         "alpn": [
@@ -10091,6 +9136,108 @@
           "users": [
             {
               "id": "78790a93-0651-4791-950d-11f9ced6b2c0",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "d6.j-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "d6.j-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "d6.j-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "l3.j-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "l3.j-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "l3.j-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "n1.w-8.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "n1.w-8.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "n1.w-8.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
               "encryption": "none"
             }
           ]
@@ -10171,7 +9318,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "q9.w-9.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
         "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
@@ -10202,10 +9352,13 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "r0.w-9.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
-        "path": "/wlZvv5P7CTbrV2osXoG",
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
         "host": "r0.w-9.de5.net",
         "mode": "auto"
       }
@@ -10232,14 +9385,116 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "r4.w-9.de5.net",
-        "fingerprint": "firefox",
+        "serverName": "r1.w-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "r1.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r1.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "r2.w-9.de5.net",
+        "fingerprint": "edge",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "r2.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r2.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "r3.w-9.de5.net",
+        "fingerprint": "chrome",
         "alpn": [
           "h2"
         ]
       },
       "xhttpSettings": {
         "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "r3.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r3.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "r4.w-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
         "host": "r4.w-9.de5.net",
         "mode": "auto"
       }
@@ -10267,10 +9522,13 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "r7.w-8.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
-        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
         "host": "r7.w-8.de5.net",
         "mode": "auto"
       }
@@ -10297,11 +9555,308 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "q9.w-9.de5.net",
+        "serverName": "r7.w-9.de5.net",
         "fingerprint": "chrome"
       },
       "xhttpSettings": {
+        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "host": "r7.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r7.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "r8.w-8.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "r8.w-8.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r8.w-8.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "r9.w-8.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "r9.w-8.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "r9.w-8.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "t1.w-8.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
         "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "t1.w-8.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "t1.w-8.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "t4.w-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
+        "host": "t4.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "t4.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "t9.w-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "t9.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "t9.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "x0.j-9.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
+        "path": "/l2FGAGGgRt8hqmSafNkRZxupyENX",
+        "host": "x0.j-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "x0.j-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "978a52ab-646a-4460-a5a4-8a57e0c2085b",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "n1.w-9.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
+        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "host": "n1.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "n1.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "a521e547-0a42-48cd-96df-1d366585e303",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "n6.w-9.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
+        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "host": "n6.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "n6.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "a521e547-0a42-48cd-96df-1d366585e303",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "q9.w-9.de5.net",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
         "host": "q9.w-9.de5.net",
         "mode": "auto"
       }
@@ -10363,7 +9918,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "r2.w-9.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
         "path": "/wlZvv5P7CTbrV2osXoG",
@@ -10394,10 +9952,13 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "r7.w-9.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
-        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "path": "/l5YUGHnQnLgPRzcaFXTdTIk",
         "host": "r7.w-9.de5.net",
         "mode": "auto"
       }
@@ -10437,6 +9998,68 @@
       "vnext": [
         {
           "address": "r8.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "a521e547-0a42-48cd-96df-1d366585e303",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "t3.w-9.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
+        "path": "/l2FGAGGgRt8hqmSafNkRZxupyENX",
+        "host": "t3.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "t3.w-9.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "a521e547-0a42-48cd-96df-1d366585e303",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, New York | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "t9.w-9.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
+        "path": "/hrdWLLa0AEM2Z8TnfVX2o",
+        "host": "t9.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "t9.w-9.de5.net",
           "port": 443,
           "users": [
             {
@@ -10548,7 +10171,7 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "cli3211.ch2-dlw31.wcloud.su",
-        "fingerprint": "firefox"
+        "fingerprint": "chrome"
       },
       "grpcSettings": {
         "serviceName": "grpc"
@@ -10632,27 +10255,30 @@
   },
   {
     "protocol": "vless",
-    "tag": "🇺🇸 United States, Redwood City | [BL]",
+    "tag": "🇺🇸 United States, Orem | [BL]",
     "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cloudflare.com",
-        "fingerprint": "random",
-        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-        "shortId": "d4b7e8c1a9f2b3e5"
+      "network": "grpc",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "cli3032.gb2-dkads.wcloud.su",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "grpcSettings": {
+        "serviceName": "grpc"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "76.9.109.52",
-          "port": 52014,
+          "address": "179.236.128.135",
+          "port": 8443,
           "users": [
             {
-              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
+              "id": "fcba1a88-fb48-4a23-83db-6885f1cd024d",
+              "encryption": "none"
             }
           ]
         }
@@ -10661,31 +10287,28 @@
   },
   {
     "protocol": "vless",
-    "tag": "🇺🇸 United States, Secaucus | [BL]",
+    "tag": "🇺🇸 United States, San Jose | [BL]",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "s3.taiwan-3.ccwu.cc",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2"
-        ]
+        "serverName": "proxy.csctvawtfagent.com",
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
-        "path": "/pkIIzahKh3JpaqiNuIEinKP",
-        "host": "s3.taiwan-3.ccwu.cc",
+        "path": "/vless-sv",
+        "host": "proxy.csctvawtfagent.com",
         "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "s3.taiwan-3.ccwu.cc",
+          "address": "172.67.155.224",
           "port": 443,
           "users": [
             {
-              "id": "03e379c4-3598-4741-a67f-3736b5c394d0",
+              "id": "bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8",
               "encryption": "none"
             }
           ]
@@ -10712,7 +10335,7 @@
     "settings": {
       "vnext": [
         {
-          "address": "104.21.83.169",
+          "address": "172.67.179.59",
           "port": 443,
           "users": [
             {
@@ -10732,10 +10355,13 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "f0.w-2.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
-        "path": "/ATC8wYyXaHBmMrV8NRriska",
+        "path": "/ipoAYNPrIqf132Dj6oj9Ti",
         "host": "f0.w-2.de5.net",
         "mode": "auto"
       }
@@ -10778,40 +10404,6 @@
       "vnext": [
         {
           "address": "f1.w-2.de5.net",
-          "port": 443,
-          "users": [
-            {
-              "id": "2150219e-b4fa-461e-8d78-ff1db3f05184",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States, Secaucus | [BL]",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "f3.w-2.de5.net",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/ipoAYNPrIqf132Dj6oj9Ti",
-        "host": "f3.w-2.de5.net",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "f3.w-2.de5.net",
           "port": 443,
           "users": [
             {
@@ -10899,7 +10491,7 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "f6.w-2.de5.net",
-        "fingerprint": "chrome",
+        "fingerprint": "qq",
         "alpn": [
           "h2"
         ]
@@ -10933,13 +10525,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "f7.w-2.de5.net",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
-        "path": "/ugQ94PPLp3BhtUGvTklb1K",
+        "path": "/qFMnR3DtXD1AHhLEqMa4H",
         "host": "f7.w-2.de5.net",
         "mode": "auto"
       }
@@ -10967,10 +10556,7 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "f8.w-2.de5.net",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/ugQ94PPLp3BhtUGvTklb1K",
@@ -11000,15 +10586,46 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "f3.w-2.de5.net",
-        "fingerprint": "chrome",
+        "serverName": "f9.w-2.de5.net",
+        "fingerprint": "firefox",
         "alpn": [
           "h2"
         ]
       },
       "xhttpSettings": {
+        "path": "/ipoAYNPrIqf132Dj6oj9Ti",
+        "host": "f9.w-2.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "f9.w-2.de5.net",
+          "port": 443,
+          "users": [
+            {
+              "id": "2150219e-b4fa-461e-8d78-ff1db3f05184",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇺🇸 United States, Secaucus | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "f3.w-2.de5.net",
+        "fingerprint": "chrome"
+      },
+      "xhttpSettings": {
         "path": "/ugQ94PPLp3BhtUGvTklb1K",
-        "host": "f3.w-2.de5.net",
+        "host": "",
         "mode": "auto"
       }
     },
@@ -11039,7 +10656,7 @@
       },
       "xhttpSettings": {
         "path": "/qFMnR3DtXD1AHhLEqMa4H",
-        "host": "",
+        "host": "f7.w-2.de5.net",
         "mode": "auto"
       }
     },
@@ -11066,7 +10683,10 @@
       "security": "tls",
       "tlsSettings": {
         "serverName": "h1.w-5.de5.net",
-        "fingerprint": "chrome"
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2"
+        ]
       },
       "xhttpSettings": {
         "path": "/ugQ94PPLp3BhtUGvTklb1K",
@@ -11127,22 +10747,19 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "h7.w-5.de5.net",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
+        "serverName": "h8.w-5.de5.net",
+        "fingerprint": "chrome"
       },
       "xhttpSettings": {
         "path": "/ipoAYNPrIqf132Dj6oj9Ti",
-        "host": "h7.w-5.de5.net",
+        "host": "h8.w-5.de5.net",
         "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "h7.w-5.de5.net",
+          "address": "h8.w-5.de5.net",
           "port": 443,
           "users": [
             {
@@ -11187,86 +10804,27 @@
   },
   {
     "protocol": "vless",
-    "tag": "🇺🇸 United States, Washington D.C. | [BL]",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cloudflare.com",
-        "fingerprint": "random",
-        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-        "shortId": "d4b7e8c1a9f2b3e5"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "151.242.31.61",
-          "port": 52014,
-          "users": [
-            {
-              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🌐 Anycast-IP | 🇦🇷 🇨🇦 🇩🇪 🇮🇶 | [BL]",
+    "tag": "🌐 Anycast-IP | 🇦🇪 🇦🇺 | [BL]",
     "streamSettings": {
       "network": "ws",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev",
-        "fingerprint": "safari"
+        "serverName": "d1qgbph83a8fw2.cloudfront.net",
+        "fingerprint": "chrome"
       },
       "wsSettings": {
-        "path": "/stream/PANEL_ZEUS/02f655f579ee",
-        "host": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev"
+        "path": "%2F",
+        "host": "d1qgbph83a8fw2.cloudfront.net"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "104.24.181.93",
-          "port": 8443,
+          "address": "18.66.102.11",
+          "port": 443,
           "users": [
             {
-              "id": "50414e45-4c5f-5a45-5553-02f655f579ee",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🌐 Anycast-IP | 🇨🇦 🇩🇪 | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev",
-        "fingerprint": "firefox"
-      },
-      "wsSettings": {
-        "path": "/stream/PANEL_ZEUS/02f655f579ee",
-        "host": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.67.177.146",
-          "port": 8443,
-          "users": [
-            {
-              "id": "50414e45-4c5f-5a45-5553-02f655f579ee",
+              "id": "33bee56c-5708-417d-8f4a-2c132601a033",
               "encryption": "none"
             }
           ]
@@ -11297,69 +10855,6 @@
           "users": [
             {
               "id": "474562b1-efd0-48db-a751-fb34d034da5f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇫🇮 | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "747c4c2c.vwcc.ccwu.cc",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "747c4c2c.vwcc.ccwu.cc"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "saas.sin.fan",
-          "port": 443,
-          "users": [
-            {
-              "id": "ba4236db-a072-40ce-b72f-bdd5a226bc5a",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "parsa-panel-u48we.wotic15356.workers.dev",
-        "fingerprint": "chrome",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/pulse",
-        "host": "parsa-panel-u48we.wotic15356.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.114.98.0",
-          "port": 443,
-          "users": [
-            {
-              "id": "70756c73-0000-4000-8000-650000000000",
               "encryption": "none"
             }
           ]
@@ -11471,7 +10966,7 @@
       },
       "wsSettings": {
         "path": "/ws",
-        "host": ""
+        "host": "ws.holograms.media"
       }
     },
     "settings": {
@@ -11554,13 +11049,46 @@
   },
   {
     "protocol": "vless",
+    "tag": "🌐 Anycast-IP | 🇸🇬 | [BL]",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "orc.a56.me",
+        "fingerprint": "safari",
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "wsSettings": {
+        "path": "/cdnws",
+        "host": "orc.a56.me"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.114.98.0",
+          "port": 443,
+          "users": [
+            {
+              "id": "54b0b6d1-c378-47ae-b4f7-b1755bd6c63a",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
     "tag": "🌐 Anycast-IP | 🇺🇸 | [BL]",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
         "serverName": "f3.w-2.de5.net",
-        "fingerprint": "unsafe",
+        "fingerprint": "safari",
         "alpn": [
           "h2"
         ]
@@ -11593,7 +11121,7 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "l3.j-9.de5.net",
+        "serverName": "t9.w-9.de5.net",
         "fingerprint": "unsafe",
         "alpn": [
           "h2"
@@ -11601,7 +11129,7 @@
       },
       "xhttpSettings": {
         "path": "/wlZvv5P7CTbrV2osXoG",
-        "host": "l3.j-9.de5.net",
+        "host": "t9.w-9.de5.net",
         "mode": "auto"
       }
     },
@@ -11627,8 +11155,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
+        "serverName": "r7.w-9.de5.net",
+        "fingerprint": "unsafe"
+      },
+      "xhttpSettings": {
+        "path": "/wlZvv5P7CTbrV2osXoG",
+        "host": "r7.w-9.de5.net",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.114.98.0",
+          "port": 443,
+          "users": [
+            {
+              "id": "a521e547-0a42-48cd-96df-1d366585e303",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🌐 Anycast-IP | 🇺🇸 | [BL]",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
         "serverName": "usa.fortunate.de5.net",
-        "fingerprint": "unsafe",
+        "fingerprint": "chrome",
         "alpn": [
           "h2"
         ]
@@ -13171,6 +12730,35 @@
       "vnext": [
         {
           "address": "173.232.182.52",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "US 🇺🇸 | @Raydikalx | 1060AD",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "cloudflare.com",
+        "fingerprint": "random",
+        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+        "shortId": "d4b7e8c1a9f2b3e5"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "76.9.109.52",
           "port": 52014,
           "users": [
             {
@@ -43181,6 +42769,36 @@
       "network": "ws",
       "security": "tls",
       "tlsSettings": {
+        "serverName": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev",
+        "fingerprint": "chrome"
+      },
+      "wsSettings": {
+        "path": "/stream/PANEL_ZEUS/02f655f579ee",
+        "host": "swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "104.24.181.93",
+          "port": 8443,
+          "users": [
+            {
+              "id": "50414e45-4c5f-5a45-5553-02f655f579ee",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
         "serverName": "j2zuipe4u61s.v1jy72whhyajbhn6s28lkjf3jf8-heor.workers.dev",
         "fingerprint": "unsafe"
       },
@@ -47485,6 +47103,35 @@
       "vnext": [
         {
           "address": "202.50.253.25",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "cloudflare.com",
+        "fingerprint": "random",
+        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+        "shortId": "d4b7e8c1a9f2b3e5"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "202.50.253.43",
           "port": 52014,
           "users": [
             {
@@ -63917,6 +63564,64 @@
     "settings": {
       "vnext": [
         {
+          "address": "gr2.devmixa.ir",
+          "port": 18139,
+          "users": [
+            {
+              "id": "b9ec45d9-0e0e-41e7-9807-937eebe982fd",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "play.google.com",
+        "fingerprint": "chrome",
+        "publicKey": "vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30",
+        "shortId": "3dc509d2bae69071"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "gr3.devmixa.ir",
+          "port": 18139,
+          "users": [
+            {
+              "id": "b9ec45d9-0e0e-41e7-9807-937eebe982fd",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "play.google.com",
+        "fingerprint": "chrome",
+        "publicKey": "vyPK3J9-0mxe6Qk_SH--oJHR3r7Zzqzl3K9aQoVOo30",
+        "shortId": "3dc509d2bae69071"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
           "address": "tr.devmixa.ir",
           "port": 18139,
           "users": [
@@ -69488,6 +69193,36 @@
     "protocol": "vless",
     "tag": "🔥Join+Telegram:@Farah_VPN🟣",
     "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "guduz-tmvr.fggf2026.workers.dev",
+        "fingerprint": "chrome"
+      },
+      "wsSettings": {
+        "path": "/stream/DEVCOP/b40bde92d08e/loc-0?ed=2048",
+        "host": "guduz-tmvr.fggf2026.workers.dev"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.114.98.198",
+          "port": 443,
+          "users": [
+            {
+              "id": "d394eddd-cbc3-4576-8f75-b40bde92d08e",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
+    "streamSettings": {
       "network": "xhttp",
       "security": "reality",
       "realitySettings": {
@@ -73077,40 +72812,6 @@
           "users": [
             {
               "id": "e4404d90-fdce-4214-a577-325cdba745db",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🔥Join+Telegram:@Farah_VPN🟣",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "rangers-lawyer-intend-journalist.trycloudflare.com",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h3",
-          "h2"
-        ]
-      },
-      "wsSettings": {
-        "path": "/49d3ae2f3ff2755edf3df545",
-        "host": "rangers-lawyer-intend-journalist.trycloudflare.com"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "rangers-lawyer-intend-journalist.trycloudflare.com",
-          "port": 443,
-          "users": [
-            {
-              "id": "e4e408d6-0040-4a8f-81a7-ac4297c73a78",
               "encryption": "none"
             }
           ]
@@ -78448,856 +78149,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🇮🇱 Israel — #30",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "31.177.111.141",
-        "fingerprint": "firefox",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/useraction/telemetry/8519e0d4f6c0/",
-        "host": "31.177.111.141"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "31.177.111.141",
-          "port": 443,
-          "users": [
-            {
-              "id": "dc4e89e0-ea9b-4805-87ca-28bb5aca48ab",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 United States | TG: @HardVpn_robot",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "sync.2ml.bid",
-        "fingerprint": "chrome"
-      },
-      "grpcSettings": {
-        "serviceName": "v3-direct"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.16.183.101",
-          "port": 443,
-          "users": [
-            {
-              "id": "8344360f-0349-4784-a19f-33fd92e89389",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0427 | 🇳🇱 Netherlands | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "nl6.nfnpx.online",
-        "fingerprint": "firefox",
-        "publicKey": "dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I",
-        "shortId": "76fcb5564b425e62"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "5.35.44.167",
-          "port": 443,
-          "users": [
-            {
-              "id": "bc91db10-1fa1-4af2-8210-19f289214eb1",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇪🇪 Estonia | TG: @HardVpn_robot",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "4cbbbbt.nl28.hopnode.icu",
-        "fingerprint": "chrome",
-        "publicKey": "udbCmKnlykY2WcKxqubtj6zQ-KqYFxWzrEGsyouqynQ",
-        "shortId": "fa70d1e471ada5da"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.182.72.116",
-          "port": 443,
-          "users": [
-            {
-              "id": "66f5b7f5-061a-4d6d-bef2-49c91a6ce4c2",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0297 | 🇫🇷 France | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "fr2.nfnpx.online",
-        "fingerprint": "firefox",
-        "publicKey": "HlVA72IcquHgtVxW5zOgGZgZ5g-Lcam_BAuwzgWtGzU",
-        "shortId": "727925419f61954b"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "38.180.154.151",
-          "port": 443,
-          "users": [
-            {
-              "id": "9e5ca0ff-2d8d-49cb-9e4f-c3a82231cfc2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0827 | 🇳🇱 Netherlands | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "shopstars12.5gvpn.pw",
-        "fingerprint": "firefox",
-        "publicKey": "LtFLHt0B4WfVjrCQ56yLvMQNH176v4WCjpjo6Z8RlVY",
-        "shortId": "8b3423b6462c4530"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "31.59.154.26",
-          "port": 2053,
-          "users": [
-            {
-              "id": "998474c5-56b1-48b0-a777-6b3d2ace37d2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0189 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "33999at.de22.hopnode.icu",
-        "fingerprint": "firefox",
-        "publicKey": "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q",
-        "shortId": "217d9020b82aa769"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "33999at.de22.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0898 | 🇰🇿 Kazakhstan | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "2.dzen-kz-1.com",
-        "fingerprint": "firefox",
-        "publicKey": "gNIk9M0_JAgXNkEoWxPFBkZYyLBSbXEyRgpTg63W8xE",
-        "shortId": "19aa25f681923dc8"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.130.238.209",
-          "port": 8443,
-          "users": [
-            {
-              "id": "1b768f77-07f9-4cf8-9ab5-3f6e702e963a",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0975 | 🇰🇿 Kazakhstan | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "tent.clubster.org.uk",
-        "fingerprint": "firefox",
-        "publicKey": "NHwkB-GPCyHwfUUusAll9OxB9PHpK8LzGFjNvc1wSEM",
-        "shortId": "9141a2d41d3b968f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "46.8.79.62",
-          "port": 443,
-          "users": [
-            {
-              "id": "d433cd75-f7fd-4e95-b4c2-082c2649c324",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0594 | 🇳🇱 Netherlands | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "admin.adhara.gripe",
-        "fingerprint": "firefox"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "165.231.99.26",
-          "port": 8443,
-          "users": [
-            {
-              "id": "291716cb-28cc-4259-8245-931628407981",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0763 | 🇳🇱 Netherlands | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "az-medi.anti-zapret.com",
-        "fingerprint": "firefox",
-        "publicKey": "0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY",
-        "shortId": "cbb0a5c1dc905505"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "103.118.210.17",
-          "port": 443,
-          "users": [
-            {
-              "id": "5a2d8f0c-0e06-4e01-863d-236c745f77b6",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1068 | 🇬🇧 United Kingdom | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "cli3032.gb2-dkads.wcloud.su",
-        "fingerprint": "firefox"
-      },
-      "grpcSettings": {
-        "serviceName": "grpc"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "179.236.128.135",
-          "port": 8443,
-          "users": [
-            {
-              "id": "fcba1a88-fb48-4a23-83db-6885f1cd024d",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1047 | 🇪🇪 Estonia | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "52ca57t.fi25.corvelin.icu",
-        "fingerprint": "firefox",
-        "publicKey": "5hszw5Zq3YTt9rTkwP-5Qar08BHJvxukV_GwcgxLJm4",
-        "shortId": "145200d3c7a89bb8"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.182.72.118",
-          "port": 443,
-          "users": [
-            {
-              "id": "2fd63417-41cd-49a4-837f-19b897ac218f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0474 | 🇪🇪 Estonia | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "0306dfg.fi10.garnetvale.icu",
-        "fingerprint": "firefox",
-        "publicKey": "wM0eaAJt1gXzp7YlvSaL0yOXQbebmy7W2GDhoa5ddmw",
-        "shortId": "6a3e909e1c1c208f"
-      },
-      "grpcSettings": {
-        "serviceName": "42190ccd377f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.182.72.124",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0150 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "0306dfg.fi10.garnetvale.icu",
-        "fingerprint": "firefox",
-        "publicKey": "wM0eaAJt1gXzp7YlvSaL0yOXQbebmy7W2GDhoa5ddmw",
-        "shortId": "6a3e909e1c1c208f"
-      },
-      "grpcSettings": {
-        "serviceName": "42190ccd377f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "0306dfg.fi10.garnetvale.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0278 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "e04d99t.ee2.dunmore.icu",
-        "fingerprint": "firefox",
-        "publicKey": "kqvuwZ1_sVO9Ga7XRcb6F04zDRX85JjHUdMTnDzr4CE",
-        "shortId": "1d65d7fe60cb2933"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "e04d99t.ee2.dunmore.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "58724194-8ef7-4930-9417-cca12f24dcd1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1060 | 🇰🇿 Kazakhstan | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "tent.clubster.org.uk",
-        "fingerprint": "firefox",
-        "publicKey": "NHwkB-GPCyHwfUUusAll9OxB9PHpK8LzGFjNvc1wSEM",
-        "shortId": "9141a2d41d3b968f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "46.8.79.62",
-          "port": 443,
-          "users": [
-            {
-              "id": "345cb1b7-b96d-4933-8a69-67ad563a0264",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1296 | 🇰🇿 Kazakhstan | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "kz2.nfnpx.online",
-        "fingerprint": "firefox",
-        "publicKey": "dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418",
-        "shortId": "c47eebaddf019503"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "38.180.207.237",
-          "port": 443,
-          "users": [
-            {
-              "id": "9e5ca0ff-2d8d-49cb-9e4f-c3a82231cfc2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0625 | 🇺🇸 USA | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "api.adidas.com",
-        "fingerprint": "firefox",
-        "publicKey": "8Ct9wBZLha-ePZMWbSau9ViKgbwlCgEsbGMjNnoVDzw",
-        "shortId": "9da3779ceafd"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "212.189.23.6",
-          "port": 5457,
-          "users": [
-            {
-              "id": "32ef06ac-b5ba-4b6a-9fd7-a9b486c657ac",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0104 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "10bb6bt.pl1.hopnode.icu",
-        "fingerprint": "firefox",
-        "publicKey": "e-tsoBwjKZrulNibOGN3hzcRtQ7pLpPDCZ98Y44ElGo",
-        "shortId": "8e6b92ccda38009a"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "10bb6bt.pl1.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1090 | 🇳🇱 Netherlands | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "slowkd.sadiepinki.com",
-        "fingerprint": "firefox",
-        "publicKey": "z37XIezsPyfMgmdXyFd9qT4C4maDAs1OcRt-wfyrXVo",
-        "shortId": "9c2378562188c3cb"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "212.46.33.88",
-          "port": 443,
-          "users": [
-            {
-              "id": "547b0dfa-58f8-4e5a-b87a-bf41d5be4672",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0294 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "52d7a8x.ee2.dunmore.icu",
-        "fingerprint": "firefox",
-        "publicKey": "SsfOLaNGkivJNyc7DsrZ4JPO9ncEnrMZj8ID8b8O-ng",
-        "shortId": "cbe330de8068ee56"
-      },
-      "xhttpSettings": {
-        "path": "/553c8dfae104",
-        "host": "",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "52d7a8x.ee2.dunmore.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "58724194-8ef7-4930-9417-cca12f24dcd1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0343 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "a108bdg.ee2.dunmore.icu",
-        "fingerprint": "firefox",
-        "publicKey": "TUBQ4VuLQBuhY8ss67jXlduyqo8QC42mHyj6d690YXk",
-        "shortId": "3f6b5f2ec2cba90e"
-      },
-      "grpcSettings": {
-        "serviceName": "28931f595cd0"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "a108bdg.ee2.dunmore.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "58724194-8ef7-4930-9417-cca12f24dcd1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0208 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "eec-entertainment.com",
-        "fingerprint": "firefox",
-        "publicKey": "1kC9OqBCnFx66PHX6raCKBy_GBowovAKXUn2ZlKMF1I",
-        "shortId": "5d0c2c3d51e6d1"
-      },
-      "xhttpSettings": {
-        "path": "/media/library/objects/",
-        "host": "eec-entertainment.com",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "lt-node.usel.pro",
-          "port": 443,
-          "users": [
-            {
-              "id": "b18db0e7-ade6-404b-95fa-c6c6f8dab79f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1212 | 🇪🇪 Estonia | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "b55d57t.es5.mirabelt.icu",
-        "fingerprint": "firefox",
-        "publicKey": "QVGd2uVtoWkAaxu1aigXBaJtJFj6Gdc3O3CP9sXWcAI",
-        "shortId": "7a69035606a92427"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.182.72.83",
-          "port": 443,
-          "users": [
-            {
-              "id": "f401a63c-9787-4a65-931b-0a2c150a7fb8",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0733 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cb7fe6t.nl20.corvelin.icu",
-        "fingerprint": "firefox",
-        "publicKey": "L2OseLqWMES2V7r4rFBVYOsjSaavqnaSXBfZuv6oUmk",
-        "shortId": "82acf59068106386"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "cb7fe6t.nl20.corvelin.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0850 | 🇺🇸 USA | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "anzgopronet.com",
-        "fingerprint": "firefox",
-        "publicKey": "0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY",
-        "shortId": "17faf32cb516c9cb"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "38.107.237.97",
-          "port": 443,
-          "users": [
-            {
-              "id": "b8f1e6b5-8ae9-4392-8aa8-dbf55d9d83d8",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0775 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "52ca57t.fi25.corvelin.icu",
-        "fingerprint": "firefox",
-        "publicKey": "5hszw5Zq3YTt9rTkwP-5Qar08BHJvxukV_GwcgxLJm4",
-        "shortId": "145200d3c7a89bb8"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "52ca57t.fi25.corvelin.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "2fd63417-41cd-49a4-837f-19b897ac218f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0954 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "ce5afbt.us17.tidalnest.shop",
-        "fingerprint": "firefox",
-        "publicKey": "h1RM4xbCSspYaSwNHFIeECHKJ0gdvE6ezCqlAuFiC04",
-        "shortId": "d475b402ccbe2ff9"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "ce5afbt.us17.tidalnest.shop",
-          "port": 443,
-          "users": [
-            {
-              "id": "f401a63c-9787-4a65-931b-0a2c150a7fb8",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0406 | 🇩🇪 Germany | VLESS | 📺 YT | 🔐 Stable | TG: @YoutubeUnBlockRu",
+    "tag": "0388 | 🇩🇪 Germany | VLESS | 📺 YT | 🔐 Stable | TG: @YoutubeUnBlockRu",
     "streamSettings": {
       "network": "grpc",
       "security": "reality",
@@ -79328,748 +78180,25 @@
   },
   {
     "protocol": "vless",
-    "tag": "0937 | 🇦🇹 Austria | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
+    "tag": "0182 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "de874at.fi10.garnetvale.icu",
+        "serverName": "33999at.de22.hopnode.icu",
         "fingerprint": "firefox",
-        "publicKey": "SrIFOiD89r2A54X1fu9gbA9aJOJ8Wtts9y9J-jdHJGA",
-        "shortId": "9951a8d90dff94b0"
+        "publicKey": "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q",
+        "shortId": "217d9020b82aa769"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "de874at.fi10.garnetvale.icu",
+          "address": "33999at.de22.hopnode.icu",
           "port": 443,
           "users": [
             {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1278 | 🇱🇹 Lithuania | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "296685g.es5.mirabelt.icu",
-        "fingerprint": "firefox",
-        "publicKey": "QHN7xsjvPfIBF7vWUbxfwzoS2ZRA8EEb6qcge_ep4B0",
-        "shortId": "e8e1d06c58aa51f6"
-      },
-      "grpcSettings": {
-        "serviceName": "465fa0d27d9e"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "296685g.es5.mirabelt.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "f401a63c-9787-4a65-931b-0a2c150a7fb8",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0890 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "9623efg.pl1.hopnode.icu",
-        "fingerprint": "firefox",
-        "publicKey": "lcHdc5Gp4s5XM1k-GGXdoJ7mPijIagGP5C3vxHZm5xs",
-        "shortId": "c3b99497845d1658"
-      },
-      "grpcSettings": {
-        "serviceName": "fdd79fce31b7"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "9623efg.pl1.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "[OpenRay] 🇺🇸US-58",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "dzzxiyeku44s.mahdihonarvar5.workers.dev",
-        "fingerprint": "safari"
-      },
-      "wsSettings": {
-        "path": "/stream/PANEL_ZEUS/9c45f3fee7fb",
-        "host": "dzzxiyeku44s.mahdihonarvar5.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "103.116.7.10",
-          "port": 2053,
-          "users": [
-            {
-              "id": "50414e45-4c5f-5a45-5553-9c45f3fee7fb",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1249 | 🇱🇹 Lithuania | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "eec-entertainment.com",
-        "fingerprint": "firefox",
-        "publicKey": "1kC9OqBCnFx66PHX6raCKBy_GBowovAKXUn2ZlKMF1I",
-        "shortId": "5d0c2c3d51e6d1"
-      },
-      "xhttpSettings": {
-        "path": "/media/library/objects/",
-        "host": "eec-entertainment.com",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "187.124.133.134",
-          "port": 443,
-          "users": [
-            {
-              "id": "b18db0e7-ade6-404b-95fa-c6c6f8dab79f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1176 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "61357ag.nl20.corvelin.icu",
-        "fingerprint": "firefox",
-        "publicKey": "F6aQn5wKlHz7nbnK62TyLiB1JEt2hYEi0M_K6fA4IRE",
-        "shortId": "3d9709f5d4683018"
-      },
-      "grpcSettings": {
-        "serviceName": "170014807892"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "61357ag.nl20.corvelin.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "0445 | 🌐 Unknown | VLESS | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "3077a4g.de25.rushfield.top",
-        "fingerprint": "firefox",
-        "publicKey": "LBj7NMS-AM_v_ZkzKa33E6FWaeZXbRXjdeWloJVrjzo",
-        "shortId": "55af82cbb4b3964f"
-      },
-      "grpcSettings": {
-        "serviceName": "ac7fa245d92a"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "3077a4g.de25.rushfield.top",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_1336|2.7MB/s|B004-260618 [11c2500fe16b]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.64.148.234",
-          "port": 2053,
-          "users": [
-            {
-              "id": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "1270 | 🇱🇹 Lithuania | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "b55d57t.es5.mirabelt.icu",
-        "fingerprint": "firefox",
-        "publicKey": "QVGd2uVtoWkAaxu1aigXBaJtJFj6Gdc3O3CP9sXWcAI",
-        "shortId": "7a69035606a92427"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "b55d57t.es5.mirabelt.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "f401a63c-9787-4a65-931b-0a2c150a7fb8",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_1498|2.2MB/s|M003-260806 [47038d251be4]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "dfdgxdf.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "dfdgxdf.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.66.214.107",
-          "port": 2053,
-          "users": [
-            {
-              "id": "13a35482-25e7-4939-831f-4fb3b70c493a",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "LTE/5G Все операторы 🇪🇺",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "5ffbf7g.us12.kettlemoor.icu",
-        "fingerprint": "firefox",
-        "publicKey": "O8xXgF81BsWPCATwdrA2L5ORTqLjwm222ComY7zGLlI",
-        "shortId": "36e04843d96fa93b"
-      },
-      "grpcSettings": {
-        "serviceName": "0a359b35179d"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "5ffbf7g.us12.kettlemoor.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_95|2.7MB/s|M003-260806 [3df4de6ff858]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "worker3.hemip3575.workers.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "worker3.hemip3575.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "154.197.64.252",
-          "port": 443,
-          "users": [
-            {
-              "id": "531f2275-df96-46a1-be70-e654f0ed402f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_483|2.0MB/s|B004-260618 [5ad19f8a2518]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "worker3.voxili9688.workers.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/HGCmKaXbRNqpZqMv",
-        "host": "worker3.voxili9688.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "154.197.64.252",
-          "port": 443,
-          "users": [
-            {
-              "id": "a299e0aa-1613-476b-b488-8ee8337d9ae1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "❓Other_32|203KB/s|M003-260806 [a5c2c7ff10a4]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "hhh-73a.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/settings/comics/temp/proxyip=ProxyIP.JP.CMLiussss.net?ed=2560fp=chrome",
-        "host": "hhh-73a.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.17.140.253",
-          "port": 2083,
-          "users": [
-            {
-              "id": "13a35482-25e7-4939-831f-4fb3b70c493a",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸 США",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "8e6c45t.us12.kettlemoor.icu",
-        "fingerprint": "firefox",
-        "publicKey": "_5_edCHpQg5_0uVUkQwSvEPz5RRqTKh1qfGbrdwIjkA",
-        "shortId": "4aaba043927be2b1"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "8e6c45t.us12.kettlemoor.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "080df59d-ad6f-4379-b7c5-426ae88621a4",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "[OpenRay] 🇪🇪EE-1",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "1.proxy2.us.ci.",
-        "fingerprint": "ios"
-      },
-      "wsSettings": {
-        "path": "/?ed=2560",
-        "host": "1.proxy2.us.ci."
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "5.45.119.170",
-          "port": 8443,
-          "users": [
-            {
-              "id": "4859c235-2530-4062-9a0b-ea859cbbf861",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_1401|3.5MB/s|B004-260618 [941e1c58ec7d]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.18.42.160",
-          "port": 2053,
-          "users": [
-            {
-              "id": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_1428|1.7MB/s|B004-260618 [c3d92adea232]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "ns4t32a2zc38o0on-ghqgwsswrh4mqda.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "172.67.74.177",
-          "port": 2087,
-          "users": [
-            {
-              "id": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇳🇱",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "user1.appstop.link",
-        "fingerprint": "firefox",
-        "publicKey": "qwWVzpasDBoJmPK53Rw02cAdbY9ayCwkxA63oeMShQg",
-        "shortId": "2d1d83bf4df4964b"
-      },
-      "grpcSettings": {
-        "serviceName": "stats"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "89.248.65.113",
-          "port": 8443,
-          "users": [
-            {
-              "id": "8b90877a-1ec2-462a-a8b8-0b56bb92c153",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇸🇪SE_3|295KB/s|B007-260618 [beed5698d8ae]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "j8zyajexutxs.gdzliieyu01s.workers.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/stream/PANEL_ZEUS/548f3d923efa/loc-1",
-        "host": "j8zyajexutxs.gdzliieyu01s.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "92.53.189.245",
-          "port": 443,
-          "users": [
-            {
-              "id": "50414e45-4c5f-5a45-5553-548f3d923efa",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇨🇦CA_154|290KB/s|B004-260618 [56c955ca9068]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "j8zyajexutxs.gdzliieyu01s.workers.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/stream/PANEL_ZEUS/548f3d923efa/loc-0",
-        "host": "j8zyajexutxs.gdzliieyu01s.workers.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "62.72.166.255",
-          "port": 443,
-          "users": [
-            {
-              "id": "50414e45-4c5f-5a45-5553-548f3d923efa",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇺🇸US_1512|813KB/s|M003-260806 [5a17cc3d995b]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "v1n3.11676767.xyz",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/%2Fgo.php%2Fproducts",
-        "host": "v1n3.11676767.xyz"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "108.165.189.78",
-          "port": 443,
-          "users": [
-            {
-              "id": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇳🇱NL_268|313KB/s|M003-260806 [d7c55509293b]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "app-base-njw3ky.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/ws?ip=107.189.22.25:443fp=chrome",
-        "host": "app-base-njw3ky.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "107.189.22.25",
-          "port": 443,
-          "users": [
-            {
-              "id": "92e8d9dc-8e3b-4f81-a278-d18c6bf1b962",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇸🇬SG_217|299KB/s|B004-260618 [4eb5c054769b]",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "tvvtvtv.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "tvvtvtv.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "158.178.230.113",
-          "port": 8443,
-          "users": [
-            {
-              "id": "13a35482-25e7-4939-831f-4fb3b70c493a",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇩🇪",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "212.17.225.222",
-        "fingerprint": "firefox",
-        "publicKey": "MJp2driveF3VGFAUfIOxf3pDySrBnx50qG_Gk6P3TE8",
-        "shortId": "31ffb4db91bec212"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "212.17.225.222",
-          "port": 443,
-          "users": [
-            {
-              "id": "3c62e234-2a9b-4a95-a251-adecf0912485",
+              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -80080,14 +78209,189 @@
   },
   {
     "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇳🇱",
+    "tag": "0077 | 🇮🇱 Israel | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "33999at.de22.hopnode.icu",
+        "fingerprint": "firefox",
+        "publicKey": "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q",
+        "shortId": "217d9020b82aa769"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "109.66.98.63",
+          "port": 443,
+          "users": [
+            {
+              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "0602 | 🇺🇸 USA | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "api.adidas.com",
+        "fingerprint": "firefox",
+        "publicKey": "8Ct9wBZLha-ePZMWbSau9ViKgbwlCgEsbGMjNnoVDzw",
+        "shortId": "9da3779ceafd"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "212.189.23.6",
+          "port": 5457,
+          "users": [
+            {
+              "id": "32ef06ac-b5ba-4b6a-9fd7-a9b486c657ac",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "1248 | 🇩🇪 Germany | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "kitchen.dombyt.org",
+        "serverName": "y0ag4t.qevdul.ir",
+        "fingerprint": "firefox"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "167.233.182.140",
+          "port": 443,
+          "users": [
+            {
+              "id": "7b7eb5c3-dc0c-4013-ac34-1aabea0cbe30",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "1081 | 🇺🇸 USA | VLESS | 📺 YT | TG: @YoutubeUnBlockRu",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "f75264.qevdul.ir",
+        "fingerprint": "firefox"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "5.78.29.7",
+          "port": 443,
+          "users": [
+            {
+              "id": "7b7eb5c3-dc0c-4003-ac34-1aabea0cbe30",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "[OpenRay] 🌐XX-1526",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "ad9b92x.pl4.fernpath.top",
         "fingerprint": "firefox",
+        "publicKey": "U4KImCJ38rfcb5KnL4dTGstVuAtXcfek2SoMUn6mmyU",
+        "shortId": "dfc038354e83b80e"
+      },
+      "xhttpSettings": {
+        "path": "/ae6ebfd243fc",
+        "host": "",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "ad9b92x.pl4.fernpath.top",
+          "port": 443,
+          "users": [
+            {
+              "id": "2572194e-39b2-4c45-a0a5-a29d3fb4c722",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇩🇪 @MrMeshkyChannel 279768",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "workers.cloudflare.com",
+        "fingerprint": "chrome",
+        "publicKey": "8s16vF0bPYQ4ckXbr0OlKCxFFCORbim7vhWgq2sSmWg",
+        "shortId": "9f4dd5f0a725e247"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "167.233.182.136",
+          "port": 443,
+          "users": [
+            {
+              "id": "7b7eb5c3-dc0c-48c4-ac34-1aabea0cbe30",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🇫🇷 @MrMeshkyChannel 519596",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "f75264.qevdul.ir",
+        "fingerprint": "chrome",
         "alpn": [
+          "h2",
           "http/1.1"
         ]
       }
@@ -80095,11 +78399,11 @@
     "settings": {
       "vnext": [
         {
-          "address": "13.143.141.78",
-          "port": 11443,
+          "address": "78.232.4.205",
+          "port": 443,
           "users": [
             {
-              "id": "1afbfefd-24c5-4d43-9212-ed3059307874",
+              "id": "7b7eb5c3-dc0c-4003-ac34-1aabea0cbe30",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -80110,442 +78414,25 @@
   },
   {
     "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇸🇪",
+    "tag": "🇹🇷 Türkiye Istanbul | ⏱380ms | ⚡1.7MB/s | @NamazVPN",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "tisheshite.raptorz.biz",
-        "fingerprint": "firefox",
-        "publicKey": "pgG2grngQEtOFJImLfz0AEm-O2IodM2jCY4aMCYQI1U",
-        "shortId": "6aa2d2e950441a9a"
+        "serverName": "www.cloudflare.com",
+        "fingerprint": "chrome",
+        "publicKey": "mbc1oIzhMQNbF-qhzI2-k6hYazW2-NIz9IpxK1LMeBs",
+        "shortId": "993cbfd915013bd4"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "165.231.13.6",
+          "address": "185.226.93.161",
           "port": 443,
           "users": [
             {
-              "id": "11f82d6c-14ce-4a51-a9f8-85e2b0a80059",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇩🇪",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "branchde.krusofiya.fun",
-        "fingerprint": "firefox",
-        "publicKey": "1uFFa6P14XtohslEonG-i3PQAE8rv2zUveofwHlKYwI",
-        "shortId": "4eaf810990f6e908"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "31.76.249.60",
-          "port": 443,
-          "users": [
-            {
-              "id": "185450ea-2fc6-4ce6-be96-009ceb623e82",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇳🇱",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "luxe.warsa.site",
-        "fingerprint": "firefox",
-        "publicKey": "u60VyvMtx43qZ4LXAax3MYpwCPIhmUJaCcCw4912Bk4",
-        "shortId": "f30326a091ba43cd"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "85.198.66.15",
-          "port": 243,
-          "users": [
-            {
-              "id": "c0625d50-cfb7-4e21-9d58-67dd41c48d65",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "tg:VLESSFORU top speed 🇬🇧",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cdn5-api.angelsleep9.com",
-        "fingerprint": "firefox",
-        "publicKey": "dqeXwnfBrE5wuuKtEGWLYW0a7l9HpPm-CA2Jtmgwo1k",
-        "shortId": "20e4764022d5c054"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "79.176.49.105",
-          "port": 443,
-          "users": [
-            {
-              "id": "a6f2fdcf-152b-491b-8918-0364b9e376fb",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Бесплатный VPN tg:VLESSFORU 🇳🇱",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "nl.amnesia.pw",
-        "fingerprint": "firefox",
-        "publicKey": "6THxVuYbK1xwmg8b9bKBez56BWtpre0PFtt1Mmdljnw",
-        "shortId": "779653281ab138a7"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "192.209.62.166",
-          "port": 443,
-          "users": [
-            {
-              "id": "fdbfa64b-2111-4696-9845-ef30fa8f6861",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "b_0875",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "fhDnGPNMch.0a6eW6e40i.WoRKErS.DeV",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "fhDnGPNMch.0a6eW6e40i.WoRKErS.DeV"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "94.247.142.1",
-          "port": 443,
-          "users": [
-            {
-              "id": "528dbfe8-d8bc-4fc6-b043-7f8997cffbfe",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "b_0338",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "ydyg0908.mynameiszt.eu.org",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "ydyg0908.mynameiszt.eu.org"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.18.13.229",
-          "port": 8443,
-          "users": [
-            {
-              "id": "1753c03f-39c4-4bf2-ae83-38e90c847e8e",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "b_1026",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "vp58.cc.cd",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/TelegramU0001F1E8U0001F1F3+@VPNine1fp=chrome",
-        "host": "vp58.cc.cd"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.253.26.143",
-          "port": 443,
-          "users": [
-            {
-              "id": "7b102311-43fd-4e8f-877e-8090623c101d",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "[OpenRay] 🇺🇸US-955",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "d39333476.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/resource",
-        "host": "d39333476.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "8.35.211.73",
-          "port": 2087,
-          "users": [
-            {
-              "id": "9f534ac4-3c58-4a16-8b74-13dff09a0cf1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "[OpenRay] 🇱🇻LV-4",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "195.123.210.147",
-          "port": 443,
-          "users": [
-            {
-              "id": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "[OpenRay] 🌐XX-1943",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "sayna-marazazian-try3324xyzcvbsfdg.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/novels/torrent/teacher/pasargadco",
-        "host": "sayna-marazazian-try3324xyzcvbsfdg.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "104.26.14.111",
-          "port": 2096,
-          "users": [
-            {
-              "id": "87f11bac-7d5a-408b-877b-5436bf9a1485",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "Join+Telegram:@Farah_VPN",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "go.iranfree.de5.net",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "go.iranfree.de5.net"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "8.35.211.43",
-          "port": 2053,
-          "users": [
-            {
-              "id": "56e4896e-90a9-4fe0-8480-90d3d68b9928",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "AutoAiVPN4440546",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "188.164.248.61",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "whitecreeper.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.164.248.61",
-          "port": 443,
-          "users": [
-            {
-              "id": "099244b9-2168-4dbd-870e-cbbe9d6eb573",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "AutoAiVPN4788261",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "cf-1rm.pages.dev",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "cf-1rm.pages.dev"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "4.232.64.201",
-          "port": 443,
-          "users": [
-            {
-              "id": "5e610f80-fc6a-479d-8621-b672355b96a1",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🇫🇷FR_332|449KB/s|B007-260618 01",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "newwk1.f1w.de5.net",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "newwk1.f1w.de5.net"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.114.97.3",
-          "port": 2083,
-          "users": [
-            {
-              "id": "d342d11e-d424-4583-b36e-524ab1f0afa4",
+              "id": "4456db90-4a2a-4065-bb8f-76b17b9d6c59",
               "encryption": "none"
             }
           ]

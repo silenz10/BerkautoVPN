@@ -5,25 +5,21 @@ const net = require('net');
 const tls = require('tls');
 
 const SUBS = [
-  // приоритетные (РФ / проверенные)
   "https://pozor.bond/sub/9jbdqalc2ut9",
   "https://pozor.bond/sub/unlisted-vpn-free",
   "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
   "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
   "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt",
   "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
-  // проверенные новые
   "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
   "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt",
   "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/Protocols/vless.txt",
-  // старые (малый лимит)
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
   "https://havenvpn.vercel.app/api/sub?type=auto",
   "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
-const PROVIDER_PREFIX = "🦅BerkVPN🦅";
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 6, 4, 4, 4, 4];
@@ -410,51 +406,20 @@ async function main() {
 
   const profiles = await build(lists);
   if (profiles) {
-    const isLocal = process.argv.includes("--local");
-
-    let all = profiles.slice();
-
-    if (fs.existsSync("auto-local.json")) {
-      try {
-        const localArr = JSON.parse(fs.readFileSync("auto-local.json", "utf8"));
-        if (Array.isArray(localArr)) {
-          const seenRemarks = new Set(all.map(p => p.remarks || ""));
-          for (const p of localArr) {
-            const t = p.remarks || "";
-            if (seenRemarks.has(t)) continue;
-            seenRemarks.add(t);
-            all.push(p);
-          }
-        }
-      } catch (e) {}
-    }
-
-    fs.writeFileSync("auto.json", JSON.stringify(all));
+    fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
 
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
-    const links = all.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
+    const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
     const txt = [
       `#profile-title: base64:${title}`,
       `#profile-update-interval: 1`,
       `#support-url: https://t.me/`,
       ...links
     ].join("\n");
-    fs.writeFileSync("auto.txt", txt);
+    fs.writeFileSync("auto-local.txt", txt);
 
-    if (isLocal) {
-      fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
-      const localLinks = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
-      const localTxt = [
-        `#profile-title: base64:${title}`,
-        `#profile-update-interval: 1`,
-        `#support-url: https://t.me/`,
-        ...localLinks
-      ].join("\n");
-      fs.writeFileSync("auto-local.txt", localTxt);
-    }
-
-    report.push("Профилей: " + all.length + " (1 AUTO + " + (all.length - 1) + " серверов)");
-    report.push("Файлы: auto.json, auto.txt" + (isLocal ? ", auto-local.json, auto-local.txt" : ""));
+    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push("Файлы: auto-local.json, auto-local.txt");
   } else {
     report.push("Серверы не найдены");
   }

@@ -60,10 +60,8 @@ function fromLink(link) {
   const sec = q.security || "none";
   const enc = q.encryption || "none";
   if (sec === "none" && enc === "none") return null;
-
   const user = { id, encryption: enc };
   if (q.flow) user.flow = q.flow;
-
   const ss = { network: netw, security: sec };
   if (sec === "tls" || sec === "reality") {
     const t = { serverName: q.sni || host, fingerprint: q.fp || "chrome" };
@@ -80,18 +78,11 @@ function fromLink(link) {
     ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
     if (netw === "xhttp") ss.xhttpSettings.mode = q.mode || "auto";
   }
-
   return {
     protocol: "vless",
     tag: safe(name),
     streamSettings: ss,
-    settings: {
-      vnext: [{
-        address: host.replace(/[\[\]]/g, ""),
-        port: Number(port),
-        users: [user]
-      }]
-    }
+    settings: { vnext: [{ address: host.replace(/[\[\]]/g, ""), port: Number(port), users: [user] }] }
   };
 }
 

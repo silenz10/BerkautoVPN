@@ -389,12 +389,8 @@ async function main() {
   const profiles = await build(lists);
 
   if (profiles) {
-    // 1. Для импорта в GUI-клиенты (массив профилей)
-    fs.writeFileSync("auto-local.json", JSON.stringify(profiles, null, 2));
-
-    // 2. 🔥 ДЛЯ ПРЯМОГО ЗАПУСКА ЯДРА XRAY (один объект с балансировщиком)
-    fs.writeFileSync("config.json", JSON.stringify(profiles[0], null, 2));
-
+    fs.writeFileSync("auto-local.json", JSON.stringify(profiles));
+    fs.writeFileSync("auto.json", JSON.stringify(profiles));        // ← ДОБАВЬ
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
     const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
     const txt = [
@@ -404,9 +400,9 @@ async function main() {
       ...links
     ].join("\n");
     fs.writeFileSync("auto-local.txt", txt);
-
-    report.push("🎉 Успешно! Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
-    report.push("📁 Созданы файлы: config.json (для ядра), auto-local.json (для импорта), auto-local.txt");
+    fs.writeFileSync("auto.txt", txt);                              // ← ДОБАВЬ
+    report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
+    report.push("Файлы: auto.json, auto.txt, auto-local.json, auto-local.txt");
   } else {
     report.push("⚠️ Серверы не найдены или не прошли проверку пинга.");
   }

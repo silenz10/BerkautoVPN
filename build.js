@@ -16,14 +16,12 @@ const SUBS = [
   "https://raw.sourcecraft.tech/raw/catantidot/antidot/7e4fe8f39c77587742de8750baf8a2ae7a5620e4/pass.txt",
   "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
   "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
-  "https://havenvpn.vercel.app/api/sub?type=auto",
-  "https://havenvpn.vercel.app/api/sub?type=manual",
   "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
 ];
 
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
-const PER_SUB = [20, 20, 20, 20, 20, 20, 10, 8, 8, 8, 4, 4, 4, 4];
+const PER_SUB = [15, 15, 15, 15, 15, 15, 10, 8, 8, 8, 6, 6];
 const MAX_PING = 700;
 const CONCURRENCY = 60;
 const TLS_TIMEOUT = 5000;

@@ -1,29 +1,25 @@
 #!/bin/bash
 cd ~/BerkautoVPN || exit 1
 
-# 1. Коммитим ВСЁ локальное, если есть что коммитить
+# 1. Коммитим все локальные правки
 git add -A
 if git diff --cached --quiet; then
-  echo "Нет изменений для коммита."
+  echo "Изменений нет, пушить нечего."
 else
   git commit -m "Local update from Mac"
 fi
 
-# 2. Подтягиваем удалённое (rebase перенесёт твой коммит поверх)
-if ! git pull --rebase origin main; then
-  echo "Конфликт! Разреши его, затем: git rebase --continue"
-  exit 1
-fi
-
-# 3. Собираем и пушим
-node build.js
-git add auto.json auto.txt
-if git diff --cached --quiet; then
-  echo "Сборка ничего не изменила."
+# 2. Подтягиваем чужие изменения и пушим
+if git pull --rebase origin main; then
+  git push
+  echo
+  echo "Запушено. GitHub сейчас сам всё пересоберёт."
+  open "https://github.com/ТВОЙ_ЛОГИН/BerkautoVPN/actions"
 else
-  git commit -m "Rebuild auto.json/auto.txt"
+  echo
+  echo "Конфликт при rebase. Открой терминал и сделай: git rebase --continue"
 fi
-git push
 
-echo "Готово. Нажми любую клавишу, чтобы закрыть."
+echo
+echo "Нажми любую клавишу, чтобы закрыть."
 read -n 1

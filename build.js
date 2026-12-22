@@ -16,9 +16,9 @@ const SUBS = [
   {
     url: "https://pozor.bond/sub/unlisted-vpn-free",
     name: "Pozor Unlisted",
-    limit: 20,       // вручную: до 20 серверов
-    minPing: 500,    // вручную: порог не ниже 500 мс
-    maxPing: 1500,   // вручную: порог не выше 1500 мс
+    limit: 20,
+    minPing: 500,
+    maxPing: 1500,
   },
   {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
@@ -50,19 +50,70 @@ const SUBS = [
   },
 ];
 
-// Если в объекте подписки limit/minPing/maxPing = null — используется адаптив.
-// Эти константы — «страховка» и общие рамки.
-
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 
 // === АДАПТИВНЫЕ НАСТРОЙКИ (используются, если у подписки null) ===
-const TOTAL_CAP = 250;        // общий максимум серверов в auto.json (без АВТО)
-const MIN_PING_FLOOR = 600;   // порог пинга не ниже
-const MAX_PING_CEIL = 2000;   // порог пинга не выше
-const PING_MULTIPLIER = 2.2;  // порог = медиана * коэффициент
+const TOTAL_CAP = 250;
+const MIN_PING_FLOOR = 600;
+const MAX_PING_CEIL = 2000;
+const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;
+
+// === АВТОПОИСК ПО GITHUB ===
+const GITHUB_QUERIES = [
+  "vless free configs",
+  "vless reality subscription",
+  "free vpn vless configs",
+];
+const KNOWN_FILES = [
+  "sub.txt", "subs.txt", "vless.txt", "configs.txt", "working_configs.txt",
+  "final.txt", "all.txt", "keys.txt", "proxy.txt", "list.txt"
+];
+const MAX_DISCOVERED_REPOS = 3; // сколько репо брать на один запрос
+
+function ghGet(url) {
+  return new Promise((resolve, reject) => {
+    const headers = {
+      "User-Agent": "BerkVPN-Builder",
+      "Accept": "application/vnd.github+json"
+    };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    https.get(url, { headers }, (res) => {
+      const chunks = [];
+      res.on("data", c => chunks.push(c));
+      res.on("end", () => {
+        try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8"))); }
+        catch (e) { reject(e); }
+      });
+    }).on("error", reject);
+  });
+}
+
+async function discoverSubs() {
+  const urls = new Set();
+  for (const q of GITHUB_QUERIES) {
+    try {
+      console.log("GitHub search:", q);
+      const data = await ghGet(
+        `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=updated&per_page=5`
+      );
+      const items = (data.items || []).slice(0, MAX_DISCOVERED_REPOS);
+      console.log("  найдено репо:", items.length);
+      for (const repo of items) {
+        const branch = repo.default_branch || "main";
+        for (const f of KNOWN_FILES) {
+          urls.add(`https://raw.githubusercontent.com/${repo.full_name}/${branch}/${f}`);
+        }
+      }
+    } catch (e) {
+      console.log("GitHub search failed for", q, e.message);
+    }
+  }
+  console.log("Автонайдено URL:", urls.size);
+  return [...urls];
+}
 
 // Адаптивный лимит по размеру пула
 function limitFor(size) {
@@ -281,7 +332,7 @@ async function build(lists, subConfigs) {
       candidates.push(o);
     }
   }
-  if (!candidates.length) return null;
+  if (!candidates.length) return { profiles: null, report: ["кандидатов нет"] };
 
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
@@ -307,7 +358,7 @@ async function build(lists, subConfigs) {
     const floor = (cfg.minPing !== null && cfg.minPing !== undefined) ? cfg.minPing : MIN_PING_FLOOR;
     const ceil = (cfg.maxPing !== null && cfg.maxPing !== undefined) ? cfg.maxPing : MAX_PING_CEIL;
     const maxPing = (cfg.minPing !== null && cfg.minPing !== undefined && cfg.maxPing !== null && cfg.maxPing !== undefined)
-      ? (cfg.maxPing) // если заданы оба ручных — берём верхнюю границу
+      ? (cfg.maxPing)
       : adaptiveMaxPing(localPings, floor, ceil);
 
     const local = [];
@@ -436,19 +487,61 @@ function getUrl(url, redirectsLeft) {
 const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
 
 async function main() {
+  console.log("=== BerkVPN build start ===");
+
+  // 1. Автопоиск
+  const discovered = await discoverSubs();
+  const discoveredConfigs = discovered.map(u => ({
+    url: u,
+    name: "Auto: " + u.split("/").slice(-3).join("/"),
+    limit: null,
+    minPing: null,
+    maxPing: null
+  }));
+  const allConfigs = [...SUBS, ...discoveredConfigs];
+
+  console.log("Всего подписок:", allConfigs.length);
+
   const lists = [], report = [];
-  for (const [i, cfg] of SUBS.entries()) {
+  for (const [i, cfg] of allConfigs.entries()) {
     try {
       const list = parse(await getUrl(cfg.url), decodeBase64);
+      if (!list.length) continue;
       lists.push(list);
       report.push(`Подписка ${i + 1} (${cfg.name}): ${list.length}`);
+      console.log(`  [${i + 1}/${allConfigs.length}] OK ${list.length} — ${cfg.url}`);
     } catch (e) {
-      lists.push([]);
-      report.push(`Подписка ${i + 1} (${cfg.name}): не загрузилась (${e.message})`);
+      if (i < SUBS.length) {
+        report.push(`Подписка ${i + 1} (${cfg.name}): не загрузилась (${e.message})`);
+        console.log(`  [${i + 1}/${allConfigs.length}] FAIL ${e.message} — ${cfg.url}`);
+      }
     }
   }
 
-  const { profiles, report: buildReport } = await build(lists, SUBS);
+  // Сохраняем соответствие «список ↔ конфиг» (важно: только успешные)
+  const activeConfigs = allConfigs.filter((_, i) => lists[i] && lists[i].length);
+
+  // build() ожидает, что subConfigs[li] соответствует lists[li]
+  const buildConfigs = [];
+  {
+    const used = [];
+    for (let i = 0; i < allConfigs.length; i++) {
+      if (!lists[i] || !lists[i].length) continue;
+      used.push(allConfigs[i]);
+    }
+  }
+
+  // Перестраиваем lists/buildConfigs в один массив без «дырок»
+  const cleanLists = [];
+  const cleanConfigs = [];
+  for (let i = 0; i < allConfigs.length; i++) {
+    if (lists[i] && lists[i].length) {
+      cleanLists.push(lists[i]);
+      cleanConfigs.push(allConfigs[i]);
+    }
+  }
+
+  const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
   report.push("Параметры отбора:");
   report.push(...buildReport);
 
@@ -477,11 +570,12 @@ async function main() {
     report.push("Серверы не найдены");
   }
 
+  console.log("=== report ===");
   console.log(report.join("\n"));
 }
 
 if (require.main === module) {
-  main().catch(function (e) { console.error(e); process.exit(1); });
+  main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing };
+  module.exports = { parse, build, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
 }

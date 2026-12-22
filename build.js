@@ -21,6 +21,13 @@ const SUBS = [
     maxPing: 1500,
   },
   {
+    url: "https://pozor.bond/sub/8ka8lwpfuf8r",
+    name: "Pozor 8ka8lwpfuf8r",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     name: "VlessForu",
     limit: 25,

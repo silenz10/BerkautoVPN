@@ -4,32 +4,67 @@ const http = require('http');
 const net = require('net');
 const tls = require('tls');
 
+// ============================================================
+// ПОДПИСКИ
+// url     — ссылка на подписку
+// name    — человекочитаемое имя (для логов)
+// limit   — сколько серверов брать ИЗ ЭТОЙ подписки (null = адаптивно)
+// minPing — минимальный порог пинга для этой подписки (null = адаптивно)
+// maxPing — максимальный порог пинга для этой подписки (null = адаптивно)
+// ============================================================
 const SUBS = [
-  "https://pozor.bond/sub/9jbdqalc2ut9",
-  "https://pozor.bond/sub/unlisted-vpn-free",
-  "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
-  "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt",
-  "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt",
-  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
-  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt",
-  "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/refs/heads/main/configs/proxy_configs.txt",
-  "https://raw.sourcecraft.tech/raw/catantidot/antidot/7e4fe8f39c77587742de8750baf8a2ae7a5620e4/pass.txt",
-  "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
-  "https://raw.githubusercontent.com/Buffetbarko/Universal-Proxy-Config-Parser-/main/whitelist_vpn.txt",
-  "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
+  {
+    url: "https://pozor.bond/sub/unlisted-vpn-free",
+    name: "Pozor Unlisted",
+    limit: 20,       // вручную: до 20 серверов
+    minPing: 500,    // вручную: порог не ниже 500 мс
+    maxPing: 1500,   // вручную: порог не выше 1500 мс
+  },
+  {
+    url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
+    name: "VlessForu",
+    limit: 25,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
+    url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
+    name: "Splate Only VLESS",
+    limit: 40,
+    minPing: 600,
+    maxPing: 1800,
+  },
+  {
+    url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
+    name: "Splate VLESS (full)",
+    limit: 40,
+    minPing: 600,
+    maxPing: 1800,
+  },
+  {
+    url: "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
+    name: "Harvester ping_tested",
+    limit: 30,
+    minPing: 400,
+    maxPing: 1200,
+  },
 ];
+
+// Если в объекте подписки limit/minPing/maxPing = null — используется адаптив.
+// Эти константы — «страховка» и общие рамки.
 
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 
-// === АДАПТИВНЫЕ НАСТРОЙКИ ===
-const TOTAL_CAP = 250;       // общий максимум серверов в итоговом auto.json (без АВТО)
-const MIN_PING_FLOOR = 600;  // порог пинга не опускается ниже этого
-const MAX_PING_CEIL  = 2000; // и не поднимается выше этого
-const PING_MULTIPLIER = 2.2; // порог = медиана * коэффициент (с ограничениями)
+// === АДАПТИВНЫЕ НАСТРОЙКИ (используются, если у подписки null) ===
+const TOTAL_CAP = 250;        // общий максимум серверов в auto.json (без АВТО)
+const MIN_PING_FLOOR = 600;   // порог пинга не ниже
+const MAX_PING_CEIL = 2000;   // порог пинга не выше
+const PING_MULTIPLIER = 2.2;  // порог = медиана * коэффициент
 const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;
 
+// Адаптивный лимит по размеру пула
 function limitFor(size) {
   if (size <= 10) return Math.max(1, Math.floor(size * 0.7));
   if (size <= 30) return Math.max(3, Math.floor(size * 0.5));
@@ -39,15 +74,15 @@ function limitFor(size) {
   return Math.min(150, Math.floor(size * 0.12));
 }
 
-function adaptiveMaxPing(pings) {
+// Адаптивный порог пинга по медиане
+function adaptiveMaxPing(pings, floor = MIN_PING_FLOOR, ceil = MAX_PING_CEIL) {
   const vals = pings.filter(Number.isFinite).sort((a, b) => a - b);
-  if (!vals.length) return MAX_PING_CEIL;
+  if (!vals.length) return ceil;
   const median = vals[Math.floor(vals.length / 2)];
   const raw = Math.round(median * PING_MULTIPLIER);
-  return Math.max(MIN_PING_FLOOR, Math.min(MAX_PING_CEIL, raw));
+  return Math.max(floor, Math.min(ceil, raw));
 }
 
-// === ВСПОМОГАТЕЛЬНОЕ (без изменений) ===
 function extractFlag(name) {
   if (!name) return "";
   const m = name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);
@@ -236,7 +271,7 @@ function inbounds() {
   ];
 }
 
-async function build(lists) {
+async function build(lists, subConfigs) {
   const seen = new Set(), candidates = [];
   for (const list of lists) {
     for (const o of list) {
@@ -248,16 +283,33 @@ async function build(lists) {
   }
   if (!candidates.length) return null;
 
-  // TCP-пинг с большим таймаутом, чтобы получить оценки для адаптивного порога
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
-  const maxPing = adaptiveMaxPing(pings);
   const tlsOk = await tlsCheckInBatches(candidates);
 
   const picked = [];
+  const report = [];
+
   for (let li = 0; li < lists.length; li++) {
+    const cfg = subConfigs[li];
     const listSize = lists[li].length;
-    const limit = limitFor(listSize);
-    if (!limit) continue;
+    const limit = (cfg.limit !== null && cfg.limit !== undefined)
+      ? cfg.limit
+      : limitFor(listSize);
+
+    const localPings = [];
+    for (const o of lists[li]) {
+      const key = dedupKey(o);
+      if (!key) continue;
+      const idx = candidates.findIndex(c => dedupKey(c) === key);
+      if (idx < 0) continue;
+      if (Number.isFinite(pings[idx])) localPings.push(pings[idx]);
+    }
+    const floor = (cfg.minPing !== null && cfg.minPing !== undefined) ? cfg.minPing : MIN_PING_FLOOR;
+    const ceil = (cfg.maxPing !== null && cfg.maxPing !== undefined) ? cfg.maxPing : MAX_PING_CEIL;
+    const maxPing = (cfg.minPing !== null && cfg.minPing !== undefined && cfg.maxPing !== null && cfg.maxPing !== undefined)
+      ? (cfg.maxPing) // если заданы оба ручных — берём верхнюю границу
+      : adaptiveMaxPing(localPings, floor, ceil);
+
     const local = [];
     for (const o of lists[li]) {
       const key = dedupKey(o);
@@ -272,10 +324,13 @@ async function build(lists) {
       local.push({ o, ms });
     }
     local.sort((a, b) => a.ms - b.ms);
-    for (const { o } of local.slice(0, limit)) picked.push(o);
+    const take = local.slice(0, limit);
+    for (const { o } of take) picked.push(o);
+
+    report.push(`  ${cfg.name}: загружено ${listSize}, взято ${take.length}/${limit}, порог пинга ${maxPing} мс`);
   }
 
-  if (!picked.length) return null;
+  if (!picked.length) return { profiles: null, report };
   if (picked.length > TOTAL_CAP) picked.length = TOTAL_CAP;
 
   const proxies = picked.map((o, i) => {
@@ -320,7 +375,7 @@ async function build(lists) {
     routing: { rules: [{ type: "field", network: "tcp,udp", outboundTag: o.tag }] }
   }));
 
-  return [autoProfile].concat(singleProfiles);
+  return { profiles: [autoProfile].concat(singleProfiles), report };
 }
 
 function toVlessLink(o) {
@@ -382,18 +437,21 @@ const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toStrin
 
 async function main() {
   const lists = [], report = [];
-  for (const [i, url] of SUBS.entries()) {
+  for (const [i, cfg] of SUBS.entries()) {
     try {
-      const list = parse(await getUrl(url), decodeBase64);
+      const list = parse(await getUrl(cfg.url), decodeBase64);
       lists.push(list);
-      report.push("Подписка " + (i + 1) + ": " + list.length);
+      report.push(`Подписка ${i + 1} (${cfg.name}): ${list.length}`);
     } catch (e) {
       lists.push([]);
-      report.push("Подписка " + (i + 1) + ": не загрузилась (" + e.message + ")");
+      report.push(`Подписка ${i + 1} (${cfg.name}): не загрузилась (${e.message})`);
     }
   }
 
-  const profiles = await build(lists);
+  const { profiles, report: buildReport } = await build(lists, SUBS);
+  report.push("Параметры отбора:");
+  report.push(...buildReport);
+
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
 
@@ -412,6 +470,8 @@ async function main() {
     ].join("\n");
     fs.writeFileSync("auto.txt", txt);
 
+    report.push("auto.txt строк: " + txt.split("\n").length + ", первые 4:");
+    report.push(txt.split("\n").slice(0, 4).join("\n"));
     report.push("Профилей: " + profiles.length + " (1 AUTO + " + (profiles.length - 1) + " серверов)");
   } else {
     report.push("Серверы не найдены");

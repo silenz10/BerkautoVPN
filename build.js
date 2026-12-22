@@ -22,14 +22,32 @@ const SUBS = [
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 
-// АДАПТИРОВАНО под реальные размеры пулов из вашего лога:
-// [7, 22, 106, 215, 330, 26, 804, 75, 23, 26, 15, 41]
-const PER_SUB = [7, 20, 30, 40, 50, 20, 100, 30, 15, 15, 10, 20];
-
-const MAX_PING = 700;
-const CONCURRENCY = 60;
+// === АДАПТИВНЫЕ НАСТРОЙКИ ===
+const TOTAL_CAP = 250;       // общий максимум серверов в итоговом auto.json (без АВТО)
+const MIN_PING_FLOOR = 600;  // порог пинга не опускается ниже этого
+const MAX_PING_CEIL  = 2000; // и не поднимается выше этого
+const PING_MULTIPLIER = 2.2; // порог = медиана * коэффициент (с ограничениями)
+const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;
 
+function limitFor(size) {
+  if (size <= 10) return Math.max(1, Math.floor(size * 0.7));
+  if (size <= 30) return Math.max(3, Math.floor(size * 0.5));
+  if (size <= 100) return Math.max(6, Math.floor(size * 0.3));
+  if (size <= 300) return Math.max(15, Math.floor(size * 0.2));
+  if (size <= 800) return Math.min(120, Math.floor(size * 0.15));
+  return Math.min(150, Math.floor(size * 0.12));
+}
+
+function adaptiveMaxPing(pings) {
+  const vals = pings.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!vals.length) return MAX_PING_CEIL;
+  const median = vals[Math.floor(vals.length / 2)];
+  const raw = Math.round(median * PING_MULTIPLIER);
+  return Math.max(MIN_PING_FLOOR, Math.min(MAX_PING_CEIL, raw));
+}
+
+// === ВСПОМОГАТЕЛЬНОЕ (без изменений) ===
 function extractFlag(name) {
   if (!name) return "";
   const m = name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);
@@ -229,11 +247,16 @@ async function build(lists) {
     }
   }
   if (!candidates.length) return null;
-  const pings = await pingInBatches(candidates, MAX_PING + 100);
+
+  // TCP-пинг с большим таймаутом, чтобы получить оценки для адаптивного порога
+  const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
+  const maxPing = adaptiveMaxPing(pings);
   const tlsOk = await tlsCheckInBatches(candidates);
+
   const picked = [];
   for (let li = 0; li < lists.length; li++) {
-    const limit = PER_SUB[li] ?? 0;
+    const listSize = lists[li].length;
+    const limit = limitFor(listSize);
     if (!limit) continue;
     const local = [];
     for (const o of lists[li]) {
@@ -243,7 +266,7 @@ async function build(lists) {
       if (idx < 0) continue;
       const ms = pings[idx];
       const tms = tlsOk[idx];
-      if (!Number.isFinite(ms) || ms > MAX_PING) continue;
+      if (!Number.isFinite(ms) || ms > maxPing) continue;
       if (!Number.isFinite(tms) || tms > TLS_TIMEOUT) continue;
       if (picked.some(p => dedupKey(p) === key)) continue;
       local.push({ o, ms });
@@ -251,16 +274,21 @@ async function build(lists) {
     local.sort((a, b) => a.ms - b.ms);
     for (const { o } of local.slice(0, limit)) picked.push(o);
   }
+
   if (!picked.length) return null;
+  if (picked.length > TOTAL_CAP) picked.length = TOTAL_CAP;
+
   const proxies = picked.map((o, i) => {
     const flag = extractFlag(o.tag || "");
     const num = String(i + 1).padStart(2, "0");
     return { ...o, tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}` };
   });
+
   const autoOutbounds = proxies.map((o, i) => ({
     ...JSON.parse(JSON.stringify(o)),
     tag: `${AUTO_PREFIX}${String(i + 1).padStart(2, "0")}`
   }));
+
   const autoProfile = {
     remarks: "💻BerkVPN - АВТО💻",
     meta: { serverDescription: `Поцелуй в щёчку ${proxies.length} раз💕` },
@@ -283,6 +311,7 @@ async function build(lists) {
       rules: [{ type: "field", network: "tcp,udp", balancerTag: "pool" }]
     }
   };
+
   const singleProfiles = proxies.map((o) => ({
     remarks: o.tag,
     log: { loglevel: "warning" },
@@ -290,6 +319,7 @@ async function build(lists) {
     outbounds: [o],
     routing: { rules: [{ type: "field", network: "tcp,udp", outboundTag: o.tag }] }
   }));
+
   return [autoProfile].concat(singleProfiles);
 }
 
@@ -368,9 +398,14 @@ async function main() {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));
 
     const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
+    const announceText = Buffer.from(
+      "Привет! Это 🦅BerkVPN🦅. Серверы обновляются автоматически, выбирай тот, что с наименьшим пингом.",
+      "utf8"
+    ).toString("base64");
     const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
     const txt = [
       `#profile-title: base64:${title}`,
+      `#announce: base64:${announceText}`,
       `#profile-update-interval: 1`,
       `#support-url: https://t.me/`,
       ...links
@@ -388,5 +423,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error(e); process.exit(1); });
 } else {
-  module.exports = { parse, build, tcpPing, tlsPing, isValidVless };
+  module.exports = { parse, build, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing };
 }

@@ -53,7 +53,7 @@ const SUBS = [
 const SERVER_NAME = "🦅BerkVPN🦅";
 const AUTO_PREFIX = "АВТО";
 
-// === АДАПТИВНЫЕ НАСТРОЙКИ (используются, если у подписки null) ===
+// === АДАПТИВНЫЕ НАСТРОЙКИ ===
 const TOTAL_CAP = 250;
 const MIN_PING_FLOOR = 600;
 const MAX_PING_CEIL = 2000;
@@ -71,7 +71,7 @@ const KNOWN_FILES = [
   "sub.txt", "subs.txt", "vless.txt", "configs.txt", "working_configs.txt",
   "final.txt", "all.txt", "keys.txt", "proxy.txt", "list.txt"
 ];
-const MAX_DISCOVERED_REPOS = 3; // сколько репо брать на один запрос
+const MAX_DISCOVERED_REPOS = 3;
 
 function ghGet(url) {
   return new Promise((resolve, reject) => {
@@ -115,7 +115,6 @@ async function discoverSubs() {
   return [...urls];
 }
 
-// Адаптивный лимит по размеру пула
 function limitFor(size) {
   if (size <= 10) return Math.max(1, Math.floor(size * 0.7));
   if (size <= 30) return Math.max(3, Math.floor(size * 0.5));
@@ -125,7 +124,6 @@ function limitFor(size) {
   return Math.min(150, Math.floor(size * 0.12));
 }
 
-// Адаптивный порог пинга по медиане
 function adaptiveMaxPing(pings, floor = MIN_PING_FLOOR, ceil = MAX_PING_CEIL) {
   const vals = pings.filter(Number.isFinite).sort((a, b) => a - b);
   if (!vals.length) return ceil;
@@ -337,7 +335,15 @@ async function build(lists, subConfigs) {
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
 
+  // O(1) поиск индекса кандидата по dedupKey
+  const keyToIdx = new Map();
+  for (let i = 0; i < candidates.length; i++) {
+    const k = dedupKey(candidates[i]);
+    if (k) keyToIdx.set(k, i);
+  }
+
   const picked = [];
+  const pickedKeys = new Set();
   const report = [];
 
   for (let li = 0; li < lists.length; li++) {
@@ -351,32 +357,35 @@ async function build(lists, subConfigs) {
     for (const o of lists[li]) {
       const key = dedupKey(o);
       if (!key) continue;
-      const idx = candidates.findIndex(c => dedupKey(c) === key);
-      if (idx < 0) continue;
+      const idx = keyToIdx.get(key);
+      if (idx === undefined) continue;
       if (Number.isFinite(pings[idx])) localPings.push(pings[idx]);
     }
     const floor = (cfg.minPing !== null && cfg.minPing !== undefined) ? cfg.minPing : MIN_PING_FLOOR;
     const ceil = (cfg.maxPing !== null && cfg.maxPing !== undefined) ? cfg.maxPing : MAX_PING_CEIL;
     const maxPing = (cfg.minPing !== null && cfg.minPing !== undefined && cfg.maxPing !== null && cfg.maxPing !== undefined)
-      ? (cfg.maxPing)
+      ? cfg.maxPing
       : adaptiveMaxPing(localPings, floor, ceil);
 
     const local = [];
     for (const o of lists[li]) {
       const key = dedupKey(o);
       if (!key) continue;
-      const idx = candidates.findIndex(c => dedupKey(c) === key);
-      if (idx < 0) continue;
+      const idx = keyToIdx.get(key);
+      if (idx === undefined) continue;
       const ms = pings[idx];
       const tms = tlsOk[idx];
       if (!Number.isFinite(ms) || ms > maxPing) continue;
       if (!Number.isFinite(tms) || tms > TLS_TIMEOUT) continue;
-      if (picked.some(p => dedupKey(p) === key)) continue;
-      local.push({ o, ms });
+      if (pickedKeys.has(key)) continue;
+      local.push({ o, ms, key });
     }
     local.sort((a, b) => a.ms - b.ms);
     const take = local.slice(0, limit);
-    for (const { o } of take) picked.push(o);
+    for (const { o, key } of take) {
+      picked.push(o);
+      pickedKeys.add(key);
+    }
 
     report.push(`  ${cfg.name}: загружено ${listSize}, взято ${take.length}/${limit}, порог пинга ${maxPing} мс`);
   }
@@ -502,12 +511,19 @@ async function main() {
 
   console.log("Всего подписок:", allConfigs.length);
 
-  const lists = [], report = [];
+  const cleanLists = [];
+  const cleanConfigs = [];
+  const report = [];
+
   for (const [i, cfg] of allConfigs.entries()) {
     try {
       const list = parse(await getUrl(cfg.url), decodeBase64);
-      if (!list.length) continue;
-      lists.push(list);
+      if (!list.length) {
+        console.log(`  [${i + 1}/${allConfigs.length}] EMPTY — ${cfg.url}`);
+        continue;
+      }
+      cleanLists.push(list);
+      cleanConfigs.push(cfg);
       report.push(`Подписка ${i + 1} (${cfg.name}): ${list.length}`);
       console.log(`  [${i + 1}/${allConfigs.length}] OK ${list.length} — ${cfg.url}`);
     } catch (e) {
@@ -515,29 +531,6 @@ async function main() {
         report.push(`Подписка ${i + 1} (${cfg.name}): не загрузилась (${e.message})`);
         console.log(`  [${i + 1}/${allConfigs.length}] FAIL ${e.message} — ${cfg.url}`);
       }
-    }
-  }
-
-  // Сохраняем соответствие «список ↔ конфиг» (важно: только успешные)
-  const activeConfigs = allConfigs.filter((_, i) => lists[i] && lists[i].length);
-
-  // build() ожидает, что subConfigs[li] соответствует lists[li]
-  const buildConfigs = [];
-  {
-    const used = [];
-    for (let i = 0; i < allConfigs.length; i++) {
-      if (!lists[i] || !lists[i].length) continue;
-      used.push(allConfigs[i]);
-    }
-  }
-
-  // Перестраиваем lists/buildConfigs в один массив без «дырок»
-  const cleanLists = [];
-  const cleanConfigs = [];
-  for (let i = 0; i < allConfigs.length; i++) {
-    if (lists[i] && lists[i].length) {
-      cleanLists.push(lists[i]);
-      cleanConfigs.push(allConfigs[i]);
     }
   }
 

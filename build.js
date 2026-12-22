@@ -26,9 +26,9 @@ const AUTO_PREFIX = "АВТО";
 // [7, 22, 106, 215, 330, 26, 804, 75, 23, 26, 15, 41]
 const PER_SUB = [7, 20, 30, 40, 50, 20, 100, 30, 15, 15, 10, 20];
 
-const MAX_PING = 500;
+const MAX_PING = 700;
 const CONCURRENCY = 60;
-const TLS_TIMEOUT = 4000;
+const TLS_TIMEOUT = 5000;
 
 function extractFlag(name) {
   if (!name) return "";

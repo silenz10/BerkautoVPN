@@ -27,6 +27,13 @@ const SUBS = [
     minPing: 500,
     maxPing: 1500,
   },
+   {
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
+    name: "novavpnfree",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
   {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     name: "VlessForu",

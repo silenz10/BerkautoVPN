@@ -57,35 +57,28 @@ const SUBS = [
     minPing: 400,
     maxPing: 1200,
   },
-  // --- НОВЫЕ ПОДПИСКИ ---
+  // --- RAW JSON (не раскрываем, сохраняем как отдельные файлы) ---
   {
     url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
     name: "Igarack Black SS+All",
-    limit: 30,
-    minPing: 500,
-    maxPing: 1500,
+    raw: true,
   },
   {
     url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
     name: "Igarack Black VLESS",
-    limit: 30,
-    minPing: 500,
-    maxPing: 1500,
+    raw: true,
   },
   {
     url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
     name: "Igarack Black VLESS Mobile",
-    limit: 30,
-    minPing: 500,
-    maxPing: 1500,
+    raw: true,
   },
   {
     url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
     name: "Igarack White CIDR",
-    limit: 30,
-    minPing: 500,
-    maxPing: 1500,
+    raw: true,
   },
+  // --- Обычная текстовая подписка ---
   {
     url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
     name: "Igarack VLESS Reality White Mobile",
@@ -562,10 +555,22 @@ async function main() {
   const cleanLists = [];
   const cleanConfigs = [];
   const report = [];
+  let rawIndex = 0;
 
   for (const [i, cfg] of allConfigs.entries()) {
     try {
-      const list = parse(await getUrl(cfg.url), decodeBase64);
+      const text = await getUrl(cfg.url);
+
+      if (cfg.raw) {
+        rawIndex++;
+        const fileName = `igareck-${rawIndex}.json`;
+        fs.writeFileSync(fileName, text);
+        report.push(`Подписка ${i + 1} (${cfg.name}): сохранено как ${fileName}`);
+        console.log(`  [${i + 1}/${allConfigs.length}] RAW -> ${fileName}`);
+        continue;
+      }
+
+      const list = parse(text, decodeBase64);
       if (!list.length) {
         console.log(`  [${i + 1}/${allConfigs.length}] EMPTY — ${cfg.url}`);
         continue;

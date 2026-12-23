@@ -452,7 +452,7 @@ async function build(lists, subConfigs) {
 
   const autoProfile = {
     remarks: "💻BerkVPN - АВТО💻",
-    meta: { serverDescription: `Поцелуй в щёчку ${proxies.length} раз💕` },
+    meta: { serverDescription: `Серверов в пуле 🐸 ${proxies.length} ` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(

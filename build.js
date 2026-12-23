@@ -6,11 +6,6 @@ const tls = require('tls');
 
 // ============================================================
 // ПОДПИСКИ
-// url     — ссылка на подписку
-// name    — человекочитаемое имя (для логов)
-// limit   — сколько серверов брать ИЗ ЭТОЙ подписки (null = адаптивно)
-// minPing — минимальный порог пинга для этой подписки (null = адаптивно)
-// maxPing — максимальный порог пинга для этой подписки (null = адаптивно)
 // ============================================================
 const SUBS = [
   {
@@ -27,7 +22,7 @@ const SUBS = [
     minPing: 500,
     maxPing: 1500,
   },
-   {
+  {
     url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
     name: "novavpnfree",
     limit: 30,
@@ -61,6 +56,42 @@ const SUBS = [
     limit: 30,
     minPing: 400,
     maxPing: 1200,
+  },
+  // --- НОВЫЕ ПОДПИСКИ ---
+  {
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
+    name: "Igarack Black SS+All",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
+    name: "Igarack Black VLESS",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
+    name: "Igarack Black VLESS Mobile",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
+    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
+    name: "Igarack White CIDR",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
+  {
+    url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
+    name: "Igarack VLESS Reality White Mobile",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
   },
 ];
 
@@ -230,9 +261,14 @@ function parse(text, decode) {
   text = text.trim();
   if (!text) return [];
   if (text[0] === "[" || text[0] === "{") {
-    const data = JSON.parse(text);
-    return [].concat(data).flatMap(c => c.outbounds || [])
-      .filter(o => o.protocol === "vless");
+    try {
+      const data = JSON.parse(text);
+      const arr = Array.isArray(data) ? data : [data];
+      return arr.flatMap(c => c.outbounds || [])
+        .filter(o => o.protocol === "vless");
+    } catch (e) {
+      return [];
+    }
   }
   if (!text.includes("://")) text = decode(text);
   return text.split(/\r?\n/).map(fromLink).filter(Boolean);
@@ -349,7 +385,6 @@ async function build(lists, subConfigs) {
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
 
-  // O(1) поиск индекса кандидата по dedupKey
   const keyToIdx = new Map();
   for (let i = 0; i < candidates.length; i++) {
     const k = dedupKey(candidates[i]);
@@ -512,7 +547,6 @@ const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toStrin
 async function main() {
   console.log("=== BerkVPN build start ===");
 
-  // 1. Автопоиск
   const discovered = await discoverSubs();
   const discoveredConfigs = discovered.map(u => ({
     url: u,

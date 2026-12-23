@@ -23,8 +23,8 @@ const SUBS = [
     maxPing: 1500,
   },
   {
-    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
-    name: "novavpnfree",
+    url: "https://pozor.bond/sub/9jbdqalc2ut9",
+    name: "Pozor 9jbdqalc2ut9",
     limit: 30,
     minPing: 500,
     maxPing: 1500,
@@ -57,7 +57,19 @@ const SUBS = [
     minPing: 400,
     maxPing: 1200,
   },
+  {
+    url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
+    name: "Igarack VLESS Reality White Mobile",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
+  },
   // --- RAW JSON (не раскрываем, сохраняем как отдельные файлы) ---
+  {
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
+    name: "NOVA VPN BS AUTO",
+    raw: true,
+  },
   {
     url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
     name: "Igarack Black SS+All",
@@ -77,14 +89,6 @@ const SUBS = [
     url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
     name: "Igarack White CIDR",
     raw: true,
-  },
-  // --- Обычная текстовая подписка ---
-  {
-    url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
-    name: "Igarack VLESS Reality White Mobile",
-    limit: 30,
-    minPing: 500,
-    maxPing: 1500,
   },
 ];
 
@@ -563,8 +567,16 @@ async function main() {
 
       if (cfg.raw) {
         rawIndex++;
-        const fileName = `igareck-${rawIndex}.json`;
-        fs.writeFileSync(fileName, text);
+        const icon = "🎄";
+        const safeName = cfg.name.replace(/[^\wа-яА-ЯёЁ\-]+/g, "-").slice(0, 40);
+        const fileName = `${icon}RAW-${rawIndex}-${safeName}.json`;
+        let out = text;
+        try {
+          const obj = JSON.parse(text);
+          obj.remarks = `${icon}BerkVPN - АВТО${icon}`;
+          out = JSON.stringify(obj, null, 2);
+        } catch {}
+        fs.writeFileSync(fileName, out);
         report.push(`Подписка ${i + 1} (${cfg.name}): сохранено как ${fileName}`);
         console.log(`  [${i + 1}/${allConfigs.length}] RAW -> ${fileName}`);
         continue;

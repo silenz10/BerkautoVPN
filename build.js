@@ -67,7 +67,7 @@ const SUBS = [
 ];
 
 // ============================================================
-// RAW-ССЫЛКИ АВТОРОВ (только для raw-links.txt, не парсятся)
+// RAW-ССЫЛКИ АВТОРОВ (только для raw-links.txt / raw-links.json)
 // ============================================================
 const RAW_LINKS = [
   {
@@ -583,10 +583,19 @@ async function main() {
   report.push("Параметры отбора:");
   report.push(...buildReport);
 
-  // --- Запись raw-links.txt ---
-  const rawTxt = RAW_LINKS.map(l => `${l.url} # ${l.name}`).join("\n");
+  // --- Запись raw-links.txt (чистый список URL) ---
+  const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
   fs.writeFileSync("raw-links.txt", rawTxt);
+
+  // --- Запись raw-links.json (массив объектов) ---
+  const rawJson = RAW_LINKS.map(l => ({
+    name: l.name,
+    url: l.url
+  }));
+  fs.writeFileSync("raw-links.json", JSON.stringify(rawJson, null, 2));
+
   report.push("raw-links.txt: " + RAW_LINKS.length + " ссылок");
+  report.push("raw-links.json: " + RAW_LINKS.length + " записей");
 
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));

@@ -11,55 +11,55 @@ const net = require('net');
 const tls = require('tls');
 
 // ============================================================
-// ПОДПИСКИ: отсюда берутся серверы для АВТО и одиночных
+// ПОДПИСКИ
 // ============================================================
 const SUBS = [
   {
     url: "https://pozor.bond/sub/unlisted-vpn-free",
     name: "Pozor Unlisted",
-    limit: 20,
-    minPing: 500,
-    maxPing: 2000,
+    limit: 15,
+    minPing: 400,
+    maxPing: 1200,
   },
   {
     url: "https://pozor.bond/sub/8ka8lwpfuf8r",
     name: "Pozor 8ka8lwpfuf8r",
-    limit: 30,
-    minPing: 500,
-    maxPing: 2000,
+    limit: 25,
+    minPing: 400,
+    maxPing: 1200,
   },
   {
     url: "https://pozor.bond/sub/9jbdqalc2ut9",
     name: "Pozor 9jbdqalc2ut9",
-    limit: 30,
-    minPing: 500,
-    maxPing: 2000,
+    limit: 25,
+    minPing: 400,
+    maxPing: 1200,
   },
   {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     name: "VlessForu",
-    limit: 25,
-    minPing: 500,
-    maxPing: 2000,
+    limit: 20,
+    minPing: 400,
+    maxPing: 1200,
   },
   {
     url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
     name: "Splate Only VLESS",
-    limit: 40,
-    minPing: 600,
-    maxPing: 2200,
+    limit: 30,
+    minPing: 500,
+    maxPing: 1500,
   },
   {
     url: "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
     name: "Harvester ping_tested",
-    limit: 30,
-    minPing: 400,
-    maxPing: 1600,
+    limit: 20,
+    minPing: 300,
+    maxPing: 1000,
   },
 ];
 
 // ============================================================
-// ГОТОВЫЕ КОНФИГИ АВТОРОВ
+// ГОТОВЫЕ КОНФИГИ АВТОРОВ (не парсятся, идут в auto.json как RAW)
 // ============================================================
 const RAW_LINKS = [
   {
@@ -89,10 +89,10 @@ const RAW_NAME = "🎄BerkVPN-RAW🎄";
 const AUTO_PREFIX = "АВТО";
 
 // === АДАПТИВНЫЕ НАСТРОЙКИ ===
-const TOTAL_CAP = 250;
-const MIN_PING_FLOOR = 600;
-const MAX_PING_CEIL = 2000;
-const PING_MULTIPLIER = 2.2;
+const TOTAL_CAP = 100;
+const MIN_PING_FLOOR = 500;
+const MAX_PING_CEIL = 1400;
+const PING_MULTIPLIER = 1.8;
 const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;
 
@@ -109,7 +109,7 @@ const KNOWN_FILES = [
   "final.txt", "all.txt", "keys.txt", "proxy.txt", "list.txt",
   "vless_configs.txt", "proxy_configs.txt", "configs_base64.txt", "sub_base64.txt"
 ];
-const MAX_DISCOVERED_REPOS = 5;
+const MAX_DISCOVERED_REPOS = 3;
 
 function ghGet(url) {
   return new Promise((resolve, reject) => {
@@ -154,12 +154,12 @@ async function discoverSubs() {
 }
 
 function limitFor(size) {
-  if (size <= 10) return Math.max(1, Math.floor(size * 0.7));
-  if (size <= 30) return Math.max(3, Math.floor(size * 0.5));
-  if (size <= 100) return Math.max(6, Math.floor(size * 0.3));
-  if (size <= 300) return Math.max(15, Math.floor(size * 0.2));
-  if (size <= 800) return Math.min(120, Math.floor(size * 0.15));
-  return Math.min(150, Math.floor(size * 0.12));
+  if (size <= 10) return Math.max(1, Math.floor(size * 0.5));
+  if (size <= 30) return Math.max(2, Math.floor(size * 0.4));
+  if (size <= 100) return Math.max(5, Math.floor(size * 0.25));
+  if (size <= 300) return Math.max(10, Math.floor(size * 0.15));
+  if (size <= 800) return Math.min(60, Math.floor(size * 0.1));
+  return Math.min(80, Math.floor(size * 0.08));
 }
 
 function adaptiveMaxPing(pings, floor = MIN_PING_FLOOR, ceil = MAX_PING_CEIL) {
@@ -405,14 +405,9 @@ async function build(lists, subConfigs) {
     }
     const floor = (cfg.minPing !== null && cfg.minPing !== undefined) ? cfg.minPing : MIN_PING_FLOOR;
     const ceil = (cfg.maxPing !== null && cfg.maxPing !== undefined) ? cfg.maxPing : MAX_PING_CEIL;
-
-    // Для маленьких пулов (до 30) смягчаем верхний порог до MAX_PING_CEIL
-    let maxPing;
-    if (cfg.minPing !== null && cfg.minPing !== undefined && cfg.maxPing !== null && cfg.maxPing !== undefined) {
-      maxPing = listSize < 30 ? Math.min(MAX_PING_CEIL, cfg.maxPing + 500) : cfg.maxPing;
-    } else {
-      maxPing = adaptiveMaxPing(localPings, floor, ceil);
-    }
+    const maxPing = (cfg.minPing !== null && cfg.minPing !== undefined && cfg.maxPing !== null && cfg.maxPing !== undefined)
+      ? cfg.maxPing
+      : adaptiveMaxPing(localPings, floor, ceil);
 
     const local = [];
     for (const o of lists[li]) {
@@ -427,6 +422,14 @@ async function build(lists, subConfigs) {
       if (pickedKeys.has(key)) continue;
       local.push({ o, ms, key });
     }
+
+    // Автоподписки пропускаем, если живых меньше 2
+    const isAuto = cfg.name.startsWith("Auto:");
+    if (isAuto && local.length < 2) {
+      report.push(`  ${cfg.name}: пропущено (мало живых: ${local.length})`);
+      continue;
+    }
+
     local.sort((a, b) => a.ms - b.ms);
     const take = local.slice(0, limit);
     for (const { o, key } of take) {
@@ -540,6 +543,7 @@ function getUrl(url, redirectsLeft) {
   });
 }
 
+// RAW-профили: качаем конфиг автора, меняем только remarks/meta, кладём в auto.json
 async function loadRawProfiles() {
   const result = [];
   for (const [i, link] of RAW_LINKS.entries()) {
@@ -607,18 +611,15 @@ async function main() {
   report.push("Параметры отбора:");
   report.push(...buildReport);
 
+  // raw-links.txt / raw-links.json
   const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
   fs.writeFileSync("raw-links.txt", rawTxt);
-
-  const rawJson = RAW_LINKS.map(l => ({
-    name: l.name,
-    url: l.url
-  }));
+  const rawJson = RAW_LINKS.map(l => ({ name: l.name, url: l.url }));
   fs.writeFileSync("raw-links.json", JSON.stringify(rawJson, null, 2));
-
   report.push("raw-links.txt: " + RAW_LINKS.length + " ссылок");
   report.push("raw-links.json: " + RAW_LINKS.length + " записей");
 
+  // RAW-профили внутрь auto.json, сразу после АВТО
   const rawProfiles = await loadRawProfiles();
   const all = profiles
     ? [profiles[0], ...rawProfiles, ...profiles.slice(1)]

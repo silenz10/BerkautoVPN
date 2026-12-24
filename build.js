@@ -64,31 +64,31 @@ const SUBS = [
     minPing: 500,
     maxPing: 1500,
   },
-  // --- RAW JSON (не раскрываем, сохраняем как отдельные файлы) ---
+];
+
+// ============================================================
+// RAW-ССЫЛКИ АВТОРОВ (только для raw-links.txt, не парсятся)
+// ============================================================
+const RAW_LINKS = [
   {
-    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
     name: "NOVA VPN BS AUTO",
-    raw: true,
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
   },
   {
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
     name: "Igarack Black SS+All",
-    raw: true,
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
   },
   {
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
     name: "Igarack Black VLESS",
-    raw: true,
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
   },
   {
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
     name: "Igarack Black VLESS Mobile",
-    raw: true,
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
   },
   {
-    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
     name: "Igarack White CIDR",
-    raw: true,
+    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
   },
 ];
 
@@ -452,7 +452,7 @@ async function build(lists, subConfigs) {
 
   const autoProfile = {
     remarks: "💻BerkVPN - АВТО💻",
-    meta: { serverDescription: `Серверов в пуле 🐸 ${proxies.length} ` },
+    meta: { serverDescription: `Поцелуй в щёчку ${proxies.length} раз💕` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(
@@ -559,30 +559,10 @@ async function main() {
   const cleanLists = [];
   const cleanConfigs = [];
   const report = [];
-  let rawIndex = 0;
 
   for (const [i, cfg] of allConfigs.entries()) {
     try {
-      const text = await getUrl(cfg.url);
-
-      if (cfg.raw) {
-        rawIndex++;
-        const icon = "🎄";
-        const safeName = cfg.name.replace(/[^\wа-яА-ЯёЁ\-]+/g, "-").slice(0, 40);
-        const fileName = `${icon}RAW-${rawIndex}-${safeName}.json`;
-        let out = text;
-        try {
-          const obj = JSON.parse(text);
-          obj.remarks = `${icon}BerkVPN - АВТО${icon}`;
-          out = JSON.stringify(obj, null, 2);
-        } catch {}
-        fs.writeFileSync(fileName, out);
-        report.push(`Подписка ${i + 1} (${cfg.name}): сохранено как ${fileName}`);
-        console.log(`  [${i + 1}/${allConfigs.length}] RAW -> ${fileName}`);
-        continue;
-      }
-
-      const list = parse(text, decodeBase64);
+      const list = parse(await getUrl(cfg.url), decodeBase64);
       if (!list.length) {
         console.log(`  [${i + 1}/${allConfigs.length}] EMPTY — ${cfg.url}`);
         continue;
@@ -602,6 +582,11 @@ async function main() {
   const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
   report.push("Параметры отбора:");
   report.push(...buildReport);
+
+  // --- Запись raw-links.txt ---
+  const rawTxt = RAW_LINKS.map(l => `${l.url} # ${l.name}`).join("\n");
+  fs.writeFileSync("raw-links.txt", rawTxt);
+  report.push("raw-links.txt: " + RAW_LINKS.length + " ссылок");
 
   if (profiles) {
     fs.writeFileSync("auto.json", JSON.stringify(profiles));

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "NOVA VPN BS AUTO",
+    "url": "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84"
+  },
+  {
+    "name": "Igarack Black SS+All",
+    "url": "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json"
+  },
+  {
+    "name": "Igarack Black VLESS",
+    "url": "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json"
+  },
+  {
+    "name": "Igarack Black VLESS Mobile",
+    "url": "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json"
+  },
+  {
+    "name": "Igarack White CIDR",
+    "url": "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json"
+  }
+]

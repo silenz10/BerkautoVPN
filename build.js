@@ -485,7 +485,7 @@ async function build(lists, subConfigs) {
   // Профиль АВТО: клиент сам выбирает сервер с меньшим пингом
   const autoProfile = {
     remarks: "💻BerkVPN - АВТО💻",
-    meta: { serverDescription: `Поцелуй в щёчку ${proxies.length} раз💕` },
+    meta: { serverDescription: `Серверов - ${proxies.length} Онлайн 🐸` },
     log: { loglevel: "warning" },
     inbounds: inbounds(),
     outbounds: autoOutbounds.concat(

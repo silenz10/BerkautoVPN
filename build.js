@@ -6,6 +6,7 @@
 //
 // Локальный режим (BUILD_MODE=local):
 //   auto-local.json / auto-local.txt — те же данные, но с проверкой с твоего Mac
+//   и с подмешиванием серверов из auto.json (GitHub-сборка)
 
 const fs = require('fs');
 const https = require('https');
@@ -13,7 +14,6 @@ const http = require('http');
 const net = require('net');
 const tls = require('tls');
 
-// === ЛОКАЛЬНЫЙ РЕЖИМ ===
 const IS_LOCAL = process.env.BUILD_MODE === "local";
 const OUT_TXT = IS_LOCAL ? "auto-local.txt" : "auto.txt";
 const OUT_JSON = IS_LOCAL ? "auto-local.json" : "auto.json";
@@ -110,7 +110,6 @@ const SERVER_NAME = "🦅BerkVPN🦅";
 const RAW_NAME = "🎄BerkVPN-RAW🎄";
 const AUTO_PREFIX = "АВТО";
 
-// === АДАПТИВНЫЕ НАСТРОЙКИ ===
 const TOTAL_CAP = 250;
 const MIN_PING_FLOOR = 600;
 const MAX_PING_CEIL = 2000;
@@ -118,7 +117,6 @@ const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;
 
-// === АВТОПОИСК ПО GITHUB ===
 const GITHUB_QUERIES = [
   "vless free configs",
   "vless reality subscription",
@@ -322,8 +320,9 @@ function tlsPing(host, port, sni, timeout) {
   return new Promise((resolve) => {
     const start = Date.now();
     const isIp = net.isIP(host) !== 0;
+    const isSniIp = sni && net.isIP(sni) !== 0;
     const opts = { host, port, rejectUnauthorized: false, timeout };
-    if (!isIp && sni) opts.servername = sni;
+    if (!isIp && sni && !isSniIp) opts.servername = sni;
     const sock = tls.connect(opts, () => {
       const ms = Date.now() - start;
       try { sock.destroy(); } catch {}
@@ -577,6 +576,30 @@ async function loadRawProfiles() {
   return result;
 }
 
+function mergeWithGithubAuto(lists) {
+  if (!IS_LOCAL) return lists;
+  if (!fs.existsSync("auto.json")) {
+    console.log("auto.json не найден — объединение пропущено");
+    return lists;
+  }
+  try {
+    const data = JSON.parse(fs.readFileSync("auto.json", "utf8"));
+    const arr = Array.isArray(data) ? data : [data];
+    const githubOutbounds = arr.flatMap(c => c.outbounds || [])
+      .filter(o => o.protocol === "vless");
+    const seen = new Set();
+    for (const list of lists) for (const o of list) seen.add(dedupKey(o));
+    const extra = githubOutbounds.filter(o => !seen.has(dedupKey(o)));
+    if (extra.length) {
+      console.log(`Подмешано серверов из auto.json: ${extra.length}`);
+      lists.push(extra);
+    }
+  } catch (e) {
+    console.log("Не удалось прочитать auto.json:", e.message);
+  }
+  return lists;
+}
+
 const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
 
 async function main() {
@@ -616,6 +639,8 @@ async function main() {
       }
     }
   }
+
+  mergeWithGithubAuto(cleanLists);
 
   const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
   report.push("Параметры отбора:");
@@ -670,5 +695,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
-  module.exports = { parse, build, loadRawProfiles, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
+  module.exports = { parse, build, loadRawProfiles, mergeWithGithubAuto, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
 }

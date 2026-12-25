@@ -578,8 +578,7 @@ async function loadRawProfiles() {
   return result;
 }
 
-// Подмешивание outbound-ов из файла (JSON array профилей или один профиль)
-// с дедупликацией по dedupKey. Возвращает массив VLESS-outbound-ов.
+// Читает VLESS-outbounds из файла (JSON массив профилей или один профиль).
 function readOutboundsFromFile(file) {
   if (!fs.existsSync(file)) return [];
   try {
@@ -633,7 +632,7 @@ async function main() {
     }
   }
 
-  // В локальном режиме подмешиваем текущий auto.json (GitHub-сборка)
+  // В локальном режиме подмешиваем текущий auto.json (GitHub-сборка).
   if (IS_LOCAL) {
     const existing = readOutboundsFromFile(OUT_JSON);
     if (existing.length) {
@@ -654,7 +653,7 @@ async function main() {
     }
   }
 
-  // В обычном режиме (GitHub Actions) подмешиваем local-extra.json
+  // В обычном режиме (GitHub Actions) подмешиваем local-extra.json.
   if (!IS_LOCAL) {
     const extraLocal = readOutboundsFromFile(LOCAL_EXTRA);
     if (extraLocal.length) {
@@ -679,7 +678,6 @@ async function main() {
   report.push("Параметры отбора:");
   report.push(...buildReport);
 
-  // В локальном режиме сохраняем локально проверенные серверы в local-extra.json
   if (IS_LOCAL && profiles) {
     const localOutbounds = profiles.slice(1).map(p => p.outbounds[0]).filter(Boolean);
     fs.writeFileSync(LOCAL_EXTRA, JSON.stringify(localOutbounds, null, 2));
@@ -736,8 +734,4 @@ if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
   module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
-<<<<<<< Updated upstream
 }
-=======
-}
->>>>>>> Stashed changes

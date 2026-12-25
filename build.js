@@ -15,6 +15,9 @@ const https = require('https');
 const http = require('http');
 const net = require('net');
 const tls = require('tls');
+const os = require('os');
+const path = require('path');
+const { spawn, execFileSync } = require('child_process');
 
 // Где запущено и как называются файлы
 const IS_LOCAL = process.env.BUILD_MODE === "local";
@@ -71,6 +74,14 @@ const MAX_PING_CEIL = 1000;   // и никогда не мягче этого, �
 const PING_MULTIPLIER = 2.2;  // порог = средний пинг списка * это число
 const CONCURRENCY = 80;       // сколько серверов проверять одновременно
 const TLS_TIMEOUT = 5000;     // сколько ждать защищённое соединение, мс
+
+// Настоящая проверка: через каждый сервер открываем тестовую страницу.
+// Сервер, который пингуется, но не пускает в интернет, выбрасывается.
+const REAL_CHECK = true;            // false = выключить
+const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
+const REAL_TIMEOUT = 8000;          // сколько ждать ответа, мс
+const REAL_CONCURRENCY = 20;        // сколько проверять одновременно
+const XRAY_VERSION = "v26.11.9";    // версия программы Xray, которой проверяем
 
 // Автопоиск случайных списков на GitHub. Выключен: там неизвестно чьи серверы.
 // Чтобы включить, замени false на true.
@@ -356,6 +367,93 @@ async function tlsCheckInBatches(items) {
   return results;
 }
 
+// Находит программу Xray; при первом запуске скачивает её в домашнюю папку
+function ensureXray() {
+  if (process.env.XRAY_PATH) return process.env.XRAY_PATH;
+  const dir = path.join(os.homedir(), ".berkvpn-xray", XRAY_VERSION);
+  const bin = path.join(dir, "xray");
+  if (fs.existsSync(bin)) return bin;
+  const file = process.platform === "darwin"
+    ? (process.arch === "arm64" ? "Xray-macos-arm64-v8a.zip" : "Xray-macos-64.zip")
+    : "Xray-linux-64.zip";
+  try {
+    console.log("Скачиваю Xray для проверки серверов...");
+    fs.mkdirSync(dir, { recursive: true });
+    const zip = path.join(dir, file);
+    const url = `https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/${file}`;
+    execFileSync("curl", ["-fsSL", "-o", zip, url], { timeout: 180000 });
+    execFileSync("unzip", ["-o", "-q", zip, "-d", dir]);
+    fs.chmodSync(bin, 0o755);
+    return bin;
+  } catch (e) {
+    console.log("Xray скачать не удалось:", e.message);
+    return null;
+  }
+}
+
+// Ждёт, пока Xray откроет локальный порт
+async function waitPort(port) {
+  for (let i = 0; i < 30; i++) {
+    if (Number.isFinite(await tcpPing("127.0.0.1", port, 200))) return true;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  return false;
+}
+
+// Открывает тестовую страницу через локальный порт Xray. true = интернет есть
+function requestViaProxy(port) {
+  return new Promise((resolve) => {
+    const req = http.request({
+      host: "127.0.0.1", port, path: TEST_URL,
+      headers: { Host: new URL(TEST_URL).host }
+    }, (res) => { res.resume(); finish(res.statusCode === 204); });
+    const timer = setTimeout(() => finish(false), REAL_TIMEOUT);
+    function finish(ok) { clearTimeout(timer); req.destroy(); resolve(ok); }
+    req.on("error", () => finish(false));
+    req.end();
+  });
+}
+
+// Проверяет один сервер: запускает Xray с ним и пробует выйти в интернет
+async function checkOne(xray, o, port) {
+  const config = {
+    log: { loglevel: "none" },
+    inbounds: [{ listen: "127.0.0.1", port, protocol: "http" }],
+    outbounds: [{ ...o, tag: "test" }]
+  };
+  const child = spawn(xray, ["run"], { stdio: ["pipe", "ignore", "ignore"] });
+  const closed = new Promise(r => { child.on("exit", r); child.on("error", r); });
+  child.stdin.on("error", () => {});
+  child.stdin.end(JSON.stringify(config));
+  try {
+    return (await waitPort(port)) && (await requestViaProxy(port));
+  } finally {
+    child.kill("SIGKILL");
+    await closed;
+  }
+}
+
+// Проверяет все серверы и возвращает только живые.
+// Если проверить нечем, возвращает null (тогда работает старый отбор по пингу).
+async function realCheck(items) {
+  const xray = ensureXray();
+  if (!xray) return null;
+  console.log("Настоящая проверка серверов:", items.length, "(несколько минут)");
+  const alive = new Set();
+  let idx = 0, done = 0;
+  async function worker(n) {
+    while (idx < items.length) {
+      const o = items[idx++];
+      if (await checkOne(xray, o, 21000 + n)) alive.add(dedupKey(o));
+      if (++done % 50 === 0 || done === items.length) {
+        console.log(`  проверено ${done}/${items.length}, живых ${alive.size}`);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: REAL_CONCURRENCY }, (_, n) => worker(n)));
+  return alive;
+}
+
 // Локальные порты, через которые приложение на устройстве подключается к VPN
 function inbounds() {
   return [
@@ -381,6 +479,10 @@ async function build(lists, subConfigs) {
   // Проверяем всех кандидатов
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
+
+  // Настоящая проверка тех, кто прошёл пинг и TLS
+  const passed = candidates.filter((o, i) => Number.isFinite(pings[i]) && Number.isFinite(tlsOk[i]));
+  const alive = REAL_CHECK && passed.length ? await realCheck(passed) : null;
 
   const keyToIdx = new Map();
   for (let i = 0; i < candidates.length; i++) {
@@ -424,6 +526,7 @@ async function build(lists, subConfigs) {
       const tms = tlsOk[idx];
       if (!Number.isFinite(ms) || ms > maxPing) continue;
       if (!Number.isFinite(tms) || tms > TLS_TIMEOUT) continue;
+      if (alive && !alive.has(key)) continue; // не пустил в интернет
       if (pickedKeys.has(key)) continue;
       local.push({ o, ms, key });
     }
@@ -728,5 +831,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
-  module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
+  module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, ensureXray, checkOne, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
 }

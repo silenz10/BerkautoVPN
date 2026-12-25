@@ -1,4 +1,27 @@
 // BerkVPN: сборщик подписки.
+<<<<<<< HEAD
+// Результат (обычный режим):
+//   auto.json       — подписка: АВТО + RAW-конфиги + одиночные серверы
+//   auto.txt        — только одиночные серверы в виде vless:// ссылок
+//   raw-links.*     — список ссылок на готовые конфиги авторов
+//
+// Локальный режим (BUILD_MODE=local):
+//   auto-local.json / auto-local.txt — те же данные, но с проверкой с твоего Mac
+
+const fs = require('fs');
+const https = require('https');
+const http = require('http');
+const net = require('net');
+const tls = require('tls');
+
+// === ЛОКАЛЬНЫЙ РЕЖИМ ===
+const IS_LOCAL = process.env.BUILD_MODE === "local";
+const OUT_TXT = IS_LOCAL ? "auto-local.txt" : "auto.txt";
+const OUT_JSON = IS_LOCAL ? "auto-local.json" : "auto.json";
+
+// ============================================================
+// ПОДПИСКИ
+=======
 // Результат:
 //   auto.json       — подписка: АВТО + RAW-конфиги + одиночные серверы
 //   auto.txt        — только одиночные серверы в виде vless:// ссылок
@@ -14,6 +37,7 @@ const tls = require('tls');        // TLS-проверка
 // ПОДПИСКИ: отсюда берутся серверы для АВТО и одиночных
 //   limit            — сколько серверов максимум взять
 //   minPing/maxPing  — границы порога пинга (мс)
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
 // ============================================================
 const SUBS = [
   {
@@ -72,6 +96,118 @@ const SUBS = [
     minPing: 500,
     maxPing: 1500,
   },
+<<<<<<< HEAD
+];
+
+// ============================================================
+// ГОТОВЫЕ КОНФИГИ АВТОРОВ
+// ============================================================
+const RAW_LINKS = [
+  {
+    name: "VLESS",
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
+  },
+  {
+    name: "Dazzle hysteria",
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
+  },
+  {
+    name: "VLESS WI-FI",
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
+  },
+  {
+    name: "VLESS Mobile",
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
+  },
+  {
+    name: "VLESS WHITE",
+    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
+  },
+];
+
+const SERVER_NAME = "🦅BerkVPN🦅";
+const RAW_NAME = "🎄BerkVPN-RAW🎄";
+const AUTO_PREFIX = "АВТО";
+
+// === АДАПТИВНЫЕ НАСТРОЙКИ ===
+const TOTAL_CAP = 250;
+const MIN_PING_FLOOR = 600;
+const MAX_PING_CEIL = 2000;
+const PING_MULTIPLIER = 2.2;
+const CONCURRENCY = 80;
+const TLS_TIMEOUT = 5000;
+
+// === АВТОПОИСК ПО GITHUB ===
+const GITHUB_QUERIES = [
+  "vless free configs",
+  "vless reality subscription",
+  "free vpn vless configs",
+];
+const KNOWN_FILES = [
+  "sub.txt", "subs.txt", "vless.txt", "configs.txt", "working_configs.txt",
+  "final.txt", "all.txt", "keys.txt", "proxy.txt", "list.txt"
+];
+const MAX_DISCOVERED_REPOS = 3;
+
+function ghGet(url) {
+  return new Promise((resolve, reject) => {
+    const headers = {
+      "User-Agent": "BerkVPN-Builder",
+      "Accept": "application/vnd.github+json"
+    };
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    https.get(url, { headers }, (res) => {
+      const chunks = [];
+      res.on("data", c => chunks.push(c));
+      res.on("end", () => {
+        try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8"))); }
+        catch (e) { reject(e); }
+      });
+    }).on("error", reject);
+  });
+}
+
+async function discoverSubs() {
+  const urls = new Set();
+  for (const q of GITHUB_QUERIES) {
+    try {
+      console.log("GitHub search:", q);
+      const data = await ghGet(
+        `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=updated&per_page=5`
+      );
+      const items = (data.items || []).slice(0, MAX_DISCOVERED_REPOS);
+      console.log("  найдено репо:", items.length);
+      for (const repo of items) {
+        const branch = repo.default_branch || "main";
+        for (const f of KNOWN_FILES) {
+          urls.add(`https://raw.githubusercontent.com/${repo.full_name}/${branch}/${f}`);
+        }
+      }
+    } catch (e) {
+      console.log("GitHub search failed for", q, e.message);
+    }
+  }
+  console.log("Автонайдено URL:", urls.size);
+  return [...urls];
+}
+
+function limitFor(size) {
+  if (size <= 10) return Math.max(1, Math.floor(size * 0.7));
+  if (size <= 30) return Math.max(3, Math.floor(size * 0.5));
+  if (size <= 100) return Math.max(6, Math.floor(size * 0.3));
+  if (size <= 300) return Math.max(15, Math.floor(size * 0.2));
+  if (size <= 800) return Math.min(120, Math.floor(size * 0.15));
+  return Math.min(150, Math.floor(size * 0.12));
+}
+
+function adaptiveMaxPing(pings, floor = MIN_PING_FLOOR, ceil = MAX_PING_CEIL) {
+  const vals = pings.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!vals.length) return ceil;
+  const median = vals[Math.floor(vals.length / 2)];
+  const raw = Math.round(median * PING_MULTIPLIER);
+  return Math.max(floor, Math.min(ceil, raw));
+}
+=======
 ];
 
 // ============================================================
@@ -113,6 +249,7 @@ const MAX_PING_CEIL = 2000;   // и не выше этого
 const PING_MULTIPLIER = 2.2;  // порог = медиана пинга * множитель
 const CONCURRENCY = 80;       // сколько проверок идёт одновременно
 const TLS_TIMEOUT = 5000;     // сколько ждать TLS (мс)
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
 
 // === АВТОПОИСК ПО GITHUB ===
 const GITHUB_QUERIES = [
@@ -394,9 +531,13 @@ function inbounds() {
   ];
 }
 
+<<<<<<< HEAD
+async function build(lists, subConfigs) {
+=======
 // Отбор серверов и сборка профилей АВТО + одиночные
 async function build(lists, subConfigs) {
   // 1. Все кандидаты без дублей и без российских
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const seen = new Set(), candidates = [];
   for (const list of lists) {
     for (const o of list) {
@@ -408,7 +549,10 @@ async function build(lists, subConfigs) {
   }
   if (!candidates.length) return { profiles: null, report: ["кандидатов нет"] };
 
+<<<<<<< HEAD
+=======
   // 2. Проверка доступности
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
 
@@ -418,7 +562,10 @@ async function build(lists, subConfigs) {
     if (k) keyToIdx.set(k, i);
   }
 
+<<<<<<< HEAD
+=======
   // 3. Из каждой подписки берём самые быстрые
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const picked = [];
   const pickedKeys = new Set();
   const report = [];
@@ -470,7 +617,10 @@ async function build(lists, subConfigs) {
   if (!picked.length) return { profiles: null, report };
   if (picked.length > TOTAL_CAP) picked.length = TOTAL_CAP;
 
+<<<<<<< HEAD
+=======
   // 4. Переименование: BerkVPN | 01 + флаг
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const proxies = picked.map((o, i) => {
     const flag = extractFlag(o.tag || "");
     const num = String(i + 1).padStart(2, "0");
@@ -482,7 +632,10 @@ async function build(lists, subConfigs) {
     tag: `${AUTO_PREFIX}${String(i + 1).padStart(2, "0")}`
   }));
 
+<<<<<<< HEAD
+=======
   // Профиль АВТО: клиент сам выбирает сервер с меньшим пингом
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const autoProfile = {
     remarks: "💻BerkVPN - АВТО💻",
     meta: { serverDescription: `Серверов - ${proxies.length} Онлайн 🐸` },
@@ -574,27 +727,43 @@ function getUrl(url, redirectsLeft) {
   });
 }
 
+<<<<<<< HEAD
+=======
 // Скачивает готовые конфиги и меняет в них только название.
 // Серверы, DNS и маршруты остаются такими, как у автора.
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
 async function loadRawProfiles() {
   const result = [];
   for (const [i, link] of RAW_LINKS.entries()) {
     try {
       const data = JSON.parse(await getUrl(link.url));
+<<<<<<< HEAD
+=======
       // файл может содержать один конфиг или массив конфигов
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
       const configs = [].concat(data).filter(c => c && c.outbounds);
       if (!configs.length) throw new Error("нет outbounds");
 
       configs.forEach((c, j) => {
+<<<<<<< HEAD
+        delete c._meta;
+        const num = configs.length > 1 ? `${i + 1}.${j + 1}` : `${i + 1}`;
+        c.remarks = `${RAW_NAME} ${num}`;
+        c.meta = { serverDescription: link.name };
+=======
         delete c._meta;  // служебные заметки автора клиенту не нужны
         const num = configs.length > 1 ? `${i + 1}.${j + 1}` : `${i + 1}`;
         c.remarks = `${RAW_NAME} ${num}`;
         c.meta = { serverDescription: link.name };  // подпись под названием
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
         result.push(c);
       });
       console.log("RAW OK:", link.name);
     } catch (e) {
+<<<<<<< HEAD
+=======
       // одна сломанная ссылка не останавливает сборку
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
       console.log("RAW пропущен:", link.name, e.message);
     }
   }
@@ -604,9 +773,14 @@ async function loadRawProfiles() {
 const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
 
 async function main() {
+<<<<<<< HEAD
+  console.log("=== BerkVPN build start ===" + (IS_LOCAL ? " [LOCAL]" : ""));
+
+=======
   console.log("=== BerkVPN build start ===");
 
   // --- Список подписок: свои + найденные на GitHub ---
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const discovered = await discoverSubs();
   const discoveredConfigs = discovered.map(u => ({
     url: u,
@@ -623,7 +797,10 @@ async function main() {
   const cleanConfigs = [];
   const report = [];
 
+<<<<<<< HEAD
+=======
   // --- Скачивание и разбор подписок ---
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   for (const [i, cfg] of allConfigs.entries()) {
     try {
       const list = parse(await getUrl(cfg.url), decodeBase64);
@@ -647,11 +824,17 @@ async function main() {
   report.push("Параметры отбора:");
   report.push(...buildReport);
 
+<<<<<<< HEAD
+  const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
+  fs.writeFileSync("raw-links.txt", rawTxt);
+
+=======
   // --- Запись raw-links.txt (чистый список URL) ---
   const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
   fs.writeFileSync("raw-links.txt", rawTxt);
 
   // --- Запись raw-links.json (массив объектов) ---
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const rawJson = RAW_LINKS.map(l => ({
     name: l.name,
     url: l.url
@@ -661,13 +844,42 @@ async function main() {
   report.push("raw-links.txt: " + RAW_LINKS.length + " ссылок");
   report.push("raw-links.json: " + RAW_LINKS.length + " записей");
 
+<<<<<<< HEAD
+=======
   // --- auto.json: АВТО, затем RAW, затем одиночные ---
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   const rawProfiles = await loadRawProfiles();
   const all = profiles
     ? [profiles[0], ...rawProfiles, ...profiles.slice(1)]
     : rawProfiles;
 
   if (all.length) {
+<<<<<<< HEAD
+    fs.writeFileSync(OUT_JSON, JSON.stringify(all));
+    report.push(`Профилей в ${OUT_JSON}: ${all.length} (из них RAW: ${rawProfiles.length})`);
+  } else {
+    report.push("Серверы не найдены");
+  }
+
+  if (profiles) {
+    const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
+    const announceText = Buffer.from(
+      "Привет! Это 🦅BerkVPN🦅. Серверы обновляются автоматически, выбирай тот, что с наименьшим пингом.",
+      "utf8"
+    ).toString("base64");
+    const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
+    const txt = [
+      `#profile-title: base64:${title}`,
+      `#announce: base64:${announceText}`,
+      `#profile-update-interval: 1`,
+      `#support-url: https://t.me/`,
+      ...links
+    ].join("\n");
+    fs.writeFileSync(OUT_TXT, txt);
+    report.push(`${OUT_TXT} строк: ` + txt.split("\n").length);
+  }
+
+=======
     fs.writeFileSync("auto.json", JSON.stringify(all));
     report.push(`Профилей в auto.json: ${all.length} (из них RAW: ${rawProfiles.length})`);
   } else {
@@ -693,6 +905,7 @@ async function main() {
     report.push("auto.txt строк: " + txt.split("\n").length);
   }
 
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0
   console.log("=== report ===");
   console.log(report.join("\n"));
 }
@@ -701,4 +914,8 @@ if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
   module.exports = { parse, build, loadRawProfiles, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> b219603d376656fbc5c7dd4cc7a3f9c92cfa08a0

@@ -28,99 +28,99 @@ const SUBS = [
     url: "https://pozor.bond/sub/unlisted-vpn-free",
     name: "Pozor Unlisted",
     limit: 20,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://pozor.bond/sub/8ka8lwpfuf8r",
     name: "Pozor 8ka8lwpfuf8r",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://pozor.bond/sub/9jbdqalc2ut9",
     name: "Pozor 9jbdqalc2ut9",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    mminPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     name: "VlessForu",
     limit: 25,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
     name: "Splate Only VLESS",
     limit: 40,
-    minPing: 600,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
     name: "Splate VLESS (full)",
     limit: 40,
-    minPing: 600,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
     name: "Harvester ping_tested",
     limit: 30,
-    minPing: 400,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
     name: "Igarack VLESS Reality White Mobile",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
     name: "NOVA",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "hhttps://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
     name: "RU_DIRECT",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "",
     name: "NOVA",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "ttps://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
     name: "BLACK_VLESS_RUS",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
     name: "VLESS_RUS_mobile",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
   {
     url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
     name: "RU-all-Happ-global",
     limit: 30,
-    minPing: 500,
-    maxPing: 1000,
+    minPing: 300,
+    maxPing: 600,
   },
 ];
 
@@ -409,13 +409,14 @@ function inbounds() {
 async function build(lists, subConfigs) {
   const seen = new Set(), candidates = [];
   for (const list of lists) {
-    for (const o of list) {
-      const key = dedupKey(o);
-      if (!key || seen.has(key) || isRussianServer(o) || !isValidVless(o)) continue;
-      seen.add(key);
-      candidates.push(o);
-    }
+  for (const o of list) {
+    const key = dedupKey(o);
+    if (!key || seen.has(key) || isRussianServer(o) || !isValidVless(o)) continue;
+    if (!extractFlag(o.tag || "")) continue; // отсев серверов без флага
+    seen.add(key);
+    candidates.push(o);
   }
+}
   if (!candidates.length) return { profiles: null, report: ["кандидатов нет"] };
 
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);

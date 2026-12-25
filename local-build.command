@@ -1,7 +1,9 @@
 #!/bin/bash
+{   # весь скрипт в скобках: bash читает его целиком, и git может менять файл во время запуска
 # ============================================================
 # local-build.command
 # Одна кнопка для локальной сборки BerkVPN:
+#   0. при необходимости разрешает незавершённый конфликт
 #   1. сохраняет незакоммиченные изменения (если есть)
 #   2. подтягивает свежие изменения из GitHub
 #   3. возвращает сохранённые изменения обратно
@@ -14,11 +16,35 @@
 cd "$(dirname "$0")"
 
 # ------------------------------------------------------------
+# ШАГ -1. Если остался незавершённый merge/rebase —
+# разрешить конфликт в auto.json / auto.txt (взять локальную
+# версию), чтобы следующие git-команды не падали.
+# ------------------------------------------------------------
+if git status | grep -qE "needs merge|Unmerged paths|Не слитые пути|both modified"; then
+  echo "=== -1. Обнаружен незавершённый конфликт — разрешаю ==="
+  git checkout --ours auto.json auto.txt 2>/dev/null || true
+  git add auto.json auto.txt 2>/dev/null || true
+  git add local-build.command local-extra.json 2>/dev/null || true
+  if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+    # идёт rebase — продолжаем
+    git rebase --continue 2>/dev/null || git rebase --skip 2>/dev/null || true
+  else
+    # идёт merge — завершаем коммитом
+    git commit -m "Resolve conflict: auto.json / auto.txt (ours)" 2>/dev/null || true
+  fi
+fi
+
+# ------------------------------------------------------------
 # ШАГ 0. Спрятать незакоммиченные изменения (если они есть)
 # Зачем: git pull --rebase не может работать, если в рабочем
 # каталоге есть несохранённые изменения. Поэтому мы их
 # временно убираем в stash, а после pull возвращаем обратно.
 # ------------------------------------------------------------
+# auto.json / auto.txt всё равно пересобираются на шаге 2,
+# поэтому незакоммиченные версии отбрасываем: иначе они
+# конфликтуют со свежими файлами из GitHub.
+git checkout HEAD -- auto.json auto.txt
+
 echo "=== 0. git stash (если есть изменения) ==="
 if ! git diff --quiet || ! git diff --cached --quiet; then
   # -u — прячем и неотслеживаемые файлы
@@ -86,7 +112,10 @@ fi
 # и мы пропускаем коммит (чтобы не плодить пустые коммиты).
 # ------------------------------------------------------------
 echo "=== 3. git add / commit / push ==="
-git add auto.json auto.txt auto-local.json auto-local.txt local-extra.json raw-links.txt raw-links.json build.js local-build.command
+# по одному: если какого-то файла нет, общий git add не добавит ничего
+for f in auto.json auto.txt auto-local.json auto-local.txt local-extra.json raw-links.txt raw-links.json build.js local-build.command; do
+  [ -e "$f" ] && git add "$f"
+done
 
 if git diff --cached --quiet; then
   echo "Нечего коммитить — изменений нет."
@@ -108,3 +137,5 @@ fi
 # ------------------------------------------------------------
 echo "=== Готово ==="
 read -n 1 -s -r -p "Нажмите любую клавишу..."
+exit 0
+}

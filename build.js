@@ -29,56 +29,56 @@ const SUBS = [
     name: "Pozor Unlisted",
     limit: 20,
     minPing: 500,
-    maxPing: 1500,
+    maxPing: 1000,
   },
   {
     url: "https://pozor.bond/sub/8ka8lwpfuf8r",
     name: "Pozor 8ka8lwpfuf8r",
     limit: 30,
     minPing: 500,
-    maxPing: 1500,
+    maxPing: 1000,
   },
   {
     url: "https://pozor.bond/sub/9jbdqalc2ut9",
     name: "Pozor 9jbdqalc2ut9",
     limit: 30,
     minPing: 500,
-    maxPing: 1500,
+    maxPing: 1000,
   },
   {
     url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
     name: "VlessForu",
     limit: 25,
     minPing: 500,
-    maxPing: 1500,
+    maxPing: 1000,
   },
   {
     url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
     name: "Splate Only VLESS",
     limit: 40,
     minPing: 600,
-    maxPing: 1800,
+    maxPing: 1000,
   },
   {
     url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
     name: "Splate VLESS (full)",
     limit: 40,
     minPing: 600,
-    maxPing: 1800,
+    maxPing: 1000,
   },
   {
     url: "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt",
     name: "Harvester ping_tested",
     limit: 30,
     minPing: 400,
-    maxPing: 1200,
+    maxPing: 1000,
   },
   {
     url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
     name: "Igarack VLESS Reality White Mobile",
     limit: 30,
     minPing: 500,
-    maxPing: 1500,
+    maxPing: 1000,
   },
 ];
 
@@ -114,7 +114,7 @@ const AUTO_PREFIX = "АВТО";
 
 const TOTAL_CAP = 250;
 const MIN_PING_FLOOR = 600;
-const MAX_PING_CEIL = 2000;
+const MAX_PING_CEIL = 1000;
 const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 80;
 const TLS_TIMEOUT = 5000;

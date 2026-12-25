@@ -576,7 +576,10 @@ async function loadRawProfiles() {
   return result;
 }
 
-function mergeWithGithubAuto(lists) {
+// В локальном режиме подмешиваем серверы из auto.json (GitHub-сборка),
+// если их нет в локальном списке. Вместе со списком добавляем фиктивный
+// конфиг, чтобы build() не падал на subConfigs[li].
+function mergeWithGithubAuto(lists, configs) {
   if (!IS_LOCAL) return lists;
   if (!fs.existsSync("auto.json")) {
     console.log("auto.json не найден — объединение пропущено");
@@ -593,6 +596,13 @@ function mergeWithGithubAuto(lists) {
     if (extra.length) {
       console.log(`Подмешано серверов из auto.json: ${extra.length}`);
       lists.push(extra);
+      configs.push({
+        url: "auto.json (merge)",
+        name: "Merge from auto.json",
+        limit: null,
+        minPing: null,
+        maxPing: null
+      });
     }
   } catch (e) {
     console.log("Не удалось прочитать auto.json:", e.message);
@@ -640,7 +650,7 @@ async function main() {
     }
   }
 
-  mergeWithGithubAuto(cleanLists);
+  mergeWithGithubAuto(cleanLists, cleanConfigs);
 
   const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
   report.push("Параметры отбора:");

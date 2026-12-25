@@ -736,4 +736,8 @@ if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
   module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
+<<<<<<< Updated upstream
 }
+=======
+}
+>>>>>>> Stashed changes

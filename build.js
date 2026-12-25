@@ -1,12 +1,13 @@
 // BerkVPN: сборщик подписки.
-// Результат (обычный режим):
-//   auto.json       — подписка: АВТО + RAW-конфиги + одиночные серверы
-//   auto.txt        — только одиночные серверы в виде vless:// ссылок
-//   raw-links.*     — список ссылок на готовые конфиги авторов
-//
+// Всегда пишет auto.json / auto.txt (одна подписка).
 // Локальный режим (BUILD_MODE=local):
-//   auto-local.json / auto-local.txt — те же данные, но с проверкой с твоего Mac
-//   и с подмешиванием серверов из auto.json (GitHub-сборка)
+//   - сохраняет локально проверенные серверы в local-extra.json
+//   - подмешивает серверы из auto.json (если есть)
+//   - перезаписывает auto.json / auto.txt
+// Обычный режим (GitHub Actions):
+//   - собирает свою сборку
+//   - подмешивает local-extra.json (если есть)
+//   - перезаписывает auto.json / auto.txt
 
 const fs = require('fs');
 const https = require('https');
@@ -15,8 +16,9 @@ const net = require('net');
 const tls = require('tls');
 
 const IS_LOCAL = process.env.BUILD_MODE === "local";
-const OUT_TXT = IS_LOCAL ? "auto-local.txt" : "auto.txt";
-const OUT_JSON = IS_LOCAL ? "auto-local.json" : "auto.json";
+const OUT_TXT = "auto.txt";
+const OUT_JSON = "auto.json";
+const LOCAL_EXTRA = "local-extra.json";
 
 // ============================================================
 // ПОДПИСКИ
@@ -576,38 +578,19 @@ async function loadRawProfiles() {
   return result;
 }
 
-// В локальном режиме подмешиваем серверы из auto.json (GitHub-сборка),
-// если их нет в локальном списке. Вместе со списком добавляем фиктивный
-// конфиг, чтобы build() не падал на subConfigs[li].
-function mergeWithGithubAuto(lists, configs) {
-  if (!IS_LOCAL) return lists;
-  if (!fs.existsSync("auto.json")) {
-    console.log("auto.json не найден — объединение пропущено");
-    return lists;
-  }
+// Подмешивание outbound-ов из файла (JSON array профилей или один профиль)
+// с дедупликацией по dedupKey. Возвращает массив VLESS-outbound-ов.
+function readOutboundsFromFile(file) {
+  if (!fs.existsSync(file)) return [];
   try {
-    const data = JSON.parse(fs.readFileSync("auto.json", "utf8"));
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
     const arr = Array.isArray(data) ? data : [data];
-    const githubOutbounds = arr.flatMap(c => c.outbounds || [])
+    return arr.flatMap(c => c.outbounds || [])
       .filter(o => o.protocol === "vless");
-    const seen = new Set();
-    for (const list of lists) for (const o of list) seen.add(dedupKey(o));
-    const extra = githubOutbounds.filter(o => !seen.has(dedupKey(o)));
-    if (extra.length) {
-      console.log(`Подмешано серверов из auto.json: ${extra.length}`);
-      lists.push(extra);
-      configs.push({
-        url: "auto.json (merge)",
-        name: "Merge from auto.json",
-        limit: null,
-        minPing: null,
-        maxPing: null
-      });
-    }
   } catch (e) {
-    console.log("Не удалось прочитать auto.json:", e.message);
+    console.log("Не удалось прочитать", file, e.message);
+    return [];
   }
-  return lists;
 }
 
 const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
@@ -650,11 +633,58 @@ async function main() {
     }
   }
 
-  mergeWithGithubAuto(cleanLists, cleanConfigs);
+  // В локальном режиме подмешиваем текущий auto.json (GitHub-сборка)
+  if (IS_LOCAL) {
+    const existing = readOutboundsFromFile(OUT_JSON);
+    if (existing.length) {
+      const seen = new Set();
+      for (const list of cleanLists) for (const o of list) seen.add(dedupKey(o));
+      const extra = existing.filter(o => !seen.has(dedupKey(o)));
+      if (extra.length) {
+        console.log(`Подмешано серверов из ${OUT_JSON}: ${extra.length}`);
+        cleanLists.push(extra);
+        cleanConfigs.push({
+          url: OUT_JSON + " (merge)",
+          name: "Merge from auto.json",
+          limit: null,
+          minPing: null,
+          maxPing: null
+        });
+      }
+    }
+  }
+
+  // В обычном режиме (GitHub Actions) подмешиваем local-extra.json
+  if (!IS_LOCAL) {
+    const extraLocal = readOutboundsFromFile(LOCAL_EXTRA);
+    if (extraLocal.length) {
+      const seen = new Set();
+      for (const list of cleanLists) for (const o of list) seen.add(dedupKey(o));
+      const extra = extraLocal.filter(o => !seen.has(dedupKey(o)));
+      if (extra.length) {
+        console.log(`Подмешано серверов из ${LOCAL_EXTRA}: ${extra.length}`);
+        cleanLists.push(extra);
+        cleanConfigs.push({
+          url: LOCAL_EXTRA + " (merge)",
+          name: "Merge from local-extra",
+          limit: null,
+          minPing: null,
+          maxPing: null
+        });
+      }
+    }
+  }
 
   const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
   report.push("Параметры отбора:");
   report.push(...buildReport);
+
+  // В локальном режиме сохраняем локально проверенные серверы в local-extra.json
+  if (IS_LOCAL && profiles) {
+    const localOutbounds = profiles.slice(1).map(p => p.outbounds[0]).filter(Boolean);
+    fs.writeFileSync(LOCAL_EXTRA, JSON.stringify(localOutbounds, null, 2));
+    report.push(`local-extra.json: ${localOutbounds.length} серверов`);
+  }
 
   const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
   fs.writeFileSync("raw-links.txt", rawTxt);
@@ -705,5 +735,5 @@ async function main() {
 if (require.main === module) {
   main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
 } else {
-  module.exports = { parse, build, loadRawProfiles, mergeWithGithubAuto, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
+  module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
 }

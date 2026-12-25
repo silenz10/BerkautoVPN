@@ -35,39 +35,6 @@
       "network": "ws",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "specialforces.asia",
-        "fingerprint": "chrome",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "specialforces.asia"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "141.193.213.20",
-          "port": 2096,
-          "users": [
-            {
-              "id": "76fbf097-5e11-4d39-9cb5-838960308c98",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 03 🇸🇬",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "xx.jimobenpao.com",
         "fingerprint": "chrome",
         "alpn": [
@@ -96,30 +63,30 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 04 🇦🇹",
+    "tag": "🦅BerkVPN🦅 | 03 🇸🇬",
     "streamSettings": {
       "network": "ws",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "xx.jimobenpao.com",
-        "fingerprint": "edge",
+        "serverName": "specialforces.asia",
+        "fingerprint": "chrome",
         "alpn": [
           "http/1.1"
         ]
       },
       "wsSettings": {
         "path": "/",
-        "host": "xx.jimobenpao.com"
+        "host": "specialforces.asia"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "www.npmjs.com",
-          "port": 443,
+          "address": "141.193.213.20",
+          "port": 2096,
           "users": [
             {
-              "id": "54a84681-99f5-4cff-b42a-832746b0877d",
+              "id": "76fbf097-5e11-4d39-9cb5-838960308c98",
               "encryption": "none"
             }
           ]
@@ -129,7 +96,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 05 🇪🇪",
+    "tag": "🦅BerkVPN🦅 | 04 🇪🇪",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -157,73 +124,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 06 🇩🇪",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "site.check-looks.space",
-        "fingerprint": "firefox",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "site.check-looks.space"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.114.99.137",
-          "port": 2083,
-          "users": [
-            {
-              "id": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 07 🇩🇪",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "site.check-looks.space",
-        "fingerprint": "chrome",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "site.check-looks.space"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.114.97.6",
-          "port": 2083,
-          "users": [
-            {
-              "id": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 08 🇯🇵",
+    "tag": "🦅BerkVPN🦅 | 05 🇯🇵",
     "streamSettings": {
       "network": "ws",
       "security": "tls",
@@ -256,7 +157,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 09 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 06 🇳🇱",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -291,25 +192,30 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 10 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 07 🇩🇪",
     "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "8505cct.nl22.marrowby.pics",
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "site.check-looks.space",
         "fingerprint": "firefox",
-        "publicKey": "9wcy7tBgb3KG8aP6MXlBo7yPAAl-d7ZWn4-_Ipb6rBQ",
-        "shortId": "390f716bd9801c59"
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "wsSettings": {
+        "path": "/",
+        "host": "site.check-looks.space"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "84.75.64.22",
-          "port": 443,
+          "address": "188.114.99.137",
+          "port": 2083,
           "users": [
             {
-              "id": "6ef0be70-f97a-449e-8172-3e7b81b65747",
+              "id": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
               "encryption": "none"
             }
           ]
@@ -319,25 +225,30 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 11 🇵🇱",
+    "tag": "🦅BerkVPN🦅 | 08 🇩🇪",
     "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "6bab49t.pl4.fernpath.top",
-        "fingerprint": "firefox",
-        "publicKey": "pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8",
-        "shortId": "3fa7061ba75a8305"
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "site.check-looks.space",
+        "fingerprint": "chrome",
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "wsSettings": {
+        "path": "/",
+        "host": "site.check-looks.space"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "109.66.98.170",
-          "port": 443,
+          "address": "188.114.97.6",
+          "port": 2083,
           "users": [
             {
-              "id": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
+              "id": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
               "encryption": "none"
             }
           ]
@@ -347,7 +258,40 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 12 🇫🇷",
+    "tag": "🦅BerkVPN🦅 | 09 🇦🇹",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "xx.jimobenpao.com",
+        "fingerprint": "edge",
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "wsSettings": {
+        "path": "/",
+        "host": "xx.jimobenpao.com"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "www.npmjs.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "54a84681-99f5-4cff-b42a-832746b0877d",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 10 🇫🇷",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -376,27 +320,26 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 13 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 11 🇳🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "vkontakte.com",
+        "serverName": "8505cct.nl22.marrowby.pics",
         "fingerprint": "firefox",
-        "publicKey": "295w2CwR-u_xgumoM0ci9gUZvQL_ZuADRTTiQCH-zHk",
-        "shortId": "7127"
+        "publicKey": "9wcy7tBgb3KG8aP6MXlBo7yPAAl-d7ZWn4-_Ipb6rBQ",
+        "shortId": "390f716bd9801c59"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "45.9.88.243",
+          "address": "84.75.64.22",
           "port": 443,
           "users": [
             {
-              "id": "0dc8ef64-8680-4552-bbc2-282a28e9219c",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
+              "id": "6ef0be70-f97a-449e-8172-3e7b81b65747",
+              "encryption": "none"
             }
           ]
         }
@@ -405,7 +348,35 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 14 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 12 🇵🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "6bab49t.pl4.fernpath.top",
+        "fingerprint": "firefox",
+        "publicKey": "pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8",
+        "shortId": "3fa7061ba75a8305"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "109.66.98.170",
+          "port": 443,
+          "users": [
+            {
+              "id": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 13 🇳🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -419,11 +390,40 @@
     "settings": {
       "vnext": [
         {
-          "address": "153.52.141.247",
+          "address": "153.52.141.248",
           "port": 443,
           "users": [
             {
               "id": "8045f409-8bee-4719-9ca0-724d851628a3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 14 🇪🇺",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "mk.global-cdn.org",
+        "fingerprint": "firefox",
+        "publicKey": "BSPkA0yUFBZ7JS7rD69rLaTn_5QSAaPQZtO7HV_et30",
+        "shortId": "b868b87c347a451e"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "kolokeits-goryat-v-polshe.yarkiye-okna-defiz.pro",
+          "port": 16789,
+          "users": [
+            {
+              "id": "ee510335-6343-43c6-816b-1b2938ab318d",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -467,65 +467,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 16 🇳🇱",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "twitch.tv",
-        "fingerprint": "firefox",
-        "publicKey": "kB6YhYZbonyvtLdx3jwkzyNH9JrYhvCsdj8gcVVDHU4",
-        "shortId": "1bf9037908116e5e"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "153.52.141.251",
-          "port": 443,
-          "users": [
-            {
-              "id": "8045f409-8bee-4719-9ca0-724d851628a3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 17 🇳🇱",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "twitch.tv",
-        "fingerprint": "firefox",
-        "publicKey": "kB6YhYZbonyvtLdx3jwkzyNH9JrYhvCsdj8gcVVDHU4",
-        "shortId": "1bf9037908116e5e"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "153.52.141.248",
-          "port": 443,
-          "users": [
-            {
-              "id": "8045f409-8bee-4719-9ca0-724d851628a3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 18 🇪🇺",
+    "tag": "🦅BerkVPN🦅 | 16 🇪🇺",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -554,36 +496,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 19 🇪🇺",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "mk.global-cdn.org",
-        "fingerprint": "firefox",
-        "publicKey": "BSPkA0yUFBZ7JS7rD69rLaTn_5QSAaPQZtO7HV_et30",
-        "shortId": "b868b87c347a451e"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "kolokeits-goryat-v-polshe.yarkiye-okna-defiz.pro",
-          "port": 16789,
-          "users": [
-            {
-              "id": "ee510335-6343-43c6-816b-1b2938ab318d",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 20 🇵🇱",
+    "tag": "🦅BerkVPN🦅 | 17 🇵🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -612,40 +525,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 21 🇮🇱",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "ad9b92x.pl4.fernpath.top",
-        "fingerprint": "firefox",
-        "publicKey": "U4KImCJ38rfcb5KnL4dTGstVuAtXcfek2SoMUn6mmyU",
-        "shortId": "dfc038354e83b80e"
-      },
-      "xhttpSettings": {
-        "path": "/ae6ebfd243fc",
-        "host": "",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "ad9b92x.pl4.fernpath.top",
-          "port": 443,
-          "users": [
-            {
-              "id": "2572194e-39b2-4c45-a0a5-a29d3fb4c722",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 22 🇸🇪",
+    "tag": "🦅BerkVPN🦅 | 18 🇸🇪",
     "streamSettings": {
       "network": "xhttp",
       "security": "reality",
@@ -678,7 +558,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 23",
+    "tag": "🦅BerkVPN🦅 | 19 🇮🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -706,21 +586,26 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 24 🇮🇱",
+    "tag": "🦅BerkVPN🦅 | 20 🇮🇱",
     "streamSettings": {
-      "network": "tcp",
+      "network": "xhttp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "3642abt.pl4.fernpath.top",
+        "serverName": "ad9b92x.pl4.fernpath.top",
         "fingerprint": "firefox",
-        "publicKey": "oazeMWo_lIaz0vLo2S6it1rBCangfIW6Rw3c3O-LAAo",
-        "shortId": "1fd40b10222db7e5"
+        "publicKey": "U4KImCJ38rfcb5KnL4dTGstVuAtXcfek2SoMUn6mmyU",
+        "shortId": "dfc038354e83b80e"
+      },
+      "xhttpSettings": {
+        "path": "/ae6ebfd243fc",
+        "host": "",
+        "mode": "auto"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "3642abt.pl4.fernpath.top",
+          "address": "ad9b92x.pl4.fernpath.top",
           "port": 443,
           "users": [
             {
@@ -734,7 +619,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 25 🇧🇷",
+    "tag": "🦅BerkVPN🦅 | 21 🇧🇷",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -763,7 +648,65 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 26 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 22 🇳🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "twitch.tv",
+        "fingerprint": "firefox",
+        "publicKey": "kB6YhYZbonyvtLdx3jwkzyNH9JrYhvCsdj8gcVVDHU4",
+        "shortId": "1bf9037908116e5e"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "153.52.141.247",
+          "port": 443,
+          "users": [
+            {
+              "id": "8045f409-8bee-4719-9ca0-724d851628a3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 23 🇳🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "twitch.tv",
+        "fingerprint": "firefox",
+        "publicKey": "kB6YhYZbonyvtLdx3jwkzyNH9JrYhvCsdj8gcVVDHU4",
+        "shortId": "1bf9037908116e5e"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "153.52.141.251",
+          "port": 443,
+          "users": [
+            {
+              "id": "8045f409-8bee-4719-9ca0-724d851628a3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 24 🇳🇱",
     "streamSettings": {
       "network": "grpc",
       "security": "tls",
@@ -795,7 +738,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 27 🇪🇺",
+    "tag": "🦅BerkVPN🦅 | 25 🇪🇺",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -830,7 +773,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 28 🇪🇺",
+    "tag": "🦅BerkVPN🦅 | 26 🇪🇺",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -865,7 +808,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 29 🇪🇺",
+    "tag": "🦅BerkVPN🦅 | 27 🇪🇺",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -900,7 +843,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 30 🇨🇿",
+    "tag": "🦅BerkVPN🦅 | 28 🇨🇿",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -921,6 +864,76 @@
               "id": "34840579-7feb-4b0d-ba02-70e5aee611e1",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 29 🇪🇺",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "cdn.bz-trip.site",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/api/v4/media/session/poll",
+        "host": "cdn.bz-trip.site",
+        "mode": "packet-up"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "cdn.bz-trip.site",
+          "port": 443,
+          "users": [
+            {
+              "id": "1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 30 🇪🇺",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "cdngeya.chay.pro",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/api/uploadFile/",
+        "host": "cdngeya.chay.pro",
+        "mode": "packet-up"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "cdngeya.chay.pro",
+          "port": 443,
+          "users": [
+            {
+              "id": "5095ba08-c0f6-4d16-9b5f-cf779988c582",
+              "encryption": "none"
             }
           ]
         }
@@ -964,77 +977,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 32 🇪🇺",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "cdn.bz-trip.site",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/api/v4/media/session/poll",
-        "host": "cdn.bz-trip.site",
-        "mode": "packet-up"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "cdn.bz-trip.site",
-          "port": 443,
-          "users": [
-            {
-              "id": "1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 33 🇪🇺",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "cdngeya.chay.pro",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/api/uploadFile/",
-        "host": "cdngeya.chay.pro",
-        "mode": "packet-up"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "cdngeya.chay.pro",
-          "port": 443,
-          "users": [
-            {
-              "id": "5095ba08-c0f6-4d16-9b5f-cf779988c582",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 34 🇬🇧",
+    "tag": "🦅BerkVPN🦅 | 32 🇬🇧",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1063,7 +1006,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 35 🇪🇺",
+    "tag": "🦅BerkVPN🦅 | 33 🇪🇺",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -1098,7 +1041,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 36 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 34 🇳🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1127,7 +1070,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 37 🇺🇸",
+    "tag": "🦅BerkVPN🦅 | 35 🇺🇸",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1156,7 +1099,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 38 🇺🇸",
+    "tag": "🦅BerkVPN🦅 | 36 🇺🇸",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1185,36 +1128,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 39 🇧🇷",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cloudflare.com",
-        "fingerprint": "chrome",
-        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-        "shortId": "d4b7e8c1a9f2b3e5"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "151.244.213.61",
-          "port": 52014,
-          "users": [
-            {
-              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 40 🇸🇬",
+    "tag": "🦅BerkVPN🦅 | 37 🇸🇬",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1243,7 +1157,36 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 41 🇧🇷",
+    "tag": "🦅BerkVPN🦅 | 38 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "cloudflare.com",
+        "fingerprint": "chrome",
+        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+        "shortId": "d4b7e8c1a9f2b3e5"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "151.244.213.61",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 39 🇧🇷",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1272,166 +1215,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 42",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.152.3.18.78.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.186.17.29.2.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 43",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.152.3.18.78.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.123.96.238.62.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 44",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "fl.srv.hiddenmedia.pw",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/media/connect",
-        "host": "fl.srv.hiddenmedia.pw",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "rubrd3.hiddenmedia.pw",
-          "port": 443,
-          "users": [
-            {
-              "id": "aacd27cc-26e1-4c80-9d40-040be75031da",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 45",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.224.138.28.2.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.122.127.238.62.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 46",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.152.3.18.78.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.133.36.167.89.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 47",
+    "tag": "🦅BerkVPN🦅 | 40",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
@@ -1462,7 +1246,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 48",
+    "tag": "🦅BerkVPN🦅 | 41",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
@@ -1493,69 +1277,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 49",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.152.3.18.78.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.158.104.167.89.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 50",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "static.107.217.233.167.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.218.179.222.5.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 51",
+    "tag": "🦅BerkVPN🦅 | 42",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
@@ -1586,7 +1308,100 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 52",
+    "tag": "🦅BerkVPN🦅 | 43",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.152.3.18.78.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.120.205.29.2.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 44",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.107.217.233.167.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.218.179.222.5.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 45",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.152.3.18.78.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.123.96.238.62.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 46",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
@@ -1617,7 +1432,69 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 53",
+    "tag": "🦅BerkVPN🦅 | 47",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.152.3.18.78.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.133.36.167.89.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 48",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.224.138.28.2.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.122.127.238.62.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 49",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
@@ -1640,6 +1517,136 @@
               "id": "48ac211a-559a-4273-adb7-35281587a7e2",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 50",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.152.3.18.78.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.186.17.29.2.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 51",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.152.3.18.78.clients.your-server.de",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "static.158.104.167.89.clients.your-server.de",
+          "port": 443,
+          "users": [
+            {
+              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 52 🇬🇧",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "5852aax.pl7.fernpath.top",
+        "fingerprint": "chrome",
+        "publicKey": "H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8",
+        "shortId": "c03a3603d7c73b68"
+      },
+      "xhttpSettings": {
+        "path": "/6f05d6ead046",
+        "host": "5852aax.pl7.fernpath.top",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "82.41.188.145",
+          "port": 443,
+          "users": [
+            {
+              "id": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 53",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "fl.srv.hiddenmedia.pw",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/connect",
+        "host": "fl.srv.hiddenmedia.pw",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "rubrd3.hiddenmedia.pw",
+          "port": 443,
+          "users": [
+            {
+              "id": "aacd27cc-26e1-4c80-9d40-040be75031da",
+              "encryption": "none"
             }
           ]
         }
@@ -1682,37 +1689,6 @@
       "network": "tcp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "static.152.3.18.78.clients.your-server.de",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static.120.205.29.2.clients.your-server.de",
-          "port": 443,
-          "users": [
-            {
-              "id": "48ac211a-559a-4273-adb7-35281587a7e2",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 56",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
         "serverName": "24c-48cf-8-de-d.vitaminp.ir",
         "fingerprint": "chrome",
         "alpn": [
@@ -1739,133 +1715,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 57 🇬🇧",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "5852aax.pl7.fernpath.top",
-        "fingerprint": "chrome",
-        "publicKey": "H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8",
-        "shortId": "c03a3603d7c73b68"
-      },
-      "xhttpSettings": {
-        "path": "/6f05d6ead046",
-        "host": "5852aax.pl7.fernpath.top",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "82.41.188.145",
-          "port": 443,
-          "users": [
-            {
-              "id": "d667b167-9fb1-46b9-a1fc-0893028bc8da",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 58",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "33999at.de22.hopnode.icu",
-        "fingerprint": "random",
-        "publicKey": "HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q",
-        "shortId": "217d9020b82aa769"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "33999at.de22.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 59",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "c624e4g.de22.hopnode.icu",
-        "fingerprint": "chrome",
-        "publicKey": "qZIL43kCkh-WichXervj5xEtf9lvA6b3h_QnEajANAg",
-        "shortId": "c65dcdc7948e0259"
-      },
-      "grpcSettings": {
-        "serviceName": "475640fa45ba"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "c624e4g.de22.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 60",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "f91debx.de22.hopnode.icu",
-        "fingerprint": "firefox",
-        "publicKey": "Ec-GopW1W4FlyQ6pbqn_gXe1QK1tbOR4wQjybIAteVk",
-        "shortId": "050da5bc376038b7"
-      },
-      "xhttpSettings": {
-        "path": "/1d3edd37e64d",
-        "host": "f91debx.de22.hopnode.icu",
-        "mode": "auto"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "f91debx.de22.hopnode.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "55bd4521-3f45-4749-9855-6f37d0140984",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 61 🇦🇪",
+    "tag": "🦅BerkVPN🦅 | 56 🇦🇪",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1894,7 +1744,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 62 🇦🇪",
+    "tag": "🦅BerkVPN🦅 | 57 🇦🇪",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -1922,7 +1772,7 @@
     }
   },
   {
-    "tag": "🦅BerkVPN🦅 | 63",
+    "tag": "🦅BerkVPN🦅 | 58",
     "protocol": "vless",
     "settings": {
       "vnext": [
@@ -1931,7 +1781,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -1942,26 +1792,344 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
+            "maxConcurrency": "16-32",
+            "maxConnections": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "tag": "🦅BerkVPN🦅 | 59",
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.72.112.1",
+          "port": 443,
+          "users": [
+            {
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/hls/segm/ru/native.m3u8/",
+        "mode": "packet-up",
+        "host": "st2.ourcdn.space",
+        "extra": {
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
+          "uplinkDataPlacement": "header",
+          "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
+          "xmux": {
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
+            "maxConcurrency": "16-32",
+            "maxConnections": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "tag": "🦅BerkVPN🦅 | 60",
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.72.112.1",
+          "port": 443,
+          "users": [
+            {
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/hls/segm/ru/native.m3u8/",
+        "mode": "packet-up",
+        "host": "st2.ourcdn.space",
+        "extra": {
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
+          "uplinkDataPlacement": "header",
+          "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
+          "xmux": {
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
+            "maxConcurrency": "16-32",
+            "maxConnections": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "tag": "🦅BerkVPN🦅 | 61",
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.72.112.1",
+          "port": 443,
+          "users": [
+            {
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/hls/segm/ru/native.m3u8/",
+        "mode": "packet-up",
+        "host": "st2.ourcdn.space",
+        "extra": {
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
+          "uplinkDataPlacement": "header",
+          "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
+          "xmux": {
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
+            "maxConcurrency": "16-32",
+            "maxConnections": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "tag": "🦅BerkVPN🦅 | 62",
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.72.112.1",
+          "port": 443,
+          "users": [
+            {
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/hls/segm/ru/native.m3u8/",
+        "mode": "packet-up",
+        "host": "st2.ourcdn.space",
+        "extra": {
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
+          "uplinkDataPlacement": "header",
+          "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
+          "xmux": {
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
+            "maxConcurrency": "16-32",
+            "maxConnections": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "tag": "🦅BerkVPN🦅 | 63",
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "188.72.112.1",
+          "port": 443,
+          "users": [
+            {
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ]
+      },
+      "xhttpSettings": {
+        "path": "/media/hls/segm/ru/native.m3u8/",
+        "mode": "packet-up",
+        "host": "st2.ourcdn.space",
+        "extra": {
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
+          "uplinkDataPlacement": "header",
+          "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
+          "xmux": {
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -1979,7 +2147,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -1990,26 +2158,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2027,7 +2208,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2038,26 +2219,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2075,7 +2269,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2086,26 +2280,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2123,7 +2330,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2134,26 +2341,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2171,7 +2391,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2182,26 +2402,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2219,7 +2452,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2230,26 +2463,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2267,7 +2513,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2278,26 +2524,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2315,7 +2574,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2326,26 +2585,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2363,7 +2635,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2374,26 +2646,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2411,7 +2696,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2422,26 +2707,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2459,7 +2757,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2470,26 +2768,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2507,7 +2818,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2518,26 +2829,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2555,7 +2879,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2566,26 +2890,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2603,7 +2940,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2614,26 +2951,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2651,7 +3001,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2662,26 +3012,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2699,7 +3062,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2710,26 +3073,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2747,7 +3123,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2758,26 +3134,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2795,7 +3184,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2806,26 +3195,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2843,7 +3245,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2854,26 +3256,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2891,7 +3306,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2902,26 +3317,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2939,7 +3367,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2950,26 +3378,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -2987,7 +3428,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -2998,26 +3439,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3035,7 +3489,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3046,26 +3500,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3083,7 +3550,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3094,26 +3561,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3131,7 +3611,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3142,26 +3622,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3179,7 +3672,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3190,26 +3683,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3227,7 +3733,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3238,26 +3744,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3275,7 +3794,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3286,26 +3805,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3323,7 +3855,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3334,26 +3866,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -3371,7 +3916,7 @@
           "port": 443,
           "users": [
             {
-              "id": "111023e9-68bf-40e9-bcf5-e2bcdaa87688",
+              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
               "encryption": "none"
             }
           ]
@@ -3382,26 +3927,39 @@
       "network": "xhttp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "media-content.keno.su",
-        "fingerprint": "edge",
+        "serverName": "st2.ourcdn.space",
+        "fingerprint": "firefox",
         "alpn": [
-          "h2",
-          "http/1.1"
+          "h2"
         ]
       },
       "xhttpSettings": {
-        "path": "/api/uploadFile/",
+        "path": "/media/hls/segm/ru/native.m3u8/",
         "mode": "packet-up",
-        "host": "media-content.keno.su",
+        "host": "st2.ourcdn.space",
         "extra": {
-          "scMaxEachPostBytes": 4096,
-          "uplinkDataKey": "X-Payload",
+          "noGRPCHeader": true,
+          "noSSEHeader": false,
+          "scMaxEachPostBytes": "4096-16384",
+          "scMinPostsIntervalMs": "1-8",
+          "seqKey": "offset",
+          "seqPlacement": "query",
+          "sessionIDKey": "sid",
+          "sessionIDPlacement": "query",
+          "uplinkDataKey": "X-Playback-Token",
           "uplinkDataPlacement": "header",
           "uplinkHTTPMethod": "GET",
+          "xPaddingBytes": "100-200",
+          "xPaddingHeader": "Forwarded",
+          "xPaddingKey": "hash",
+          "xPaddingMethod": "tokenish",
+          "xPaddingObfsMode": true,
+          "xPaddingPlacement": "query",
           "xmux": {
-            "cMaxLifetimeMs": 300000,
-            "cMaxReuseTimes": 100,
-            "hKeepAlivePeriod": 30,
+            "cMaxReuseTimes": "64-128",
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": "180-300",
+            "keepAlivePeriod": 15,
             "maxConcurrency": "16-32",
             "maxConnections": 0
           }
@@ -5053,279 +5611,6 @@
             "maxConnections": 0
           }
         }
-      }
-    }
-  },
-  {
-    "tag": "🦅BerkVPN🦅 | 121",
-    "protocol": "vless",
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.72.112.1",
-          "port": 443,
-          "users": [
-            {
-              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    },
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "st2.ourcdn.space",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/media/hls/segm/ru/native.m3u8/",
-        "mode": "packet-up",
-        "host": "st2.ourcdn.space",
-        "extra": {
-          "noGRPCHeader": true,
-          "noSSEHeader": false,
-          "scMaxEachPostBytes": "4096-16384",
-          "scMinPostsIntervalMs": "1-8",
-          "seqKey": "offset",
-          "seqPlacement": "query",
-          "sessionIDKey": "sid",
-          "sessionIDPlacement": "query",
-          "uplinkDataKey": "X-Playback-Token",
-          "uplinkDataPlacement": "header",
-          "uplinkHTTPMethod": "GET",
-          "xPaddingBytes": "100-200",
-          "xPaddingHeader": "Forwarded",
-          "xPaddingKey": "hash",
-          "xPaddingMethod": "tokenish",
-          "xPaddingObfsMode": true,
-          "xPaddingPlacement": "query",
-          "xmux": {
-            "cMaxReuseTimes": "64-128",
-            "hMaxRequestTimes": "600-900",
-            "hMaxReusableSecs": "180-300",
-            "keepAlivePeriod": 15,
-            "maxConcurrency": "16-32",
-            "maxConnections": 0
-          }
-        }
-      }
-    }
-  },
-  {
-    "tag": "🦅BerkVPN🦅 | 122",
-    "protocol": "vless",
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.72.112.1",
-          "port": 443,
-          "users": [
-            {
-              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    },
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "st2.ourcdn.space",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/media/hls/segm/ru/native.m3u8/",
-        "mode": "packet-up",
-        "host": "st2.ourcdn.space",
-        "extra": {
-          "noGRPCHeader": true,
-          "noSSEHeader": false,
-          "scMaxEachPostBytes": "4096-16384",
-          "scMinPostsIntervalMs": "1-8",
-          "seqKey": "offset",
-          "seqPlacement": "query",
-          "sessionIDKey": "sid",
-          "sessionIDPlacement": "query",
-          "uplinkDataKey": "X-Playback-Token",
-          "uplinkDataPlacement": "header",
-          "uplinkHTTPMethod": "GET",
-          "xPaddingBytes": "100-200",
-          "xPaddingHeader": "Forwarded",
-          "xPaddingKey": "hash",
-          "xPaddingMethod": "tokenish",
-          "xPaddingObfsMode": true,
-          "xPaddingPlacement": "query",
-          "xmux": {
-            "cMaxReuseTimes": "64-128",
-            "hMaxRequestTimes": "600-900",
-            "hMaxReusableSecs": "180-300",
-            "keepAlivePeriod": 15,
-            "maxConcurrency": "16-32",
-            "maxConnections": 0
-          }
-        }
-      }
-    }
-  },
-  {
-    "tag": "🦅BerkVPN🦅 | 123",
-    "protocol": "vless",
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.72.112.1",
-          "port": 443,
-          "users": [
-            {
-              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    },
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "st2.ourcdn.space",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/media/hls/segm/ru/native.m3u8/",
-        "mode": "packet-up",
-        "host": "st2.ourcdn.space",
-        "extra": {
-          "noGRPCHeader": true,
-          "noSSEHeader": false,
-          "scMaxEachPostBytes": "4096-16384",
-          "scMinPostsIntervalMs": "1-8",
-          "seqKey": "offset",
-          "seqPlacement": "query",
-          "sessionIDKey": "sid",
-          "sessionIDPlacement": "query",
-          "uplinkDataKey": "X-Playback-Token",
-          "uplinkDataPlacement": "header",
-          "uplinkHTTPMethod": "GET",
-          "xPaddingBytes": "100-200",
-          "xPaddingHeader": "Forwarded",
-          "xPaddingKey": "hash",
-          "xPaddingMethod": "tokenish",
-          "xPaddingObfsMode": true,
-          "xPaddingPlacement": "query",
-          "xmux": {
-            "cMaxReuseTimes": "64-128",
-            "hMaxRequestTimes": "600-900",
-            "hMaxReusableSecs": "180-300",
-            "keepAlivePeriod": 15,
-            "maxConcurrency": "16-32",
-            "maxConnections": 0
-          }
-        }
-      }
-    }
-  },
-  {
-    "tag": "🦅BerkVPN🦅 | 124",
-    "protocol": "vless",
-    "settings": {
-      "vnext": [
-        {
-          "address": "188.72.112.1",
-          "port": 443,
-          "users": [
-            {
-              "id": "36ba577e-3d9b-4c32-b2fe-59b1d99299bf",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    },
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "st2.ourcdn.space",
-        "fingerprint": "firefox",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "xhttpSettings": {
-        "path": "/media/hls/segm/ru/native.m3u8/",
-        "mode": "packet-up",
-        "host": "st2.ourcdn.space",
-        "extra": {
-          "noGRPCHeader": true,
-          "noSSEHeader": false,
-          "scMaxEachPostBytes": "4096-16384",
-          "scMinPostsIntervalMs": "1-8",
-          "seqKey": "offset",
-          "seqPlacement": "query",
-          "sessionIDKey": "sid",
-          "sessionIDPlacement": "query",
-          "uplinkDataKey": "X-Playback-Token",
-          "uplinkDataPlacement": "header",
-          "uplinkHTTPMethod": "GET",
-          "xPaddingBytes": "100-200",
-          "xPaddingHeader": "Forwarded",
-          "xPaddingKey": "hash",
-          "xPaddingMethod": "tokenish",
-          "xPaddingObfsMode": true,
-          "xPaddingPlacement": "query",
-          "xmux": {
-            "cMaxReuseTimes": "64-128",
-            "hMaxRequestTimes": "600-900",
-            "hMaxReusableSecs": "180-300",
-            "keepAlivePeriod": 15,
-            "maxConcurrency": "16-32",
-            "maxConnections": 0
-          }
-        }
-      }
-    }
-  },
-  {
-    "tag": "🦅BerkVPN🦅 | 125",
-    "protocol": "vless",
-    "settings": {
-      "vnext": [
-        {
-          "address": "reg.ezhiknet.work",
-          "port": 24932,
-          "users": [
-            {
-              "id": "01b5751e-1c9b-45d2-a6e2-9bf4d4fbfc6a",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    },
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "de.ezhik.online",
-        "fingerprint": "firefox",
-        "publicKey": "8S9gx3Nziy_aMfFk_B4YktBmkk3WPwtsy37NXt5nXAw",
-        "shortId": "606a64aecb546e72"
       }
     }
   }

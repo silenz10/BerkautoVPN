@@ -80,32 +80,55 @@ const SUBS = [
     minPing: 500,
     maxPing: 1000,
   },
+  {
+    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
+    name: "NOVA",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
+  {
+    url: "hhttps://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
+    name: "RU_DIRECT",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
+  {
+    url: "",
+    name: "NOVA",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
+  {
+    url: "ttps://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
+    name: "BLACK_VLESS_RUS",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
+  {
+    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
+    name: "VLESS_RUS_mobile",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
+  {
+    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
+    name: "RU-all-Happ-global",
+    limit: 30,
+    minPing: 500,
+    maxPing: 1000,
+  },
 ];
 
 // ============================================================
 // ГОТОВЫЕ КОНФИГИ АВТОРОВ
 // ============================================================
 const RAW_LINKS = [
-  {
-    name: "VLESS",
-    url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84",
-  },
-  {
-    name: "Dazzle hysteria",
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_SS%2BAll_RUS_Happ_rudirect.json",
-  },
-  {
-    name: "VLESS WI-FI",
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_Happ_rudirect.json",
-  },
-  {
-    name: "VLESS Mobile",
-    url: "https://raw.githack.com/igareck/vpn-configs-for-russia/main/Export/Happ/RU_DIRECT/BLACK_VLESS_RUS_mobile_Happ_rudirect.json",
-  },
-  {
-    name: "VLESS WHITE",
-    url: "https://bitbucket.org/igareck/vpn-configs-for-russia/raw/main/Export/Happ/GLOBAL/WHITE-CIDR-RU-all-Happ-global.json",
-  },
+
 ];
 
 const SERVER_NAME = "🦅BerkVPN🦅";

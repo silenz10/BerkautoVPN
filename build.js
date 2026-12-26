@@ -171,11 +171,13 @@ function isRussianServer(o) {
 }
 
 // Какие протоколы берём
-const PROTOCOLS = ["vless", "vmess", "trojan", "shadowsocks"];
+const PROTOCOLS = ["vless", "vmess", "trojan", "shadowsocks", "hysteria"];
 // Адрес и порт лежат в разных местах в зависимости от протокола
-const server = (o) => o?.settings?.vnext?.[0] || o?.settings?.servers?.[0];
+const server = (o) => o?.settings?.vnext?.[0] || o?.settings?.servers?.[0]
+  || (o?.protocol === "hysteria" ? o.settings : undefined);
 // "Ключ доступа": id или пароль
-const secret = (o) => server(o)?.users?.[0]?.id || server(o)?.password;
+const secret = (o) => server(o)?.users?.[0]?.id || server(o)?.password
+  || o?.streamSettings?.hysteriaSettings?.auth;
 
 function isValidVless(o) {
   const v = server(o);
@@ -302,6 +304,25 @@ function fromShadowsocks(link) {
   };
 }
 
+// hysteria2://пароль@адрес:порт?sni=...#имя (работает по UDP)
+function fromHysteria(link) {
+  const u = new URL(link);
+  const q = Object.fromEntries(u.searchParams);
+  const host = u.hostname.replace(/\[|\]/g, "");
+  const auth = safe(u.username) + (u.password ? ":" + safe(u.password) : "");
+  // без проверки сертификата (insecure=1) новый Xray подключаться не умеет
+  if (!auth || (q.insecure === "1" && !q.pinSHA256)) return null;
+  if (q.obfs && q.obfs !== "salamander") return null;
+  const tlsSettings = { serverName: q.sni || host, alpn: ["h3"] };
+  if (q.pinSHA256) tlsSettings.pinnedPeerCertSha256 = q.pinSHA256.replace(/:/g, "").toLowerCase();
+  const ss = { network: "hysteria", security: "tls", tlsSettings, hysteriaSettings: { version: 2, auth } };
+  if (q.obfs) ss.finalmask = { udp: [{ type: "salamander", settings: { password: q["obfs-password"] || "" } }] };
+  return {
+    protocol: "hysteria", tag: safe(u.hash.slice(1)), streamSettings: ss,
+    settings: { version: 2, address: host, port: Number(u.port || 443) }
+  };
+}
+
 // Определяет протокол по началу ссылки; битую ссылку пропускает
 function fromLink(link) {
   const l = link.trim();
@@ -309,6 +330,7 @@ function fromLink(link) {
     if (l.startsWith("vless://")) return fromVless(l);
     if (l.startsWith("trojan://")) return fromTrojan(l);
     if (l.startsWith("vmess://")) return fromVmess(l);
+    if (l.startsWith("hysteria2://") || l.startsWith("hy2://")) return fromHysteria(l);
     if (l.startsWith("ss://")) return fromShadowsocks(l);
   } catch (e) { /* битая ссылка */ }
   return null;
@@ -394,6 +416,9 @@ async function pingInBatches(items, limit) {
       const i = idx++;
       const hp = getHostPort(items[i]);
       if (!hp) { results[i] = Infinity; continue; }
+      // Hysteria работает по UDP: обычный пинг не подходит, ставим условные 500 мс
+      // (живой ли сервер, покажет настоящая проверка)
+      if (items[i].protocol === "hysteria") { results[i] = 500; continue; }
       results[i] = await tcpPing(hp.host, hp.port, limit);
     }
   }
@@ -410,7 +435,7 @@ async function tlsCheckInBatches(items) {
       const o = items[i];
       const ss = o.streamSettings || {};
       const sec = ss.security;
-      if (sec !== "tls" && sec !== "reality") { results[i] = 0; continue; }
+      if (o.protocol === "hysteria" || (sec !== "tls" && sec !== "reality")) { results[i] = 0; continue; }
       const hp = getHostPort(o);
       if (!hp) { results[i] = Infinity; continue; }
       const sni = (ss[sec + "Settings"] || {}).serverName || hp.host;
@@ -556,7 +581,7 @@ async function build(lists, subConfigs) {
       if (!key) continue;
       const idx = keyToIdx.get(key);
       if (idx === undefined) continue;
-      if (Number.isFinite(pings[idx])) localPings.push(pings[idx]);
+      if (Number.isFinite(pings[idx]) && o.protocol !== "hysteria") localPings.push(pings[idx]);
     }
 
     const floor = (cfg.minPing !== null && cfg.minPing !== undefined) ? cfg.minPing : MIN_PING_FLOOR;
@@ -576,6 +601,8 @@ async function build(lists, subConfigs) {
       if (!cfg.trusted && (!Number.isFinite(ms) || ms > maxPing)) continue;
       if (!cfg.trusted && (!Number.isFinite(tms) || tms > TLS_TIMEOUT)) continue;
       if (!cfg.trusted && (alive && !alive.has(key))) continue;
+      // Hysteria без настоящей проверки не берём
+      if (!cfg.trusted && !alive && o.protocol === "hysteria") continue;
       if (pickedKeys.has(key) || local.some(x => x.key === key)) continue;
       local.push({ o, ms, key });
     }
@@ -598,7 +625,7 @@ async function build(lists, subConfigs) {
     return { ...o, tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}` };
   });
 
-  const autoOutbounds = proxies.slice(0, AUTO_CAP).map((o, i) => ({
+  const autoOutbounds = proxies.filter(o => o.protocol !== "hysteria").slice(0, AUTO_CAP).map((o, i) => ({
     ...JSON.parse(JSON.stringify(o)),
     tag: `${AUTO_PREFIX}${String(i + 1).padStart(2, "0")}`
   }));
@@ -643,6 +670,13 @@ function toVlessLink(o) {
   if (!v || !secret(o)) return null;
   const u = v.users?.[0] || {};
   const ss = o.streamSettings || {};
+  if (o.protocol === "hysteria") {
+    const h = new URLSearchParams({ sni: ss.tlsSettings?.serverName || v.address });
+    if (ss.tlsSettings?.pinnedPeerCertSha256) h.set("pinSHA256", ss.tlsSettings.pinnedPeerCertSha256);
+    const mask = ss.finalmask?.udp?.[0];
+    if (mask) { h.set("obfs", "salamander"); h.set("obfs-password", mask.settings.password); }
+    return `hysteria2://${encodeURIComponent(secret(o))}@${v.address}:${v.port}?${h}#${encodeURIComponent(o.tag || "")}`;
+  }
   if (o.protocol === "shadowsocks") {
     const auth = Buffer.from(`${v.method}:${v.password}`).toString("base64");
     return `ss://${auth}@${v.address}:${v.port}#${encodeURIComponent(o.tag || "")}`;

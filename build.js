@@ -67,16 +67,16 @@ const RAW_NAME = "🎄BerkVPN-RAW🎄";
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 100;
 const AUTO_CAP = 60;
-const MIN_PING_FLOOR = 600;
-const MAX_PING_CEIL = 1000;
+const MIN_PING_FLOOR = 300;
+const MAX_PING_CEIL = 1500;
 const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 80;
-const TLS_TIMEOUT = 5000;
+const TLS_TIMEOUT = 8000;
 
 const REAL_CHECK = true;
 const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
-const REAL_TIMEOUT = 8000;
-const REAL_CONCURRENCY = 20;
+const REAL_TIMEOUT = 5000;
+const REAL_CONCURRENCY = 35;
 const XRAY_VERSION = "v26.11.9";
 
 const AUTO_SEARCH = false;

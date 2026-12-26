@@ -73,7 +73,7 @@ const AUTO_CAP = 60;          // сколько из них участвует �
 const MIN_PING_FLOOR = 600;   // порог пинга никогда не строже этого, мс
 const MAX_PING_CEIL = 1000;   // и никогда не мягче этого, мс
 const PING_MULTIPLIER = 2.2;  // порог = средний пинг списка * это число
-const CONCURRENCY = 80;       // сколько серверов проверять одновременно
+const CONCURRENCY = 30;       // сколько серверов проверять одновременно
 const TLS_TIMEOUT = 5000;     // сколько ждать защищённое соединение, мс
 
 // Настоящая проверка: через каждый сервер открываем тестовую страницу.
@@ -534,7 +534,8 @@ async function build(lists, subConfigs) {
       if (!cfg.trusted && (!Number.isFinite(ms) || ms > maxPing)) continue;
       if (!cfg.trusted && (!Number.isFinite(tms) || tms > TLS_TIMEOUT)) continue;
       if (!cfg.trusted && (alive && !alive.has(key))) continue; // не пустил в интернет
-      if (pickedKeys.has(key)) continue;
+      // не брать повторы, в том числе внутри одного списка
+      if (pickedKeys.has(key) || local.some(x => x.key === key)) continue;
       local.push({ o, ms, key });
     }
     local.sort((a, b) => a.ms - b.ms);

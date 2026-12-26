@@ -39,6 +39,7 @@ const SUBS = [
   { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt", name: "Белые: zieng2 universal", limit: 20 },
   { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_lite.txt", name: "Белые: zieng2 lite", limit: 20 },
   { url: "https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt", name: "Белые: Sabkivpnfree", limit: 30 },
+  { url: "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt", name: "Белые: rjsxrd", limit: 40 },
   // --- ОБЫЧНЫЕ БЛОКИРОВКИ: домашний Wi-Fi ---
   { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt", name: "igareck BLACK mobile", limit: 30 },
   { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt", name: "igareck BLACK", limit: 30 },
@@ -480,8 +481,14 @@ async function build(lists, subConfigs) {
   const pings = await pingInBatches(candidates, MAX_PING_CEIL + 200);
   const tlsOk = await tlsCheckInBatches(candidates);
 
+  // Серверы, проверенные на Mac (на GitHub их не перепроверяем)
+  const trusted = new Set();
+  lists.forEach((list, li) => {
+    if (subConfigs[li].trusted) list.forEach(o => trusted.add(dedupKey(o)));
+  });
+
   // Настоящая проверка тех, кто прошёл пинг и TLS
-  const passed = candidates.filter((o, i) => Number.isFinite(pings[i]) && Number.isFinite(tlsOk[i]));
+  const passed = candidates.filter((o, i) => !trusted.has(dedupKey(o)) && Number.isFinite(pings[i]) && Number.isFinite(tlsOk[i]));
   const alive = REAL_CHECK && passed.length ? await realCheck(passed) : null;
 
   const keyToIdx = new Map();
@@ -498,8 +505,8 @@ async function build(lists, subConfigs) {
   for (let li = 0; li < lists.length; li++) {
     const cfg = subConfigs[li];
     const listSize = lists[li].length;
-    const limit = (cfg.limit !== null && cfg.limit !== undefined)
-      ? cfg.limit
+    const limit = cfg.trusted ? listSize
+      : (cfg.limit !== null && cfg.limit !== undefined) ? cfg.limit
       : limitFor(listSize);
 
     const localPings = [];
@@ -524,9 +531,9 @@ async function build(lists, subConfigs) {
       if (idx === undefined) continue;
       const ms = pings[idx];
       const tms = tlsOk[idx];
-      if (!Number.isFinite(ms) || ms > maxPing) continue;
-      if (!Number.isFinite(tms) || tms > TLS_TIMEOUT) continue;
-      if (alive && !alive.has(key)) continue; // не пустил в интернет
+      if (!cfg.trusted && (!Number.isFinite(ms) || ms > maxPing)) continue;
+      if (!cfg.trusted && (!Number.isFinite(tms) || tms > TLS_TIMEOUT)) continue;
+      if (!cfg.trusted && (alive && !alive.has(key))) continue; // не пустил в интернет
       if (pickedKeys.has(key)) continue;
       local.push({ o, ms, key });
     }
@@ -762,7 +769,8 @@ async function main() {
         console.log(`Подмешано серверов из ${LOCAL_EXTRA}: ${extra.length}`);
         // unshift = поставить в начало очереди
         cleanLists.unshift(extra);
-        cleanConfigs.unshift({ name: "Проверено на Mac", limit: 60, minPing: 0, maxPing: 1500 });
+        // trusted = уже проверены на Mac: берём все и заново не проверяем
+        cleanConfigs.unshift({ name: "Проверено на Mac", trusted: true });
       }
     }
   }

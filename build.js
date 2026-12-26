@@ -49,6 +49,12 @@ const SUBS = [
   { url: "https://pozor.bond/sub/bf49b9e66c5d4edc8486", name: "Pozor bf49", limit: 15 },
   { url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt", name: "VlessForu", limit: 15 },
   { url: "https://sub.my-vpn.click/subscriptions/9yUzAsuAH535uk2DSFHSlg.txt", name: "My-VPN Click", limit: 20 },
+  // --- НОВЫЕ СВЕЖИЕ ИСТОЧНИКИ (активно обновляются) ---
+  { url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt", name: "Roosterkid Raw", limit: 30 },
+  { url: "https://raw.githubusercontent.com/Mohammadgb0078/IRV2ray/main/vless.txt", name: "IRV2ray VLESS", limit: 25 },
+  { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 25 },
+  { url: "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt", name: "Au1rxx Free VPN", limit: 30 },
+  { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 20 },
 ];
 
 const RAW_LINKS = [];

@@ -54,7 +54,7 @@ const SUBS = [
   { url: "https://raw.githubusercontent.com/Mohammadgb0078/IRV2ray/main/vless.txt", name: "IRV2ray VLESS", limit: 25 },
   { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 25 },
   { url: "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt", name: "Au1rxx Free VPN", limit: 30 },
-  { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 20 },
+  // (ссылка не работает, отключена) { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 20 },
 ];
 
 const RAW_LINKS = [];
@@ -67,16 +67,16 @@ const RAW_NAME = "🎄BerkVPN-RAW🎄";
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 100;
 const AUTO_CAP = 60;
-const MIN_PING_FLOOR = 200;
-const MAX_PING_CEIL = 600;
+const MIN_PING_FLOOR = 600;
+const MAX_PING_CEIL = 1000;
 const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 80;
-const TLS_TIMEOUT = 4000;
+const TLS_TIMEOUT = 5000;
 
 const REAL_CHECK = true;
 const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
-const REAL_TIMEOUT = 4000;
-const REAL_CONCURRENCY = 100;
+const REAL_TIMEOUT = 8000;
+const REAL_CONCURRENCY = 20;
 const XRAY_VERSION = "v26.11.9";
 
 const AUTO_SEARCH = false;
@@ -165,25 +165,28 @@ function isRussianServer(o) {
   const tag = o.tag || "";
   if (tag.includes("🇷🇺")) return true;
   if (/(^|[^a-z])(ru|rus|russia|russian|рф|россия)([^a-z]|$)/i.test(tag)) return true;
-  const host = (o.settings?.vnext?.[0]?.address || "").toLowerCase();
+  const host = (server(o)?.address || "").toLowerCase();
   if (host.endsWith(".ru") || host.includes(".ru.")) return true;
   return false;
 }
 
+// Какие протоколы берём
+const PROTOCOLS = ["vless", "vmess", "trojan", "shadowsocks"];
+// Адрес и порт лежат в разных местах в зависимости от протокола
+const server = (o) => o?.settings?.vnext?.[0] || o?.settings?.servers?.[0];
+// "Ключ доступа": id или пароль
+const secret = (o) => server(o)?.users?.[0]?.id || server(o)?.password;
+
 function isValidVless(o) {
-  const v = o?.settings?.vnext?.[0];
-  const u = v?.users?.[0];
-  if (!v || !u) return false;
-  if (!v.address || !v.port) return false;
-  if (!u.id) return false;
-  return true;
+  const v = server(o);
+  return Boolean(v && v.address && v.port && secret(o));
 }
 
 function safe(s) {
   try { return decodeURIComponent(s); } catch (e) { return s; }
 }
 
-function fromLink(link) {
+function fromVless(link) {
   const raw = link.trim();
   if (!raw || raw.startsWith("#")) return null;
   const m = raw.match(/^vless:\/\/([^@]+)@(\[[^\]]+\]|[^:/?#]+):(\d+)(?:\?([^#]*))?(?:#(.*))?$/);
@@ -232,6 +235,85 @@ function fromLink(link) {
   };
 }
 
+// base64 -> текст
+const b64 = (t) => Buffer.from(t, "base64").toString("utf8");
+
+// Настройки транспорта и шифрования для vmess и trojan
+function streamOf(netw, sec, host, q) {
+  if (netw === "raw" || !netw) netw = "tcp";
+  if (!["tcp", "ws", "grpc", "xhttp"].includes(netw)) return null;
+  const ss = { network: netw, security: sec };
+  if (sec === "tls" || sec === "reality") {
+    const t = { serverName: q.sni || q.host || host, fingerprint: q.fp || "chrome" };
+    if (sec === "reality") {
+      if (!q.pbk) return null;
+      Object.assign(t, { publicKey: q.pbk, shortId: q.sid || "" });
+    } else if (q.alpn) t.alpn = q.alpn.split(",");
+    ss[sec + "Settings"] = t;
+  }
+  if (netw === "grpc") ss.grpcSettings = { serviceName: q.serviceName || "" };
+  if (netw === "ws" || netw === "xhttp") ss[netw + "Settings"] = { path: q.path || "/", host: q.host || "" };
+  return ss;
+}
+
+// trojan://пароль@адрес:порт?параметры#имя
+function fromTrojan(link) {
+  const u = new URL(link);
+  const q = Object.fromEntries(u.searchParams);
+  const host = u.hostname.replace(/\[|\]/g, "");
+  const ss = streamOf(q.type, q.security || "tls", host, q);
+  if (!ss || ss.security === "none") return null;
+  return {
+    protocol: "trojan", tag: safe(u.hash.slice(1)), streamSettings: ss,
+    settings: { servers: [{ address: host, port: Number(u.port), password: safe(u.username) }] }
+  };
+}
+
+// vmess://base64 с описанием сервера внутри
+function fromVmess(link) {
+  const j = JSON.parse(b64(link.slice(8)));
+  const q = { sni: j.sni, host: j.host, path: j.path, fp: j.fp, alpn: j.alpn, serviceName: j.path };
+  const ss = streamOf(j.net, j.tls === "tls" ? "tls" : "none", j.add, q);
+  if (!ss) return null;
+  return {
+    protocol: "vmess", tag: j.ps || "", streamSettings: ss,
+    settings: { vnext: [{ address: j.add, port: Number(j.port),
+      users: [{ id: j.id, alterId: Number(j.aid) || 0, security: j.scy || "auto" }] }] }
+  };
+}
+
+// ss://... (Shadowsocks), только современные шифры и без плагинов
+function fromShadowsocks(link) {
+  const [main, name = ""] = link.slice(5).split("#");
+  if (main.includes("plugin=")) return null;
+  let body = main.split("?")[0].replace(/\/$/, "");
+  if (!body.includes("@")) body = b64(body);
+  const at = body.lastIndexOf("@");
+  let user = body.slice(0, at);
+  if (!user.includes(":")) user = b64(safe(user));
+  const i = user.indexOf(":");
+  const method = user.slice(0, i), password = safe(user.slice(i + 1));
+  const hp = body.slice(at + 1).match(/^(\[[^\]]+\]|[^:]+):(\d+)$/);
+  const ok = /^(aes-(128|256)-gcm|(x)?chacha20(-ietf)?-poly1305|2022-blake3-.+)$/.test(method);
+  if (!hp || !ok || !password) return null;
+  return {
+    protocol: "shadowsocks", tag: safe(name), streamSettings: { network: "tcp", security: "none" },
+    settings: { servers: [{ address: hp[1].replace(/\[|\]/g, ""), port: Number(hp[2]), method, password }] }
+  };
+}
+
+// Определяет протокол по началу ссылки; битую ссылку пропускает
+function fromLink(link) {
+  const l = link.trim();
+  try {
+    if (l.startsWith("vless://")) return fromVless(l);
+    if (l.startsWith("trojan://")) return fromTrojan(l);
+    if (l.startsWith("vmess://")) return fromVmess(l);
+    if (l.startsWith("ss://")) return fromShadowsocks(l);
+  } catch (e) { /* битая ссылка */ }
+  return null;
+}
+
 function parse(text, decode) {
   text = text.trim();
   if (!text) return [];
@@ -240,7 +322,7 @@ function parse(text, decode) {
       const data = JSON.parse(text);
       const arr = Array.isArray(data) ? data : [data];
       return arr.flatMap(c => (c.outbounds || [])
-        .filter(o => o.protocol === "vless")
+        .filter(o => PROTOCOLS.includes(o.protocol))
         .map(o => c.remarks ? { ...o, tag: c.remarks } : o));
     } catch (e) {
       return [];
@@ -251,16 +333,15 @@ function parse(text, decode) {
 }
 
 function getHostPort(o) {
-  const v = o.settings?.vnext?.[0];
+  const v = server(o);
   if (v) return { host: v.address, port: v.port };
   return null;
 }
 
 function dedupKey(o) {
-  const v = o.settings?.vnext?.[0];
-  const u = v?.users?.[0];
-  if (!v || !u) return null;
-  return `${v.address}:${v.port}:${u.id}`;
+  const v = server(o);
+  if (!v || !secret(o)) return null;
+  return `${v.address}:${v.port}:${secret(o)}`;
 }
 
 function tcpPing(host, port, timeout) {
@@ -558,12 +639,26 @@ async function build(lists, subConfigs) {
 }
 
 function toVlessLink(o) {
-  const v = o.settings?.vnext?.[0];
-  const u = v?.users?.[0];
-  if (!v || !u) return null;
+  const v = server(o);
+  if (!v || !secret(o)) return null;
+  const u = v.users?.[0] || {};
   const ss = o.streamSettings || {};
+  if (o.protocol === "shadowsocks") {
+    const auth = Buffer.from(`${v.method}:${v.password}`).toString("base64");
+    return `ss://${auth}@${v.address}:${v.port}#${encodeURIComponent(o.tag || "")}`;
+  }
+  if (o.protocol === "vmess") {
+    const net_ = ss.wsSettings || ss.xhttpSettings || {};
+    const t = ss.tlsSettings || {};
+    return "vmess://" + Buffer.from(JSON.stringify({
+      v: "2", ps: o.tag || "", add: v.address, port: String(v.port), id: u.id,
+      aid: String(u.alterId || 0), scy: u.security || "auto", net: ss.network,
+      tls: ss.security === "tls" ? "tls" : "", sni: t.serverName || "", fp: t.fingerprint || "",
+      host: net_.host || "", path: ss.grpcSettings?.serviceName || net_.path || ""
+    })).toString("base64");
+  }
   const q = [];
-  q.push(`encryption=${encodeURIComponent(u.encryption || "none")}`);
+  if (o.protocol === "vless") q.push(`encryption=${encodeURIComponent(u.encryption || "none")}`);
   if (u.flow) q.push(`flow=${encodeURIComponent(u.flow)}`);
   q.push(`security=${encodeURIComponent(ss.security || "none")}`);
   q.push(`type=${encodeURIComponent(ss.network || "tcp")}`);
@@ -589,7 +684,7 @@ function toVlessLink(o) {
     if (ss.xhttpSettings.mode) q.push(`mode=${encodeURIComponent(ss.xhttpSettings.mode)}`);
   }
   const name = encodeURIComponent(o.tag || "");
-  return `vless://${u.id}@${v.address}:${v.port}?${q.join("&")}#${name}`;
+  return `${o.protocol}://${encodeURIComponent(secret(o))}@${v.address}:${v.port}?${q.join("&")}#${name}`;
 }
 
 function getUrl(url, redirectsLeft) {
@@ -640,7 +735,7 @@ function readOutboundsFromFile(file) {
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
     const arr = Array.isArray(data) ? data : [data];
     return arr.flatMap(c => c.outbounds || [c])
-      .filter(o => o.protocol === "vless" && !(o.tag || "").startsWith(AUTO_PREFIX));
+      .filter(o => PROTOCOLS.includes(o.protocol) && !(o.tag || "").startsWith(AUTO_PREFIX));
   } catch (e) {
     console.log("Не удалось прочитать", file, e.message);
     return [];

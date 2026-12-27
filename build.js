@@ -42,7 +42,6 @@ const SUBS = [
   // --- ДОПОЛНИТЕЛЬНЫЕ ИСТОЧНИКИ ---
   { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt", name: "Splate vless", limit: 15 },
   { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt", name: "Splate only_vless", limit: 15 },
-  { url: "https://raw.githack.com/luxxuria/harvester/main/ping_tested.txt", name: "Harvester", limit: 15 },
   { url: "https://pozor.bond/sub/unlisted-vpn-free", name: "Pozor Unlisted", limit: 15 },
   { url: "https://pozor.bond/sub/8ka8lwpfuf8r", name: "Pozor 8ka8", limit: 15 },
   { url: "https://pozor.bond/sub/9jbdqalc2ut9", name: "Pozor 9jbd", limit: 15 },
@@ -50,8 +49,6 @@ const SUBS = [
   { url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt", name: "VlessForu", limit: 15 },
   { url: "https://sub.my-vpn.click/subscriptions/9yUzAsuAH535uk2DSFHSlg.txt", name: "My-VPN Click", limit: 20 },
   { url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/main/happ.txt?utm_source=chatgpt.com", name: "novavpnfree", limit: 20 },
-  { url: "https://walide.ru/exec?url=http%3A%2F%2F144.31.5.17%3A5051%2Fecnnqn%2Fsub%2Fb0FtQ3MyLDE3OTgzMDQ5OTIo7J6e6L4Qw", name: "walide.ru", limit: 20 },
-  { url: "https://subrostunnel.vercel.app/gen.txt", name: "subrostunnel.vercel.app", limit: 20 },
   { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/3.txt", name: "ZikkO-Vpn3", limit: 20 },
   { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt", name: "ZikkO-Vpn4", limit: 20 },
   { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/2.txt", name: "ZikkO-Vpn2", limit: 20 },
@@ -78,9 +75,9 @@ const SERVER_NAME = "🦅BerkVPN🦅";
 const RAW_NAME = "🎄BerkVPN-RAW🎄";
 // Отсев "пустышек"
 const MIN_SERVER_PING = 100;            // пинг с Mac меньше этого = не берём, мс (0 = выключить)
-const SKIP_PROTOCOLS = ["shadowsocks"]; // эти протоколы не берём вообще ([] = брать все)
+const SKIP_PROTOCOLS = []; // эти протоколы не берём вообще ([] = брать все)
 const AUTO_PREFIX = "АВТО";
-const TOTAL_CAP = 100;
+const TOTAL_CAP = 50;
 const AUTO_CAP = 60;
 const MIN_PING_FLOOR = 300;
 const MAX_PING_CEIL = 1500;

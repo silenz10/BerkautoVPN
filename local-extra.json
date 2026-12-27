@@ -1,7 +1,58 @@
 [
   {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 01 🇧🇪",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.232.182.180",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 01 🇫🇮",
+    "tag": "🦅BerkVPN🦅 | 02 🇸🇪",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "22c463t.se4.velloran.shop",
+        "fingerprint": "firefox",
+        "publicKey": "NaLAisz_Ors9yE4swv3u3fDbhzNPJ2x77MHnIEJhSlM",
+        "shortId": "58bc94bb7f0aa13e"
+      },
+      "xhttpSettings": {
+        "path": "/",
+        "host": "22c463t.se4.velloran.shop",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "136.234.9.13",
+          "port": 55417,
+          "users": [
+            {
+              "id": "f6d5bdcb-26c2-4525-9027-213dbbe2705d",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 03 🇫🇮",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -29,8 +80,523 @@
     }
   },
   {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 04 🇫🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "95.215.201.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 05 🇨🇿",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.86.48.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 02 🇩🇰",
+    "tag": "🦅BerkVPN🦅 | 06 🇩🇪",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "13.143.137.83",
+        "fingerprint": "edge",
+        "publicKey": "Zl0QDdEV_vEzfFQMYD5tADiY5T16C09vLk8TAira8wU",
+        "shortId": "8d499825cfd1bfe3"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "194.113.35.158",
+          "port": 13443,
+          "users": [
+            {
+              "id": "f1e21efd-3942-4e90-bdac-157b373adc01",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 07 🇬🇧",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "185.116.173.18",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 08 🇪🇺",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.90",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 09 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 10 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.45",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 11 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.36",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 12 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.27",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 13 🇳🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "202.50.253.92",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 14 🇬🇧",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "82.110.60.36",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 15 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "157.254.25.18",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 16 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "188.208.49.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 17",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "68.67.199.198",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 18 🇨🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.232.182.99",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 19 🇨🇳",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "157.254.25.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 20 🇳🇴",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.249.164.54",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 21 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "68.67.199.72",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 22 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "185.215.133.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 23 🇧🇦",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.129.133.209",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 24 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "185.116.173.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 25",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.117",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 26 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.144",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 27",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "217.119.143.11",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 28 🇻🇳",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 29 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "172.252.128.45",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 30 🇧🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.54",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 31 🇦🇪",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "151.244.213.63",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 32 🇩🇰",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -53,6 +619,147 @@
               "flow": "xtls-rprx-vision"
             }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 33 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.232.182.72",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 34 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "172.252.128.36",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 35 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.99",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 36 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "45.43.206.135",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 37 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.232.201.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 38 🇳🇱",
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "nl-03.cxdx.ru",
+        "fingerprint": "firefox",
+        "publicKey": "p2RnyGzjMmZSM2TtVnlXQKNb1twbX-L80lBYc2nNJlM",
+        "shortId": "d02500291954a576"
+      },
+      "xhttpSettings": {
+        "path": "/xhttppath/",
+        "host": "nls-02.cxdx.ru",
+        "mode": "auto"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "94.249.225.126",
+          "port": 8443,
+          "users": [
+            {
+              "id": "0658574f-ae36-4b4f-8adc-36d673d81bde",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "shadowsocks",
+    "tag": "🦅BerkVPN🦅 | 39 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "none"
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "173.249.164.9",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
         }
       ]
     }

@@ -76,6 +76,9 @@ const RAW_LINKS = [];
 // ============================================================
 const SERVER_NAME = "🦅BerkVPN🦅";
 const RAW_NAME = "🎄BerkVPN-RAW🎄";
+// Отсев "пустышек"
+const MIN_SERVER_PING = 100;            // пинг с Mac меньше этого = не берём, мс (0 = выключить)
+const SKIP_PROTOCOLS = ["shadowsocks"]; // эти протоколы не берём вообще ([] = брать все)
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 100;
 const AUTO_CAP = 60;
@@ -613,6 +616,9 @@ async function build(lists, subConfigs) {
       if (idx === undefined) continue;
       const ms = pings[idx];
       const tms = tlsOk[idx];
+      if (SKIP_PROTOCOLS.includes(o.protocol)) continue;
+      // только на Mac: пинг из GitHub не похож на твой
+      if (IS_LOCAL && ms < MIN_SERVER_PING) continue;
       if (!cfg.trusted && (!Number.isFinite(ms) || ms > maxPing)) continue;
       if (!cfg.trusted && (!Number.isFinite(tms) || tms > TLS_TIMEOUT)) continue;
       if (!cfg.trusted && (alive && !alive.has(key))) continue;

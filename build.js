@@ -75,6 +75,7 @@ const TLS_TIMEOUT = 8000;
 
 const REAL_CHECK = true;
 const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
+const REAL_MAX_PING_CEIL = 1500;    // медленнее этого через сервер = не берём, мс
 const REAL_TIMEOUT = 5000;
 const REAL_CONCURRENCY = 35;
 const XRAY_VERSION = "v26.11.9";
@@ -479,13 +480,14 @@ async function waitPort(port) {
 
 function requestViaProxy(port) {
   return new Promise((resolve) => {
+    const start = Date.now(); // засекаем время
     const req = http.request({
       host: "127.0.0.1", port, path: TEST_URL,
       headers: { Host: new URL(TEST_URL).host }
-    }, (res) => { res.resume(); finish(res.statusCode === 204); });
-    const timer = setTimeout(() => finish(false), REAL_TIMEOUT);
-    function finish(ok) { clearTimeout(timer); req.destroy(); resolve(ok); }
-    req.on("error", () => finish(false));
+    }, (res) => { res.resume(); finish(res.statusCode === 204 ? Date.now() - start : Infinity); });
+    const timer = setTimeout(() => finish(Infinity), REAL_TIMEOUT);
+    function finish(ms) { clearTimeout(timer); req.destroy(); resolve(ms); }
+    req.on("error", () => finish(Infinity));
     req.end();
   });
 }
@@ -501,7 +503,7 @@ async function checkOne(xray, o, port) {
   child.stdin.on("error", () => {});
   child.stdin.end(JSON.stringify(config));
   try {
-    return (await waitPort(port)) && (await requestViaProxy(port));
+    return (await waitPort(port)) ? await requestViaProxy(port) : Infinity;
   } finally {
     child.kill("SIGKILL");
     await closed;
@@ -512,12 +514,13 @@ async function realCheck(items) {
   const xray = ensureXray();
   if (!xray) return null;
   console.log("Настоящая проверка серверов:", items.length, "(несколько минут)");
-  const alive = new Set();
+  const alive = new Map(); // сервер -> время ответа через него, мс
   let idx = 0, done = 0;
   async function worker(n) {
     while (idx < items.length) {
       const o = items[idx++];
-      if (await checkOne(xray, o, 21000 + n)) alive.add(dedupKey(o));
+      const ms = await checkOne(xray, o, 21000 + n);
+      if (ms <= REAL_MAX_PING_CEIL) alive.set(dedupKey(o), ms);
       if (++done % 50 === 0 || done === items.length) {
         console.log(`проверено ${done}/${items.length}, живых ${alive.size}`);
       }
@@ -604,7 +607,8 @@ async function build(lists, subConfigs) {
       // Hysteria без настоящей проверки не берём
       if (!cfg.trusted && !alive && o.protocol === "hysteria") continue;
       if (pickedKeys.has(key) || local.some(x => x.key === key)) continue;
-      local.push({ o, ms, key });
+      // сортируем по времени через сервер, если оно измерено
+      local.push({ o, ms: alive?.get(key) ?? ms, key });
     }
 
     local.sort((a, b) => a.ms - b.ms);

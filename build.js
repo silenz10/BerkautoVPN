@@ -77,7 +77,7 @@ const RAW_NAME = "🎄BerkVPN-RAW🎄";
 const MIN_SERVER_PING = 100;            // пинг с Mac меньше этого = не берём, мс (0 = выключить)
 const SKIP_PROTOCOLS = []; // эти протоколы не берём вообще ([] = брать все)
 const AUTO_PREFIX = "АВТО";
-const TOTAL_CAP = 50;
+const TOTAL_CAP = 75;
 const AUTO_CAP = 60;
 const MIN_PING_FLOOR = 300;
 const MAX_PING_CEIL = 1500;

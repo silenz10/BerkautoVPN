@@ -79,15 +79,15 @@ const SKIP_PROTOCOLS = []; // эти протоколы не берём вооб
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 75;
 const AUTO_CAP = 60;
-const MIN_PING_FLOOR = 300;
-const MAX_PING_CEIL = 1500;
+const MIN_PING_FLOOR = 100;
+const MAX_PING_CEIL = 2000;
 const PING_MULTIPLIER = 2.2;
-const CONCURRENCY = 80;
+const CONCURRENCY = 35;
 const TLS_TIMEOUT = 8000;
 
 const REAL_CHECK = true;
 const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
-const REAL_MAX_PING_CEIL = 1500;    // медленнее этого через сервер = не берём, мс
+const REAL_MAX_PING_CEIL = 2000;    // медленнее этого через сервер = не берём, мс
 const REAL_TIMEOUT = 5000;
 const REAL_CONCURRENCY = 35;
 const XRAY_VERSION = "v26.11.9";

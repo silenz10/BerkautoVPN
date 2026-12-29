@@ -30,26 +30,26 @@ const LOCAL_EXTRA = "local-extra.json";
 const SUBS = [
   // --- БЕЛЫЕ СПИСКИ ---
   { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt", name: "Белые: igareck mobile", limit: 20 },
-  { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt", name: "Белые: zieng2 universal", limit: 20 },
-  { url: "https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt", name: "Белые: Sabkivpnfree", limit: 30 },
+  { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt", name: "Белые: zieng2 universal", limit: 40 },
+  { url: "https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt", name: "Белые: Sabkivpnfree", limit: 40 },
   { url: "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt", name: "Белые: rjsxrd", limit: 40 },
   // --- ОБЫЧНЫЕ БЛОКИРОВКИ ---
-  { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt", name: "igareck BLACK mobile", limit: 30 },
-  { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt", name: "igareck BLACK", limit: 30 },
-  { url: "https://raw.githubusercontent.com/indelingDanil/MyAppVPN-subs/output/reality.txt", name: "MyAppVPN reality", limit: 20 },
+  { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt", name: "igareck BLACK mobile", limit: 40 },
+  { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt", name: "igareck BLACK", limit: 40 },
+  { url: "https://raw.githubusercontent.com/indelingDanil/MyAppVPN-subs/output/reality.txt", name: "MyAppVPN reality", limit: 40 },
   // --- ДОПОЛНИТЕЛЬНЫЕ ИСТОЧНИКИ ---
-  { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt", name: "Splate vless", limit: 15 },
-  { url: "https://pozor.bond/sub/8ka8lwpfuf8r", name: "Pozor 8ka8", limit: 15 },
-  { url: "https://sub.my-vpn.click/subscriptions/9yUzAsuAH535uk2DSFHSlg.txt", name: "My-VPN Click", limit: 20 },
-  { url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/main/happ.txt?utm_source=chatgpt.com", name: "novavpnfree", limit: 20 },
-  { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt", name: "morpheusadam", limit: 20 },
-  { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt", name: "morpheusadam-lite", limit: 20 },
-  { url: "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub2_base64.txt", name: "AriyanMLZM", limit: 20 },
-  { url: "https://github.com/Mehinator/Derafsh/raw/refs/heads/main/derafsh_sub.txt", name: "Mehinator", limit: 20 },
+  { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt", name: "Splate vless", limit: 40 },
+  { url: "https://pozor.bond/sub/8ka8lwpfuf8r", name: "Pozor 8ka8", limit: 40 },
+  { url: "https://sub.my-vpn.click/subscriptions/9yUzAsuAH535uk2DSFHSlg.txt", name: "My-VPN Click", limit: 40 },
+  { url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/main/happ.txt?utm_source=chatgpt.com", name: "novavpnfree", limit: 40 },
+  { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt", name: "morpheusadam", limit: 40 },
+  { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt", name: "morpheusadam-lite", limit: 40 },
+  { url: "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub2_base64.txt", name: "AriyanMLZM", limit: 40 },
+  { url: "https://github.com/Mehinator/Derafsh/raw/refs/heads/main/derafsh_sub.txt", name: "Mehinator", limit: 40 },
   // --- НОВЫЕ СВЕЖИЕ ИСТОЧНИКИ (активно обновляются) ---
-  { url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt", name: "Roosterkid Raw", limit: 30 },
-  { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 25 },
-  // (ссылка не работает, отключена) { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 20 },
+  { url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt", name: "Roosterkid Raw", limit: 40 },
+  { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 40 },
+  // (ссылка не работает, отключена) { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 40 },
   // Удалённые 2026-12-29 подписки (0 живых или 0 уникальных): см. subs.txt
 ];
 
@@ -62,11 +62,11 @@ const SERVER_NAME = "🦅BerkVPN🦅";
 const RAW_NAME = "🎄BerkVPN-RAW🎄";
 // Отсев "пустышек"
 const MIN_SERVER_PING = 0;              // пинг с Mac меньше этого = не берём, мс (0 = выключить)
-const SKIP_PROTOCOLS = ["shadowsocks"]; // эти протоколы не берём вообще ([] = брать все)
+const SKIP_PROTOCOLS = ["shadowsocks", "ss", "ssr", "shadowsocksr"]; // эти протоколы не берём вообще ([] = брать все)
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 75;
 const AUTO_CAP = 60;
-const MIN_PING_FLOOR = 300;
+const MIN_PING_FLOOR = 600;
 const MAX_PING_CEIL = 2000;
 const PING_MULTIPLIER = 2.2;
 const CONCURRENCY = 35;

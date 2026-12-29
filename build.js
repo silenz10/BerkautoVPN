@@ -74,9 +74,9 @@ const TLS_TIMEOUT = 8000;
 
 const REAL_CHECK = true;
 const TEST_URL = process.env.TEST_URL || "http://www.gstatic.com/generate_204";
-const REAL_MAX_PING_CEIL = 2000;    // медленнее этого через сервер = не берём, мс
-const REAL_TIMEOUT = 5000;
-const REAL_CONCURRENCY = 35;
+const REAL_TIMEOUT = 8000;       // было 5000
+const REAL_CONCURRENCY = 20;     // было 35 — меньше параллелизма, стабильнее
+const REAL_MAX_PING_CEIL = 3000; // было 2000 — мягче
 const XRAY_VERSION = "v26.11.9";
 
 const AUTO_SEARCH = false;

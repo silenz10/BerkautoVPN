@@ -30,9 +30,7 @@ const LOCAL_EXTRA = "local-extra.json";
 const SUBS = [
   // --- БЕЛЫЕ СПИСКИ ---
   { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt", name: "Белые: igareck mobile", limit: 20 },
-  { url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt", name: "Белые: igareck CIDR", limit: 20 },
   { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt", name: "Белые: zieng2 universal", limit: 20 },
-  { url: "https://raw.githubusercontent.com/zieng2/wl/main/vless_lite.txt", name: "Белые: zieng2 lite", limit: 20 },
   { url: "https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt", name: "Белые: Sabkivpnfree", limit: 30 },
   { url: "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-all.txt", name: "Белые: rjsxrd", limit: 40 },
   // --- ОБЫЧНЫЕ БЛОКИРОВКИ ---
@@ -41,29 +39,18 @@ const SUBS = [
   { url: "https://raw.githubusercontent.com/indelingDanil/MyAppVPN-subs/output/reality.txt", name: "MyAppVPN reality", limit: 20 },
   // --- ДОПОЛНИТЕЛЬНЫЕ ИСТОЧНИКИ ---
   { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt", name: "Splate vless", limit: 15 },
-  { url: "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt", name: "Splate only_vless", limit: 15 },
-  { url: "https://pozor.bond/sub/unlisted-vpn-free", name: "Pozor Unlisted", limit: 15 },
   { url: "https://pozor.bond/sub/8ka8lwpfuf8r", name: "Pozor 8ka8", limit: 15 },
-  { url: "https://pozor.bond/sub/9jbdqalc2ut9", name: "Pozor 9jbd", limit: 15 },
-  { url: "https://pozor.bond/sub/bf49b9e66c5d4edc8486", name: "Pozor bf49", limit: 15 },
-  { url: "https://sub.vlessfo.ru/vlessforu/working_configs.txt", name: "VlessForu", limit: 15 },
   { url: "https://sub.my-vpn.click/subscriptions/9yUzAsuAH535uk2DSFHSlg.txt", name: "My-VPN Click", limit: 20 },
   { url: "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/main/happ.txt?utm_source=chatgpt.com", name: "novavpnfree", limit: 20 },
-  { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/3.txt", name: "ZikkO-Vpn3", limit: 20 },
-  { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/4.txt", name: "ZikkO-Vpn4", limit: 20 },
-  { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/2.txt", name: "ZikkO-Vpn2", limit: 20 },
-  { url: "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/1.txt", name: "ZikkO-Vpn1", limit: 20 },
   { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/top.txt", name: "morpheusadam", limit: 20 },
   { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified-lite.txt", name: "morpheusadam-lite", limit: 20 },
-  { url: "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt", name: "morpheusadam-lite1", limit: 20 },
   { url: "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub2_base64.txt", name: "AriyanMLZM", limit: 20 },
   { url: "https://github.com/Mehinator/Derafsh/raw/refs/heads/main/derafsh_sub.txt", name: "Mehinator", limit: 20 },
   // --- НОВЫЕ СВЕЖИЕ ИСТОЧНИКИ (активно обновляются) ---
   { url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt", name: "Roosterkid Raw", limit: 30 },
-  { url: "https://raw.githubusercontent.com/Mohammadgb0078/IRV2ray/main/vless.txt", name: "IRV2ray VLESS", limit: 25 },
   { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 25 },
-  { url: "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt", name: "Au1rxx Free VPN", limit: 30 },
   // (ссылка не работает, отключена) { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 20 },
+  // Удалённые 2026-12-29 подписки (0 живых или 0 уникальных): см. subs.txt
 ];
 
 const RAW_LINKS = [];
@@ -74,8 +61,8 @@ const RAW_LINKS = [];
 const SERVER_NAME = "🦅BerkVPN🦅";
 const RAW_NAME = "🎄BerkVPN-RAW🎄";
 // Отсев "пустышек"
-const MIN_SERVER_PING = 100;            // пинг с Mac меньше этого = не берём, мс (0 = выключить)
-const SKIP_PROTOCOLS = []; // эти протоколы не берём вообще ([] = брать все)
+const MIN_SERVER_PING = 0;              // пинг с Mac меньше этого = не берём, мс (0 = выключить)
+const SKIP_PROTOCOLS = ["shadowsocks"]; // эти протоколы не берём вообще ([] = брать все)
 const AUTO_PREFIX = "АВТО";
 const TOTAL_CAP = 75;
 const AUTO_CAP = 60;

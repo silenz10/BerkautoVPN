@@ -48,7 +48,7 @@ const SUBS = [
   { url: "https://github.com/Mehinator/Derafsh/raw/refs/heads/main/derafsh_sub.txt", name: "Mehinator", limit: 40 },
   // --- НОВЫЕ СВЕЖИЕ ИСТОЧНИКИ (активно обновляются) ---
   { url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt", name: "Roosterkid Raw", limit: 40 },
-  { url: "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt", name: "MatinGhanbari All", limit: 40 },
+  { url: "https://sub.labile.cc/6a18e637f91648beadd76c8f78ef1f30/download/stable?target=v2ray", name: "labile All", limit: 40, trusted: true },
   // (ссылка не работает, отключена) { url: "https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt", name: "Epodonios Base64", limit: 40 },
   // Удалённые 2026-12-29 подписки (0 живых или 0 уникальных): см. subs.txt
 ];
@@ -537,12 +537,19 @@ function inbounds() {
 }
 
 async function build(lists, subConfigs) {
+  const trustedIdx = new Set();
+  subConfigs.forEach((c, i) => { if (c && c.trusted) trustedIdx.add(i); });
+
   const seen = new Set(), candidates = [];
-  for (const list of lists) {
-    for (const o of list) {
+  for (let li = 0; li < lists.length; li++) {
+    const isTrusted = trustedIdx.has(li);
+    for (const o of lists[li]) {
       const key = dedupKey(o);
-      if (!key || seen.has(key) || isRussianServer(o) || !isValidVless(o)) continue;
-      if (!extractFlag(o.tag || "")) continue;
+      if (!key || seen.has(key) || !isValidVless(o)) continue;
+      if (!isTrusted) {
+        if (isRussianServer(o)) continue;
+        if (!extractFlag(o.tag || "")) continue;
+      }
       seen.add(key);
       candidates.push(o);
     }
@@ -554,7 +561,7 @@ async function build(lists, subConfigs) {
 
   const trusted = new Set();
   lists.forEach((list, li) => {
-    if (subConfigs[li].trusted) list.forEach(o => trusted.add(dedupKey(o)));
+    if (subConfigs[li] && subConfigs[li].trusted) list.forEach(o => trusted.add(dedupKey(o)));
   });
 
   const passed = candidates.filter((o, i) => !trusted.has(dedupKey(o)) && Number.isFinite(pings[i]) && Number.isFinite(tlsOk[i]));
@@ -570,7 +577,12 @@ async function build(lists, subConfigs) {
   const pickedKeys = new Set();
   const report = [];
 
-  for (let li = 0; li < lists.length; li++) {
+  // Сначала trusted-подписки, чтобы TOTAL_CAP их не обрезал
+  const order = [];
+  for (let li = 0; li < lists.length; li++) if (trustedIdx.has(li)) order.push(li);
+  for (let li = 0; li < lists.length; li++) if (!trustedIdx.has(li)) order.push(li);
+
+  for (const li of order) {
     const cfg = subConfigs[li];
     const listSize = lists[li].length;
     const limit = cfg.trusted ? listSize
@@ -600,7 +612,7 @@ async function build(lists, subConfigs) {
       if (idx === undefined) continue;
       const ms = pings[idx];
       const tms = tlsOk[idx];
-      if (SKIP_PROTOCOLS.includes(o.protocol)) continue;
+      if (!cfg.trusted && SKIP_PROTOCOLS.includes(o.protocol)) continue;
       // только на Mac: пинг из GitHub не похож на твой
       if (IS_LOCAL && ms < MIN_SERVER_PING) continue;
       if (!cfg.trusted && (!Number.isFinite(ms) || ms > maxPing)) continue;
@@ -623,9 +635,16 @@ async function build(lists, subConfigs) {
   }
 
   if (!picked.length) return { profiles: null, report };
-  if (picked.length > TOTAL_CAP) picked.length = TOTAL_CAP;
 
-  const proxies = picked.map((o, i) => {
+  // TOTAL_CAP применяем только к не-trusted части
+  const trustedPicked = picked.filter(o => trusted.has(dedupKey(o)));
+  const nonTrustedPicked = picked.filter(o => !trusted.has(dedupKey(o)));
+  const capLeft = Math.max(0, TOTAL_CAP - trustedPicked.length);
+  const finalPicked = trustedPicked.concat(nonTrustedPicked.slice(0, capLeft));
+
+  if (!finalPicked.length) return { profiles: null, report };
+
+  const proxies = finalPicked.map((o, i) => {
     const flag = extractFlag(o.tag || "");
     const num = String(i + 1).padStart(2, "0");
     return { ...o, tag: `${SERVER_NAME} | ${num}${flag ? " " + flag : ""}` };
@@ -669,245 +688,4 @@ async function build(lists, subConfigs) {
   }));
 
   return { profiles: [autoProfile].concat(singleProfiles), report };
-}
-
-function toVlessLink(o) {
-  const v = server(o);
-  if (!v || !secret(o)) return null;
-  const u = v.users?.[0] || {};
-  const ss = o.streamSettings || {};
-  if (o.protocol === "hysteria") {
-    const h = new URLSearchParams({ sni: ss.tlsSettings?.serverName || v.address });
-    if (ss.tlsSettings?.pinnedPeerCertSha256) h.set("pinSHA256", ss.tlsSettings.pinnedPeerCertSha256);
-    const mask = ss.finalmask?.udp?.[0];
-    if (mask) { h.set("obfs", "salamander"); h.set("obfs-password", mask.settings.password); }
-    return `hysteria2://${encodeURIComponent(secret(o))}@${v.address}:${v.port}?${h}#${encodeURIComponent(o.tag || "")}`;
-  }
-  if (o.protocol === "shadowsocks") {
-    const auth = Buffer.from(`${v.method}:${v.password}`).toString("base64");
-    return `ss://${auth}@${v.address}:${v.port}#${encodeURIComponent(o.tag || "")}`;
-  }
-  if (o.protocol === "vmess") {
-    const net_ = ss.wsSettings || ss.xhttpSettings || {};
-    const t = ss.tlsSettings || {};
-    return "vmess://" + Buffer.from(JSON.stringify({
-      v: "2", ps: o.tag || "", add: v.address, port: String(v.port), id: u.id,
-      aid: String(u.alterId || 0), scy: u.security || "auto", net: ss.network,
-      tls: ss.security === "tls" ? "tls" : "", sni: t.serverName || "", fp: t.fingerprint || "",
-      host: net_.host || "", path: ss.grpcSettings?.serviceName || net_.path || ""
-    })).toString("base64");
-  }
-  const q = [];
-  if (o.protocol === "vless") q.push(`encryption=${encodeURIComponent(u.encryption || "none")}`);
-  if (u.flow) q.push(`flow=${encodeURIComponent(u.flow)}`);
-  q.push(`security=${encodeURIComponent(ss.security || "none")}`);
-  q.push(`type=${encodeURIComponent(ss.network || "tcp")}`);
-  if (ss.tlsSettings) {
-    if (ss.tlsSettings.serverName) q.push(`sni=${encodeURIComponent(ss.tlsSettings.serverName)}`);
-    if (ss.tlsSettings.fingerprint) q.push(`fp=${encodeURIComponent(ss.tlsSettings.fingerprint)}`);
-    if (ss.tlsSettings.alpn) q.push(`alpn=${encodeURIComponent(ss.tlsSettings.alpn.join(","))}`);
-  }
-  if (ss.realitySettings) {
-    if (ss.realitySettings.serverName) q.push(`sni=${encodeURIComponent(ss.realitySettings.serverName)}`);
-    if (ss.realitySettings.fingerprint) q.push(`fp=${encodeURIComponent(ss.realitySettings.fingerprint)}`);
-    if (ss.realitySettings.publicKey) q.push(`pbk=${encodeURIComponent(ss.realitySettings.publicKey)}`);
-    if (ss.realitySettings.shortId) q.push(`sid=${encodeURIComponent(ss.realitySettings.shortId)}`);
-  }
-  if (ss.grpcSettings) q.push(`serviceName=${encodeURIComponent(ss.grpcSettings.serviceName || "")}`);
-  if (ss.wsSettings) {
-    q.push(`path=${encodeURIComponent(ss.wsSettings.path || "/")}`);
-    q.push(`host=${encodeURIComponent(ss.wsSettings.host || "")}`);
-  }
-  if (ss.xhttpSettings) {
-    q.push(`path=${encodeURIComponent(ss.xhttpSettings.path || "/")}`);
-    q.push(`host=${encodeURIComponent(ss.xhttpSettings.host || "")}`);
-    if (ss.xhttpSettings.mode) q.push(`mode=${encodeURIComponent(ss.xhttpSettings.mode)}`);
-  }
-  const name = encodeURIComponent(o.tag || "");
-  return `${o.protocol}://${encodeURIComponent(secret(o))}@${v.address}:${v.port}?${q.join("&")}#${name}`;
-}
-
-function getUrl(url, redirectsLeft) {
-  if (redirectsLeft === undefined) redirectsLeft = 5;
-  return new Promise(function (resolve, reject) {
-    const mod = url.indexOf("https:") === 0 ? https : http;
-    const req = mod.get(url, { headers: { "User-Agent": "v2rayNG" } }, function (res) {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        res.resume();
-        if (redirectsLeft <= 0) return reject(new Error("too many redirects"));
-        return resolve(getUrl(new URL(res.headers.location, url).href, redirectsLeft - 1));
-      }
-      if (res.statusCode !== 200) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
-      const chunks = [];
-      res.on("data", function (c) { chunks.push(c); });
-      res.on("end", function () { resolve(Buffer.concat(chunks).toString("utf8")); });
-    });
-    req.setTimeout(30000, function () { req.destroy(new Error("timeout")); });
-    req.on("error", reject);
-  });
-}
-
-async function loadRawProfiles() {
-  const result = [];
-  for (const [i, link] of RAW_LINKS.entries()) {
-    try {
-      const data = JSON.parse(await getUrl(link.url));
-      const configs = [].concat(data).filter(c => c && c.outbounds);
-      if (!configs.length) throw new Error("нет outbounds");
-      configs.forEach((c, j) => {
-        delete c._meta;
-        const num = configs.length > 1 ? `${i + 1}.${j + 1}` : `${i + 1}`;
-        c.remarks = `${RAW_NAME} ${num}`;
-        c.meta = { serverDescription: link.name };
-        result.push(c);
-      });
-      console.log("RAW OK:", link.name);
-    } catch (e) {
-      console.log("RAW пропущен:", link.name, e.message);
-    }
-  }
-  return result;
-}
-
-function readOutboundsFromFile(file) {
-  if (!fs.existsSync(file)) return [];
-  try {
-    const data = JSON.parse(fs.readFileSync(file, "utf8"));
-    const arr = Array.isArray(data) ? data : [data];
-    return arr.flatMap(c => c.outbounds || [c])
-      .filter(o => PROTOCOLS.includes(o.protocol) && !(o.tag || "").startsWith(AUTO_PREFIX));
-  } catch (e) {
-    console.log("Не удалось прочитать", file, e.message);
-    return [];
-  }
-}
-
-const decodeBase64 = (t) => Buffer.from(t.replace(/\s+/g, ""), "base64").toString("utf8");
-
-async function main() {
-  console.log("=== BerkVPN build start ===" + (IS_LOCAL ? " [LOCAL]" : ""));
-  const discovered = AUTO_SEARCH ? await discoverSubs() : [];
-  const discoveredConfigs = discovered.map(u => ({
-    url: u,
-    name: "Auto: " + u.split("/").slice(-3).join("/"),
-    limit: null,
-    minPing: null,
-    maxPing: null
-  }));
-  const allConfigs = [...SUBS, ...discoveredConfigs];
-  console.log("Всего подписок:", allConfigs.length);
-
-  const cleanLists = [];
-  const cleanConfigs = [];
-  const report = [];
-
-  for (const [i, cfg] of allConfigs.entries()) {
-    try {
-      const list = parse(await getUrl(cfg.url), decodeBase64);
-      if (!list.length) {
-        console.log(`[${i + 1}/${allConfigs.length}] EMPTY — ${cfg.url}`);
-        continue;
-      }
-      cleanLists.push(list);
-      cleanConfigs.push(cfg);
-      report.push(`Подписка ${i + 1} (${cfg.name}): ${list.length}`);
-      console.log(`[${i + 1}/${allConfigs.length}] OK ${list.length} — ${cfg.url}`);
-    } catch (e) {
-      if (i < SUBS.length) {
-        report.push(`Подписка ${i + 1} (${cfg.name}): не загрузилась (${e.message})`);
-        console.log(`[${i + 1}/${allConfigs.length}] FAIL ${e.message} — ${cfg.url}`);
-      }
-    }
-  }
-
-  if (IS_LOCAL) {
-    const existing = readOutboundsFromFile(OUT_JSON);
-    if (existing.length) {
-      const seen = new Set();
-      for (const list of cleanLists) for (const o of list) seen.add(dedupKey(o));
-      const extra = existing.filter(o => !seen.has(dedupKey(o)));
-      if (extra.length) {
-        console.log(`Подмешано серверов из ${OUT_JSON}: ${extra.length}`);
-        cleanLists.push(extra);
-        cleanConfigs.push({
-          url: OUT_JSON + " (merge)",
-          name: "Merge from auto.json",
-          limit: null,
-          minPing: null,
-          maxPing: null
-        });
-      }
-    }
-  }
-
-  if (!IS_LOCAL) {
-    const extraLocal = readOutboundsFromFile(LOCAL_EXTRA);
-    if (extraLocal.length) {
-      const extra = extraLocal;
-      if (extra.length) {
-        console.log(`Подмешано серверов из ${LOCAL_EXTRA}: ${extra.length}`);
-        cleanLists.unshift(extra);
-        cleanConfigs.unshift({ name: "Проверено на Mac", trusted: true });
-      }
-    }
-  }
-
-  const { profiles, report: buildReport } = await build(cleanLists, cleanConfigs);
-  report.push("Параметры отбора:");
-  report.push(...buildReport);
-
-  if (IS_LOCAL && profiles) {
-    const localOutbounds = profiles.slice(1).map(p => p.outbounds[0]).filter(Boolean);
-    fs.writeFileSync(LOCAL_EXTRA, JSON.stringify(localOutbounds, null, 2));
-    report.push(`local-extra.json: ${localOutbounds.length} серверов`);
-  }
-
-  const rawTxt = RAW_LINKS.map(l => l.url).join("\n");
-  fs.writeFileSync("raw-links.txt", rawTxt);
-  const rawJson = RAW_LINKS.map(l => ({
-    name: l.name,
-    url: l.url
-  }));
-  fs.writeFileSync("raw-links.json", JSON.stringify(rawJson, null, 2));
-  report.push("raw-links.txt: " + RAW_LINKS.length + " ссылок");
-  report.push("raw-links.json: " + RAW_LINKS.length + " записей");
-
-  const rawProfiles = await loadRawProfiles();
-  const all = profiles
-    ? [profiles[0], ...rawProfiles, ...profiles.slice(1)]
-    : rawProfiles;
-
-  if (all.length) {
-    fs.writeFileSync(OUT_JSON, JSON.stringify(all));
-    report.push(`Профилей в ${OUT_JSON}: ${all.length} (из них RAW: ${rawProfiles.length})`);
-  } else {
-    report.push("Серверы не найдены");
-  }
-
-  if (profiles) {
-    const title = Buffer.from("🦅BerkVPN🦅", "utf8").toString("base64");
-    const announceText = Buffer.from(
-      "Привет! Это 🦅BerkVPN🦅. Серверы обновляются автоматически, выбирай тот, что с наименьшим пингом.",
-      "utf8"
-    ).toString("base64");
-    const links = profiles.slice(1).map(p => toVlessLink(p.outbounds[0])).filter(Boolean);
-    const txt = [
-      `#profile-title: base64:${title}`,
-      `#announce: base64:${announceText}`,
-      `#profile-update-interval: 1`,
-      `#support-url: https://t.me/`,
-      ...links
-    ].join("\n");
-    fs.writeFileSync(OUT_TXT, txt);
-    report.push(`${OUT_TXT} строк: ` + txt.split("\n").length);
-  }
-
-  console.log("=== report ===");
-  console.log(report.join("\n"));
-}
-
-if (require.main === module) {
-  main().catch(function (e) { console.error("FATAL:", e); process.exit(1); });
-} else {
-  module.exports = { parse, build, loadRawProfiles, readOutboundsFromFile, tcpPing, tlsPing, ensureXray, checkOne, isValidVless, limitFor, adaptiveMaxPing, discoverSubs };
 }

@@ -1,367 +1,81 @@
 [
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 01 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 01 🇺🇸",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "271406t.us6.brisbyne.shop",
+        "fingerprint": "firefox",
+        "publicKey": "-KBzt9ibCbViMEiRz52IkmCdOzH1FPK8rNcH7gtuYQ4",
+        "shortId": "692d9ed6155c3a47"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "153.80.254.28",
+          "port": 39156,
+          "users": [
+            {
+              "id": "2f3bd0d8-8fbd-4ca6-881c-b47190bc7a4c",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "trojan",
+    "tag": "🦅BerkVPN🦅 | 02 🇺🇸",
     "streamSettings": {
       "network": "grpc",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "s3.24buratino.ru",
-        "fingerprint": "android",
+        "serverName": "fl.global-cdn.org",
+        "fingerprint": "firefox",
         "alpn": [
           "h2"
         ]
       },
       "grpcSettings": {
-        "serviceName": "buratino"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "83.147.246.101",
-          "port": 459,
-          "users": [
-            {
-              "id": "e18b43e0-a21e-429d-9ad1-2f03a45c7bcc",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 02 🇳🇱",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "balancer.fast1984.io",
-        "fingerprint": "chrome",
-        "alpn": [
-          "h2"
-        ]
-      },
-      "grpcSettings": {
-        "serviceName": "reserve-grpc"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "5.182.38.153",
-          "port": 31445,
-          "users": [
-            {
-              "id": "e1707bd6-116b-42cd-883e-9f36dfe45af6",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 03 🇫🇮",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "fi-300-gs0s.tunel-to-russia.site",
-        "fingerprint": "firefox",
-        "publicKey": "G54tKxqxW4uvSFFplxMPM7DuSr_7hZVjiUmyeeeDMwM",
-        "shortId": "b6d63a32f319e10c"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "45.118.248.78",
-          "port": 443,
-          "users": [
-            {
-              "id": "1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 04 🇪🇺",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "185.86.147.77",
-        "fingerprint": "firefox",
-        "publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
-        "shortId": "abcd"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "185.86.147.77",
-          "port": 10091,
-          "users": [
-            {
-              "id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 05 🇺🇸",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "www.google.com",
-        "fingerprint": "firefox",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "tm-google-cloud-129624482720.europe-central2.run.app"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "142.251.154.158",
-          "port": 443,
-          "users": [
-            {
-              "id": "800a232e-97a0-4025-a3ab-afe7636ccacb",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 06 🇺🇸",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "connectivitycheck.gstatic.com",
-        "fingerprint": "chrome",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "relay-de-953114532203.europe-west2.run.app"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "34.3.0.101",
-          "port": 443,
-          "users": [
-            {
-              "id": "2f7ae7bf-7374-4840-b53a-66131e5b6f87",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 07 🇺🇸",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "connectivitycheck.gstatic.com",
-        "fingerprint": "chrome",
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "wsSettings": {
-        "path": "/",
-        "host": "relay-de-953114532203.europe-west2.run.app"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "136.22.4.36",
-          "port": 443,
-          "users": [
-            {
-              "id": "2f7ae7bf-7374-4840-b53a-66131e5b6f87",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "trojan",
-    "tag": "🦅BerkVPN🦅 | 08 🇪🇸",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "1d9764t.es14.kettlemoor.icu",
-        "fingerprint": "firefox",
-        "publicKey": "cPzRnHxAEvnl9Gr_ossNpv_bVzylgcRgi-ybBaJnGEc",
-        "shortId": "9d9ac77aba5af6e6"
+        "serviceName": "ajv"
       }
     },
     "settings": {
       "servers": [
         {
-          "address": "153.80.254.25",
-          "port": 62421,
-          "password": "DrmKTHiyxIZPdpvO"
+          "address": "78.40.209.171",
+          "port": 443,
+          "password": "cR74pVvfJgwhjf0YtD11XroaoGCkryD4"
         }
       ]
     }
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 09 🇫🇮",
+    "tag": "🦅BerkVPN🦅 | 03 🇭🇰",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "atelier.noralvio.com",
-        "fingerprint": "firefox",
-        "publicKey": "KimKwm4uXizjrkyIZ1XWHbSTte55w-ZH0jXYt2MWdRU",
-        "shortId": "68a635afbe6a93a4"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "95.181.167.79",
-          "port": 12448,
-          "users": [
-            {
-              "id": "ff50554c-83df-41bb-af9e-6867f52b4a3c",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 10 🇳🇱",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.google.com",
+        "serverName": "www.17173.com",
         "fingerprint": "chrome",
-        "publicKey": "1SCVqx_7s9OAUBQwBXNpLkHsUuCz88hbdYdXdVIp5GE",
-        "shortId": "12705a539b7549cf"
+        "publicKey": "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM",
+        "shortId": "c6b71ca78e0b8edf"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "80.173.74.191",
-          "port": 8443,
-          "users": [
-            {
-              "id": "de1a5304-526f-4707-a9bc-c17b0f0df2a3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "trojan",
-    "tag": "🦅BerkVPN🦅 | 11 🇺🇸",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "v1us9.stablenode.cloud",
-        "fingerprint": "firefox"
-      }
-    },
-    "settings": {
-      "servers": [
-        {
-          "address": "v1us9.stablenode.cloud",
-          "port": 24422,
-          "password": "a840c833-1f3a-443b-a0cc-047b1da1a78f"
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "trojan",
-    "tag": "🦅BerkVPN🦅 | 12 🇺🇸",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "v1us9.stablenode.cloud",
-        "fingerprint": "firefox"
-      }
-    },
-    "settings": {
-      "servers": [
-        {
-          "address": "v1us9.stablenode.cloud",
-          "port": 24421,
-          "password": "df42e52b-2812-41d4-8032-e0055b4d62bc"
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 13 🇸🇬",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "of.interviewpig.xyz",
-        "fingerprint": "firefox"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "140.245.39.199",
+          "address": "191.223.39.187",
           "port": 443,
           "users": [
             {
-              "id": "35d4f917-83ff-479e-97f1-a8c83778c33d",
+              "id": "afad8e36-5e33-4bc3-85c9-ae5d56d38fb7",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -372,25 +86,25 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 14 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 04 🇲🇾",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "d1a133t.de29.mirabelt.icu",
+        "serverName": "www.17173.com",
         "fingerprint": "firefox",
-        "publicKey": "Hk7LVhZn5fGr-fJPJWbUXo-RH3vEY4Xnrl0yHCpCABQ",
-        "shortId": "7ec50d7e89f829a9"
+        "publicKey": "v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4",
+        "shortId": "8bf0455972fa9141"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "d1a133t.de29.mirabelt.icu",
+          "address": "104.233.251.177",
           "port": 443,
           "users": [
             {
-              "id": "add05ce6-327b-49b5-82bd-afb237489d8d",
+              "id": "ecf94f91-d273-44d6-aa61-b57b67668141",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -401,96 +115,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 15 🇫🇮",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "studio.noralvio.com",
-        "fingerprint": "firefox",
-        "publicKey": "p7DmitbILtTL75hd1iDau7lQe_UI6qN9OCkXGIHKgy4",
-        "shortId": "dad9818930514b8f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "95.181.167.79",
-          "port": 13449,
-          "users": [
-            {
-              "id": "fb7f13f5-5ee8-4fe0-a401-d7fbc643477d",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 16 🇳🇱",
-    "streamSettings": {
-      "network": "grpc",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "c553d2g.de29.mirabelt.icu",
-        "fingerprint": "firefox",
-        "publicKey": "D79bAA0a5uyZ6fOvjDMCcpLQX53u_2h0ILbOLRfeWCc",
-        "shortId": "85b8f98bd12715ec"
-      },
-      "grpcSettings": {
-        "serviceName": "9f5661adb757"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "c553d2g.de29.mirabelt.icu",
-          "port": 443,
-          "users": [
-            {
-              "id": "add05ce6-327b-49b5-82bd-afb237489d8d",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 17 🇵🇹",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "lk.vkimages.io",
-        "fingerprint": "firefox",
-        "publicKey": "8h8t5eBWL9oERK7xWHQLFJE5j6sZdgNDQAs3EGnNbho",
-        "shortId": "2f49bccf11150ef2"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "tg.riotvpn.eu",
-          "port": 443,
-          "users": [
-            {
-              "id": "a18f7c2d-9e45-4b8a-af3c-1d5e7f9c8b2a",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 18 🇷🇺",
+    "tag": "🦅BerkVPN🦅 | 05 🇷🇺",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -519,26 +144,27 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 19 🇨🇴",
+    "tag": "🦅BerkVPN🦅 | 06",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
       "realitySettings": {
         "serverName": "cloudflare.com",
-        "fingerprint": "firefox",
-        "publicKey": "6g5xTkAmPAL2tbii1ZP4b5b5oLEjkmMUtKauuanv614",
-        "shortId": "7ec8a63ec7d2138d"
+        "fingerprint": "random",
+        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+        "shortId": "d4b7e8c1a9f2b3e5"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "182.16.69.42",
-          "port": 10001,
+          "address": "151.244.213.7",
+          "port": 52014,
           "users": [
             {
-              "id": "d7dbf340-7cba-4aad-9217-ab6d59e402b2",
-              "encryption": "none"
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
             }
           ]
         }
@@ -547,7 +173,7 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 20",
+    "tag": "🦅BerkVPN🦅 | 07",
     "streamSettings": {
       "network": "tcp",
       "security": "reality",
@@ -576,25 +202,23 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 21 🇦🇪",
+    "tag": "🦅BerkVPN🦅 | 08 🇺🇸",
     "streamSettings": {
       "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "cloudflare.com",
-        "fingerprint": "chrome",
-        "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-        "shortId": "d4b7e8c1a9f2b3e5"
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "prem.pythoncdn.com",
+        "fingerprint": "chrome"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "151.244.213.7",
-          "port": 52014,
+          "address": "prem-n1.go-cdn.dev",
+          "port": 34038,
           "users": [
             {
-              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "id": "E236E279-7C1B-4A20-9AD6-DA0E067D0391",
               "encryption": "none",
               "flow": "xtls-rprx-vision"
             }
@@ -604,113 +228,29 @@
     }
   },
   {
-    "protocol": "trojan",
-    "tag": "🦅BerkVPN🦅 | 22 🇰🇷",
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 09 🇵🇱",
     "streamSettings": {
       "network": "tcp",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "43.200.1.210",
-        "fingerprint": "chrome"
-      }
-    },
-    "settings": {
-      "servers": [
-        {
-          "address": "43.200.1.210",
-          "port": 443,
-          "password": "31591f6d-a620-4d78-80c1-a2c1625f8192"
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vmess",
-    "tag": "🦅BerkVPN🦅 | 23",
-    "streamSettings": {
-      "network": "ws",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "guanwang.awsno.com",
-        "fingerprint": "chrome"
-      },
-      "wsSettings": {
-        "path": "/hls/cctv5phd.m3u8",
-        "host": "guanwang.awsno.com"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "guanwang.awsno.com",
-          "port": 443,
-          "users": [
-            {
-              "id": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
-              "alterId": 0,
-              "security": "auto"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 24 🇯🇵",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.intel.com",
-        "fingerprint": "chrome",
-        "publicKey": "IzT_axTKdLtbaqO-iOImSqw2y0TWb_fC-WaDCyzSVG8",
-        "shortId": "37a9409c"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "japan.447503467.xyz",
-          "port": 20000,
-          "users": [
-            {
-              "id": "094fc5a0-dfbd-4327-917e-3d0b50efb662",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 25 🇱🇻",
-    "streamSettings": {
-      "network": "xhttp",
-      "security": "tls",
-      "tlsSettings": {
-        "serverName": "a7eb55b9.ferrin.uk",
+        "serverName": "fishstore.northern-harbor.org",
         "fingerprint": "firefox",
         "alpn": [
-          "h2"
+          "http/1.1"
         ]
-      },
-      "xhttpSettings": {
-        "path": "/lv",
-        "host": "",
-        "mode": "stream-one"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "api.ferrin.uk",
+          "address": "83.168.111.37",
           "port": 443,
           "users": [
             {
-              "id": "a7eb55b9-4309-4c82-a50b-913ea60afa58",
-              "encryption": "none"
+              "id": "f4edcd5e-9ca9-414b-b0eb-6e2d954dff13",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
             }
           ]
         }
@@ -719,27 +259,27 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 26 🇬🇧",
+    "tag": "🦅BerkVPN🦅 | 10 🇯🇵",
     "streamSettings": {
       "network": "ws",
       "security": "tls",
       "tlsSettings": {
-        "serverName": "itssafe.ir",
-        "fingerprint": "chrome"
+        "serverName": "alphadesk.luxe-self.co.uk",
+        "fingerprint": "firefox"
       },
       "wsSettings": {
-        "path": "/",
+        "path": "/media/ws/",
         "host": ""
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "itssafe.ir",
+          "address": "31.76.91.182",
           "port": 443,
           "users": [
             {
-              "id": "5185fcad-cc95-4b7e-8691-fe4136a07878",
+              "id": "c20170b2-2c03-4855-a34e-53d75b2d55ca",
               "encryption": "none"
             }
           ]
@@ -749,140 +289,28 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 27 🇩🇪",
+    "tag": "🦅BerkVPN🦅 | 11 🇩🇪",
     "streamSettings": {
-      "network": "tcp",
+      "network": "grpc",
       "security": "reality",
       "realitySettings": {
-        "serverName": "tgju.org",
-        "fingerprint": "edge",
-        "publicKey": "Tqaj1t2O6IgtkpPSv864aEteMBYI8soPDCYsaJ93BRE",
-        "shortId": "6ab3373ea7da156f"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "static1.berluno.ir",
-          "port": 1155,
-          "users": [
-            {
-              "id": "a8fe3137-9c6a-494d-b26f-30bbfbd6ebe3",
-              "encryption": "none"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 28 🇫🇷",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.bouyguestelecom.fr",
+        "serverName": "de92.lowlatency.cloud",
         "fingerprint": "firefox",
-        "publicKey": "-06whpO_8S6pIllqOaex5hXNs3Hr5Qy-d3VEpjNkKGQ",
-        "shortId": "e17cc0e119c309e5"
+        "publicKey": "M4kjLmJce3lz6bk8sI9j5889cplMjkh2MtHJ4afleWY",
+        "shortId": "bf0da950"
+      },
+      "grpcSettings": {
+        "serviceName": "grpc"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "195.133.61.26",
-          "port": 8445,
+          "address": "84.200.193.80",
+          "port": 443,
           "users": [
             {
-              "id": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 29 🇭🇰",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.apple.com",
-        "fingerprint": "chrome",
-        "publicKey": "vg3cqgYLLla-tIFMqeLoGn5p4b5POmS4x5sPSBToHE8",
-        "shortId": "ded48887dd6ed070"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "103.41.7.33",
-          "port": 2298,
-          "users": [
-            {
-              "id": "47e5a966-f2a3-4dd2-a335-77e581bb3bfe",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 30 🇳🇬",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.microsoft.com",
-        "fingerprint": "chrome",
-        "publicKey": "Ytkb0JZAlJT4zYZIuxxvrw2dRNxFZlCXMsJtDaIHAzk",
-        "shortId": "aa54ec35c3f0edd3"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "41.73.0.100",
-          "port": 30002,
-          "users": [
-            {
-              "id": "593e6509-248a-4d3f-920d-a6bdd4392578",
-              "encryption": "none",
-              "flow": "xtls-rprx-vision"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 31 🇯🇵",
-    "streamSettings": {
-      "network": "tcp",
-      "security": "reality",
-      "realitySettings": {
-        "serverName": "www.intel.com",
-        "fingerprint": "firefox",
-        "publicKey": "IzT_axTKdLtbaqO-iOImSqw2y0TWb_fC-WaDCyzSVG8",
-        "shortId": "37a9409c"
-      }
-    },
-    "settings": {
-      "vnext": [
-        {
-          "address": "129.225.187.42",
-          "port": 20000,
-          "users": [
-            {
-              "id": "094fc5a0-dfbd-4327-917e-3d0b50efb662",
+              "id": "bff019d0-c6ac-4443-9ab9-f27c77d50c97",
               "encryption": "none"
             }
           ]
@@ -892,7 +320,127 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 32 🇳🇱",
+    "tag": "🦅BerkVPN🦅 | 12 🇵🇱",
+    "streamSettings": {
+      "network": "ws",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "pl01.importmsk.org",
+        "fingerprint": "firefox",
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "wsSettings": {
+        "path": "/api/v2/stream",
+        "host": "pl01.importmsk.org"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "80.47.13.5",
+          "port": 8443,
+          "users": [
+            {
+              "id": "bf52369e-108b-424a-b8fb-d6fd92bfd50f",
+              "encryption": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 13 🇫🇮",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "6979c3t.fi17.mirabelt.icu",
+        "fingerprint": "firefox",
+        "publicKey": "qESrnnOrwZZCjmEwEOik39e20QJXqqT5FP89TKGfriI",
+        "shortId": "96e83e6f94c915a0"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "82.41.162.197",
+          "port": 443,
+          "users": [
+            {
+              "id": "4750edf8-dee5-45dc-8fa0-89e967b7271e",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 14 🇳🇱",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "www.ubuntu.com",
+        "fingerprint": "firefox",
+        "publicKey": "8MdrTKtthdvEjsSBAQ1HdLvGbDk6UMEQGHUx-cU6GW4",
+        "shortId": "ba641dc5b89780c3"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "185.181.165.241",
+          "port": 443,
+          "users": [
+            {
+              "id": "c25d0d61-e7e1-4ff5-a93e-ec4096bb190a",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 15 🇪🇪",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "developer.mozilla.org",
+        "fingerprint": "firefox",
+        "publicKey": "rsWf4l7DQq91i1PW7iMW3d3no5F_i0ZIR9KYYGozdUE",
+        "shortId": "ec"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "147.45.48.100",
+          "port": 443,
+          "users": [
+            {
+              "id": "ae35dcfe-cc95-4f17-bcf6-e402a36fc3af",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 16 🇳🇱",
     "streamSettings": {
       "network": "xhttp",
       "security": "tls",
@@ -905,7 +453,7 @@
       },
       "xhttpSettings": {
         "path": "/",
-        "host": "",
+        "host": "a7eb55b9.ferrin.uk",
         "mode": "auto"
       }
     },
@@ -926,25 +474,30 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 33 🇩🇪",
+    "tag": "🦅BerkVPN🦅 | 17 🇫🇷",
     "streamSettings": {
-      "network": "tcp",
+      "network": "xhttp",
       "security": "reality",
       "realitySettings": {
-        "serverName": "otto.de",
+        "serverName": "fr2.cdn.365site.website",
         "fingerprint": "firefox",
-        "publicKey": "AFcLwlXQXNEtUjWokaNw6AKTXoWdXjbmTw71Yay3phw",
-        "shortId": "5588d860"
+        "publicKey": "i9z-tDfikSpUuHi3uG2hLtHfVYs7_pzuvOOY7k3o0hA",
+        "shortId": "90af5894cdb2bfac"
+      },
+      "xhttpSettings": {
+        "path": "/api/v1/stream",
+        "host": "fr2.cdn.365site.website",
+        "mode": "packet-up"
       }
     },
     "settings": {
       "vnext": [
         {
-          "address": "zde96.tcpdoor.net",
+          "address": "fr2.cdn.365site.website",
           "port": 443,
           "users": [
             {
-              "id": "e7c59fc7-3af4-4e58-804e-4c49b1fd2b1e",
+              "id": "9082be2e-51f0-4497-9188-7ed066881897",
               "encryption": "none"
             }
           ]
@@ -954,20 +507,27 @@
   },
   {
     "protocol": "vless",
-    "tag": "🦅BerkVPN🦅 | 34 🇱🇻",
+    "tag": "🦅BerkVPN🦅 | 18 🇺🇸",
     "streamSettings": {
       "network": "tcp",
-      "security": "none"
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "us.cdn.365site.website",
+        "fingerprint": "firefox",
+        "publicKey": "lGQlfhUr_WqfkoLdqA04mvMpTq9guhm0iqV6imSqmQ0",
+        "shortId": "90af5894cdb2bfac"
+      }
     },
     "settings": {
       "vnext": [
         {
-          "address": "194.195.95.247",
-          "port": 24527,
+          "address": "us.cdn.365site.website",
+          "port": 443,
           "users": [
             {
-              "id": "5ab66aba-6f8a-44d7-add2-f96f2f13b83d",
-              "encryption": "mlkem768x25519plus.native.0rtt.lU6SmxQZTw39Bp8Laj64S57IaSBr_PUNyYQ7ZBmh518"
+              "id": "9082be2e-51f0-4497-9188-7ed066881897",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
             }
           ]
         }
@@ -975,24 +535,132 @@
     }
   },
   {
-    "protocol": "vmess",
-    "tag": "🦅BerkVPN🦅 | 35 🇭🇰",
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 19 🇫🇮",
     "streamSettings": {
       "network": "tcp",
-      "security": "none"
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.49.182.109.65.clients.your-server.de",
+        "fingerprint": "chrome"
+      }
     },
     "settings": {
       "vnext": [
         {
-          "address": "dog-us.kunlun01dns.com",
-          "port": 21010,
+          "address": "62.238.73.112",
+          "port": 443,
           "users": [
             {
-              "id": "9464ca40-dd75-3742-a628-d931a9f413b2",
-              "alterId": 0,
-              "security": "auto"
+              "id": "eba4bff0-d11f-4423-a621-2374a6fa3b96",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
             }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 20 🇫🇮",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.10.218.109.65.clients.your-server.de",
+        "fingerprint": "chrome"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "65.109.246.160",
+          "port": 443,
+          "users": [
+            {
+              "id": "eba4bff0-d11f-4423-a621-2374a6fa3b96",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 21 🇫🇮",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "static.73.190.109.65.clients.your-server.de",
+        "fingerprint": "chrome"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "62.238.76.73",
+          "port": 443,
+          "users": [
+            {
+              "id": "eba4bff0-d11f-4423-a621-2374a6fa3b96",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "vless",
+    "tag": "🦅BerkVPN🦅 | 22 🇫🇮",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "serverName": "tgju.org",
+        "fingerprint": "firefox",
+        "publicKey": "tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc",
+        "shortId": "eb11f7630faaaf60"
+      }
+    },
+    "settings": {
+      "vnext": [
+        {
+          "address": "fdn11.code-academy.ir",
+          "port": 8080,
+          "users": [
+            {
+              "id": "a7eb93fe-4515-4e37-b30a-d78fa5265ecb",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "protocol": "trojan",
+    "tag": "🦅BerkVPN🦅 | 23 🇰🇷",
+    "streamSettings": {
+      "network": "tcp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "43.200.1.210",
+        "fingerprint": "chrome"
+      }
+    },
+    "settings": {
+      "servers": [
+        {
+          "address": "43.200.1.210",
+          "port": 443,
+          "password": "31591f6d-a620-4d78-80c1-a2c1625f8192"
         }
       ]
     }
